@@ -1,0 +1,52 @@
+/* Phone-only 3D scroll effects — everything is scoped to html.s3d, which js/features/scroll3d.js adds only on
+   screens ≤1024px when the visitor has not asked for reduced motion. Values come from --e / --l / --p / --s / --hs. */
+html.s3d main{overflow-x:clip}  /* 3D transforms must never widen the page (on <main>, not <body>, so it does not propagate to the viewport) */
+html.s3d [data-s3d]{--e:0;--l:0;--p:0;--s:1;will-change:transform,opacity;backface-visibility:hidden}
+
+/* rise — stands up from the floor, tips back slightly on the way out */
+html.s3d [data-s3d="rise"]{transform-origin:50% 100%;
+  transform:perspective(900px) translate3d(0,calc(var(--e)*70px),calc(var(--e)*-170px)) rotateX(calc(var(--e)*34deg)) rotateX(calc(var(--l)*-10deg));
+  opacity:calc(1 - var(--e)*1.1 - var(--l)*.35)}
+
+/* title — swings down from its top edge like a hanging sign */
+html.s3d [data-s3d="title"]{transform-origin:50% 0;
+  transform:perspective(700px) rotateX(calc(var(--e)*-85deg)) translateZ(calc(var(--e)*-60px));
+  opacity:calc(1 - var(--e)*1.2 - var(--l)*.4)}
+
+/* side — product & category cards swing open from the outer edge, like pages of a book */
+html.s3d [data-s3d="side"]{transform-origin:calc(50% + var(--s)*50%) 60%;
+  transform:perspective(900px) translate3d(calc(var(--s)*var(--e)*30px),calc(var(--e)*60px),calc(var(--e)*-150px)) rotateY(calc(var(--s)*var(--e)*-60deg)) rotateX(calc(var(--e)*14deg)) rotateX(calc(var(--l)*-8deg));
+  opacity:calc(1 - var(--e)*1.15 - var(--l)*.3)}
+
+/* tilt — the sale banner lies back, then stands up to face you */
+html.s3d [data-s3d="tilt"]{transform-origin:50% 100%;
+  transform:perspective(1000px) translateZ(calc(var(--e)*-220px)) rotateX(calc(var(--e)*42deg)) scale(calc(1 - var(--e)*.06));
+  opacity:calc(1 - var(--e)*1.1)}
+
+/* spin — the big “30%” turns continuously as you scroll past */
+html.s3d [data-s3d="spin"]{display:inline-block;transform:perspective(520px) rotateY(calc(var(--p)*-80deg));
+  text-shadow:calc(var(--p)*14px) 10px 22px rgba(0,89,71,.22)}
+
+/* flip — feature tiles turn face-on; the icon keeps spinning with the scroll */
+html.s3d [data-s3d="flip"]{transform-origin:50% 50%;transform:perspective(700px) rotateY(calc(var(--e)*-100deg)) translateZ(calc(var(--e)*-80px));opacity:calc(1 - var(--e)*1.2)}
+html.s3d .features > div .fi{transform:perspective(320px) rotateY(calc(var(--p)*260deg));box-shadow:0 8px 18px -10px rgba(0,89,71,.45)}
+
+/* inner photos drift slower than the card (depth) */
+html.s3d .card .img .v1>img,html.s3d .cc-img>img{transform:scale(1.14) translateY(calc(var(--p)*-4%))}
+
+/* touch-and-hold tilt on card photos */
+html.s3d .card .img,html.s3d .ccard .cc-img{transition:transform .28s cubic-bezier(.2,.8,.2,1);
+  transform:perspective(600px) rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg)) scale(var(--ts,1))}
+
+/* hero: headline falls back into the screen as you scroll away from it */
+html.s3d .rh{--hs:0}
+html.s3d .rh-title{will-change:transform,opacity;transform-origin:50% 0;
+  transform:perspective(800px) translate3d(0,calc(var(--hs)*50px),calc(var(--hs)*-220px)) rotateX(calc(var(--hs)*-32deg));
+  opacity:calc(1 - var(--hs)*1.25)}
+
+/* scroll progress line under the header */
+html.s3d .header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
+  background:linear-gradient(90deg,var(--primary),var(--primary-deep));transform-origin:100% 50%;transform:scaleX(var(--sp,0))}
+html.s3d.en .header::after{transform-origin:0 50%}
+
+/* bottom bar tips away while scrolling down */

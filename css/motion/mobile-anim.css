@@ -1,0 +1,42 @@
+/* Extra phone animations. Uses translate / rotate / scale so it never fights the transforms in scroll3d.css. */
+@media (max-width:1024px) and (prefers-reduced-motion:no-preference){
+  /* hero: the hanging pieces keep swaying */
+  .rh.ph .drop{animation:ma-idle 3.4s ease-in-out infinite alternate}
+  .rh.ph .g:nth-child(even) .drop{animation-delay:-1.7s}
+  .rh.ph .g:nth-child(3n) .drop{animation-duration:4.2s}
+
+  /* dua tag drops onto the rail and swings until it settles */
+  .dua-tag.ma{opacity:0;transform-origin:50% -58px}
+  .dua-tag.ma-in{animation:ma-drop 1.9s ease-out both}
+  .dua-tag.ma-in p{animation:ma-text 1.1s .5s ease both}
+
+  /* footer: blocks and links arrive one after another */
+  .footer .ma{opacity:0;translate:0 26px;transition:opacity .6s,translate .6s}
+  .footer .ma.ma-in{opacity:1;translate:0 0}
+  .footer .ma-in li{animation:ma-up .5s both}
+  .footer .ma-in li:nth-child(2){animation-delay:.1s}
+  .footer .ma-in li:nth-child(3){animation-delay:.2s}
+  .footer .ma-in li:nth-child(n+4){animation-delay:.3s}
+  .footer .ma-in .footer-logo{animation:ma-pop .8s .15s cubic-bezier(.3,1.5,.5,1) both}
+
+  /* side menu links slide in */
+  .mnav.open .mnav-links a{animation:ma-slide .45s both}
+  html.en .mnav.open .mnav-links a{animation-name:ma-slide-en}
+  .mnav.open .mnav-links a:nth-child(2){animation-delay:.06s}
+  .mnav.open .mnav-links a:nth-child(3){animation-delay:.12s}
+  .mnav.open .mnav-links a:nth-child(4){animation-delay:.18s}
+  .mnav.open .mnav-links a:nth-child(5){animation-delay:.24s}
+  .mnav.open .mnav-links a:nth-child(n+6){animation-delay:.3s}
+
+  /* sale button pulses; buttons react to the finger */
+  .sale .btn.solid{animation:ma-pulse 2.2s ease-out infinite}
+  .btn:active,.icon-btn:active,#newsletter button:active{scale:.92}
+}
+@keyframes ma-idle{from{rotate:-2deg}to{rotate:2deg}}
+@keyframes ma-drop{0%{opacity:0;translate:0 -46px;rotate:-7deg}30%{opacity:1;translate:0 0;rotate:5deg}52%{rotate:-3deg}72%{rotate:1.6deg}88%{rotate:-.6deg}100%{opacity:1;rotate:0deg}}
+@keyframes ma-text{from{opacity:0;filter:blur(6px)}}
+@keyframes ma-up{from{opacity:0;translate:0 14px}}
+@keyframes ma-pop{from{opacity:0;scale:.7}}
+@keyframes ma-slide{from{opacity:0;translate:36px 0}}
+@keyframes ma-slide-en{from{opacity:0;translate:-36px 0}}
+@keyframes ma-pulse{0%{box-shadow:0 0 0 0 rgba(246,172,196,.8)}70%,100%{box-shadow:0 0 0 14px rgba(246,172,196,0)}}

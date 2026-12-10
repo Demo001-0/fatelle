@@ -1,0 +1,21 @@
+/* Fatelle stylesheet manifest — light theme only, one calm layer per file. */
+@import url("base/fonts.css");
+@import url("base/tokens-and-reset.css");
+@import url("components/header.css");
+@import url("components/buttons.css");
+@import url("components/currency.css");
+@import url("components/hero.css");
+@import url("components/rail-hero.css");
+@import url("components/lang.css");
+@import url("components/sections.css");
+@import url("components/product-grid.css");
+@import url("components/toolbar.css");
+@import url("components/product-page.css");
+@import url("components/cart-drawer.css");
+@import url("components/search.css");
+@import url("components/footer-info.css");
+@import url("responsive/mobile.css");
+@import url("motion/reveal.css");
+@import url("motion/scroll3d.css");
+@import url("motion/mobile-anim.css");
+@import url("responsive/mobile-ui.css");

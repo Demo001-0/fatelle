@@ -1,0 +1,83 @@
+/* Product page (js/pages/product.js) */
+.crumbs{padding:26px 0 18px;font-size:16px;color:var(--muted)}
+.crumbs a:hover{color:var(--primary-deep)}
+.product{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;padding-bottom:40px}
+
+/* gallery: thumbnails + main photo */
+.gallery-wrap{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:start;position:sticky;top:96px}
+.gallery-wrap.solo{grid-template-columns:1fr}
+.thumbs{display:grid;gap:10px}
+.th{position:relative;display:block;aspect-ratio:4/5;border-radius:10px;overflow:hidden;border:2px solid transparent;background:var(--pink-wash);background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#f6acc4) 8%,var(--surface)),color-mix(in srgb,var(--tint,#f6acc4) 22%,var(--surface)));transition:border-color .2s}
+.th:hover{border-color:var(--line)}
+.th.on{border-color:var(--primary-deep)}
+.th>img,.th>.ph{width:100%;height:100%;object-fit:cover}
+.th .cutwrap{padding:8% 6% 14%}
+.th>span:last-child{position:absolute;z-index:2;inset-inline:0;bottom:0;padding:10px 0 3px;font-size:12.5px;line-height:1.2;text-align:center;color:var(--green-deep);background:linear-gradient(transparent,rgba(255,255,255,.9))}
+.gallery{position:relative;border-radius:var(--radius);overflow:hidden;background:var(--pink-wash);aspect-ratio:4/5}
+.gallery.has-cut{background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#f6acc4) 8%,var(--surface)),color-mix(in srgb,var(--tint,#f6acc4) 22%,var(--surface)))}
+.zoom{position:absolute;inset:0;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.zoom>img,.zoom>.ph{width:100%;height:100%;object-fit:cover}
+.zoom.swap{animation:fadein .35s ease}
+@keyframes fadein{from{opacity:0}}
+@media (hover:hover) and (pointer:fine){.gallery{cursor:crosshair}.gallery .lens-btn{display:none}}
+.g-badges{position:absolute;z-index:2;top:14px;inset-inline-start:14px;display:flex;gap:6px}
+.g-badges .badge{position:static}
+
+/* details column */
+.product h1{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(30px,3.6vw,44px);line-height:1.15;color:var(--green-deep)}
+.product .price{font-size:24.5px;margin:12px 0 6px}
+.sale-note{font-size:15.5px;color:var(--muted)}
+.product .desc{margin:16px 0 22px;color:var(--ink);font-size:19px;line-height:1.9}
+.opt{margin:0 0 22px}
+.opt-l b{font-weight:var(--fw-regular);color:var(--ink)}
+.swatches{display:flex;flex-wrap:wrap;gap:14px}
+.sw{width:36px;height:36px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .2s}
+.sw:hover{transform:scale(1.08)}
+.sw.on{outline:2px solid var(--green-deep);outline-offset:3px}
+
+.buy{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.qty,.mini-qty{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:999px;background:var(--surface)}
+.qty button,.mini-qty button{width:40px;height:40px;font-size:22.5px;color:var(--green-deep)}
+.qty{height:50px}.qty button{height:48px}
+.qty span{min-width:34px;text-align:center}
+.mini-qty{margin-top:8px}
+.mini-qty button{width:32px;height:32px;font-size:19px}
+.mini-qty span{min-width:26px;text-align:center;font-size:16.5px}
+.buy .add{flex:1;min-width:170px;height:50px}
+.wish.pw,.share{position:static;width:50px;height:50px;border:1.5px solid var(--line);border-radius:50%;background:var(--surface);display:grid;place-items:center;color:var(--green-deep);transition:border-color .2s,transform .2s}
+.wish.pw:hover,.share:hover{border-color:var(--primary-deep);transform:none}
+.share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.perks{display:grid;gap:10px;margin:22px 0 18px;color:var(--muted);font-size:17.5px}
+.perks li{display:flex;align-items:center;gap:12px}
+.perks svg{flex:none;width:22px;height:22px;fill:none;stroke:var(--green-deep);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+details.acc{border-top:1px solid var(--line)}
+details.acc:last-of-type{border-bottom:1px solid var(--line)}
+details.acc summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:15px 2px;font-weight:var(--fw-medium);color:var(--green-deep)}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary::after{content:"+";font-size:24px;line-height:1;color:var(--primary-deep);transition:transform .25s}
+details.acc[open] summary::after{transform:rotate(45deg)}
+details.acc p{padding:0 2px 16px;color:var(--muted);font-size:17.5px}
+
+.related{margin-top:50px;padding-bottom:70px}
+
+/* sticky buy bar (phones, shown once the main button scrolls away) */
+.buybar{display:none}
+@media (max-width:760px){
+  .buybar{position:fixed;z-index:35;inset-inline:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(250,248,243,.96);backdrop-filter:blur(8px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .3s}
+  .buybar.on{transform:none}
+  .buybar>div{min-width:0}
+  .buybar b{display:block;font-weight:var(--fw-medium);font-size:15.5px;line-height:1.4;color:var(--green-deep);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .buybar .price{font-size:17px;margin:0}
+  .buybar .btn{flex:none;padding:11px 22px}
+}
+
+/* magnifier lens */
+.lens{position:absolute;z-index:4;width:190px;height:190px;border-radius:50%;overflow:hidden;background:var(--surface);border:3px solid #C2A877;box-shadow:0 16px 34px -12px rgba(40,25,20,.45);pointer-events:none;display:none}
+.lens.on{display:block}
+.lens .lens-in{right:auto;bottom:auto;transform-origin:0 0;transition:none;animation:none}
+.lens-pad{position:absolute;inset:0;z-index:2;display:none;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.gallery.lensing .lens-pad{display:block}
+.lens-btn{position:absolute;z-index:3;left:12px;bottom:12px;display:flex;align-items:center;gap:6px;height:40px;padding:0 14px;border-radius:999px;background:var(--surface);color:var(--green-deep);font-size:14px;font-weight:var(--fw-semibold);box-shadow:var(--shadow)}
+.lens-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
+.gallery.lensing .lens-btn{background:var(--primary)}
+@media (max-width:760px){.lens{width:160px;height:160px}}

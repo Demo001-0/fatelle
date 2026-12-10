@@ -1,0 +1,31 @@
+.toolbar{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 0;margin-bottom:10px;border-bottom:1px solid var(--line);font-size:17px}
+.toolbar .left,.toolbar .right{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.toolbar .left>span{color:var(--muted)}
+details.filter{position:relative}
+details.filter summary{font-weight:var(--fw-medium);list-style:none;cursor:pointer;padding:7px 16px;border:1px solid var(--line);border-radius:999px;background:var(--surface);user-select:none}
+details.filter summary::-webkit-details-marker{display:none}
+details.filter summary::after{content:"▾";margin-inline-start:8px;font-size:14px;color:var(--primary-deep)}
+details.filter[open] summary{border-color:var(--primary-deep)}
+.dropdown{position:absolute;top:calc(100% + 8px);inset-inline-start:0;z-index:20;min-width:210px;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius-sm);box-shadow:var(--shadow);padding:14px 16px;display:grid;gap:10px}
+.dropdown label{display:flex;align-items:center;gap:10px;cursor:pointer}
+.dropdown input[type=checkbox]{accent-color:var(--primary-deep);width:16px;height:16px}
+.dropdown .row{display:flex;align-items:center;gap:8px}
+.dropdown input[type=number]{width:90px;padding:7px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+select.sort{padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:var(--surface);margin-inline-start:6px}
+#count{color:var(--muted)}
+#grid{padding:28px 0 90px}
+
+.dropdown label small{margin-inline-start:auto;color:var(--muted)}
+.dropdown.colors{grid-template-columns:repeat(2,minmax(0,1fr));min-width:270px;column-gap:18px}
+.cdot{flex:none;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
+.density{display:flex;gap:2px;margin-inline-start:4px}
+.density button{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--muted);transition:background .2s,color .2s}
+.density button.on{background:var(--pink-soft);color:var(--green-deep)}
+.density svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linejoin:round}
+.chips{display:flex;flex-wrap:wrap;gap:8px;padding-top:16px}
+.chips:empty{display:none}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:4px 14px;border-radius:999px;background:var(--pink-soft);color:var(--green-deep);font-size:16px;font-weight:var(--fw-medium);transition:background .2s}
+.chip:hover{background:var(--pink)}
+.chip span{font-size:19px;line-height:1}
+.chip.clear{background:transparent;text-decoration:underline;text-underline-offset:4px;color:var(--muted)}
+.page-head p[hidden]{display:none}

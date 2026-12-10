@@ -1,0 +1,24 @@
+/* Language button + English-mode overrides (Arabic is the default; html.en is set by js/core/lang.js) */
+.lang-btn{width:auto;display:flex;align-items:center;gap:5px;padding:0 11px;border-radius:999px}
+.lang-btn svg{width:20px;height:20px}
+.lang-txt{font:var(--fw-semibold) 13px/1 var(--font-base)}
+.lang-txt::before{content:"EN"}
+html.en .lang-txt::before{content:"ع"}
+html.en{--font-base:"Assistant","IBM Plex Sans Arabic",system-ui,"Segoe UI",sans-serif;--font-display:"Cormorant Garamond","Assistant","IBM Plex Sans Arabic",serif}
+html.en body{line-height:1.6}
+html.en h1,html.en h2,html.en h3,html.en h4,html.en h5{line-height:1.15}
+html.en .rh-title,html.en .rh-fl,html.en .qv-info{direction:ltr}
+html.en .qv-info{text-align:left}html.en .qv-sizes{justify-content:flex-start}
+
+/* Nav bar — original design (small, tracked, uppercase) used in English mode.
+   Arabic keeps its own sizes: letter-spacing/uppercase would break Arabic letter joining. */
+html.en .nav a{font-size:13.5px;font-weight:var(--fw-regular);letter-spacing:.14em;text-transform:uppercase}
+html.en .cart-count{font-size:11px}
+@media (max-width:1024px){
+  html.en .mnav-links a{font-size:15px}
+  /* mobile menu slides in from the left in English */
+  html.en .mnav{left:0;right:auto;transform:translateX(-100%)}
+  html.en .mnav.open{transform:none;box-shadow:20px 0 40px -30px rgba(0,60,48,.5)}
+}
+@media (max-width:760px){
+  }
