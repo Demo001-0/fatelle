@@ -42,3 +42,5 @@ Prices on the rail are placeholders (1,450 / 1,590 / 1,690 / 1,790 SAR) — edit
 - **Cart**: a line is `{id, qty, size}`; the same piece in two sizes is two lines. The hero quick-view now adds real products to the cart.
 - **Search**: Arabic-friendly, multi-word, searches name + category + colour.
 - The sale banner and empty categories on the home page hide themselves when there is nothing to show.
+
+- **Magnifier lens** (product details): on `product.html` (gallery) and in the hero quick view (`#qv`, `js/pages/rail-hero.js`). Desktop: the lens follows the mouse. Phones/tablets: tap the "عدسة" button, then drag a finger over the piece (the lens floats above the finger). Zoom level = `Z` in each file (2.6 / 2.3 on phone/desktop in the quick view).

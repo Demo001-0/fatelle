@@ -72,7 +72,8 @@ details.acc p{padding:0 2px 16px;color:var(--muted);font-size:17.5px}
 }
 
 /* magnifier lens */
-.lens{position:absolute;z-index:4;width:190px;height:190px;border-radius:50%;overflow:hidden;background:var(--surface);border:3px solid #C2A877;box-shadow:0 16px 34px -12px rgba(40,25,20,.45);pointer-events:none;display:none}
+.lens{position:absolute;z-index:4;width:190px;height:190px;border-radius:50%;overflow:hidden;background:var(--pink-wash);box-shadow:0 16px 34px -12px rgba(40,25,20,.45);pointer-events:none;display:none}
+.gallery.has-cut .lens{background:color-mix(in srgb,var(--tint,#f6acc4) 15%,var(--surface))}
 .lens.on{display:block}
 .lens .lens-in{right:auto;bottom:auto;transform-origin:0 0;transition:none;animation:none}
 .lens-pad{position:absolute;inset:0;z-index:2;display:none;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}

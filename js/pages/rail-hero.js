@@ -107,6 +107,32 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){qv.classList.contains("on")&
 const qmetrics=()=>{const vw=innerWidth,vh=innerHeight,qph=vw<=820,q=qph?Math.min(vw/390,vh/780):Math.min(vw/1440,vh/900),y=qph?64*q:62*q,cord=(qph?22:34)*q,
   fh=qph?Math.min(480*q,vh-y-cord-475*q):730*q,off=qph?0:(vw-1440*q)/2; // desktop: the 1440-wide stage is centred, figure and info sit side by side
   return{q,qph,x:qph?vw/2:off+400*q,y,cord,fh,top:y+cord,infoX:off+700*q,midY:y+cord+fh/2}};
+// magnifier lens: follows the mouse over the piece; on touch screens turn it on with the "عدسة" button, then drag a finger over the piece
+const lens=el("qv-lens"),pad=el("qv-pad"),lbtn=qv.querySelector(".qv-lensbtn");let lensReady=false;
+lens.setAttribute("aria-hidden","true");qv.append(pad,lens);
+const shownFace=()=>qvi.querySelector(view==="front"?".f-front":".f-side");
+const lensOff=()=>{lens.classList.remove("on");qv.classList.remove("lz")};
+const lensReset=()=>{lensReady=false;lensOff();qv.classList.remove("lensing");lbtn.setAttribute("aria-pressed","false")};
+const placePad=()=>{const f=shownFace();if(!f)return;const r=f.getBoundingClientRect();Object.assign(pad.style,{left:r.left+"px",top:r.top+"px",width:r.width+"px",height:r.height+"px"})};
+const lensAt=(e,touch)=>{
+  const f=shownFace();if(!lensReady||!f)return lensOff();
+  const r=f.getBoundingClientRect();let x=e.clientX,y=e.clientY;
+  if(!touch&&(x<r.left||x>r.right||y<r.top||y>r.bottom))return lensOff();
+  x=clamp(x,r.left,r.right);y=clamp(y,r.top,r.bottom);
+  const Z=qmetrics().qph?2.6:2.3;
+  lens.style.backgroundImage=`url(${ITEMS[qvIdx][view]})`;lens.classList.add("on");qv.classList.add("lz");
+  const R=lens.offsetWidth/2;
+  lens.style.backgroundSize=`${r.width*Z}px ${r.height*Z}px`;
+  lens.style.backgroundPosition=`${R-(x-r.left)*Z}px ${R-(y-r.top)*Z}px`;
+  lens.style.left=(touch?clamp(x-R,6,innerWidth-2*R-6):x-R)+"px";
+  lens.style.top=(touch?Math.max(8,y-2*R-24):y-R)+"px"};   /* on touch it sits above the finger so it isn't hidden */
+qv.addEventListener("pointermove",e=>{if(e.pointerType==="mouse"&&qv.classList.contains("on"))lensAt(e)});
+qv.addEventListener("pointerleave",e=>{if(e.pointerType==="mouse")lensOff()});
+pad.addEventListener("pointerdown",e=>{pad.setPointerCapture(e.pointerId);lensAt(e,true)});
+pad.addEventListener("pointermove",e=>{if(pad.hasPointerCapture(e.pointerId))lensAt(e,true)});
+["pointerup","pointercancel"].forEach(t=>pad.addEventListener(t,e=>{if(e.pointerType!=="mouse")lensOff()}));
+lbtn.onclick=()=>{const on=qv.classList.toggle("lensing");lbtn.setAttribute("aria-pressed",on);lensOff();placePad()};
+addEventListener("resize",()=>{lensOff();if(qv.classList.contains("on"))placePad()});
 const pvOf=f=>+f.dataset.pv;
 const anchor=f=>{const r=f.getBoundingClientRect();return{x:r.left+r.width*pvOf(f),y:r.top,h:r.height}};
 function openQV(i){const p=pieces[i],it=p.it,m=qmetrics(),tok=++qvTok;qvIdx=i;view="front";size="S";
@@ -124,10 +150,10 @@ function openQV(i){const p=pieces[i],it=p.it,m=qmetrics(),tok=++qvTok;qvIdx=i;vi
   qv.querySelectorAll(".qv-sizes button").forEach(x=>x.classList.toggle("on",x.textContent==="S"));
   qv.querySelectorAll(".qv-info>*").forEach((e,j)=>e.style.setProperty("--j",j));
   document.body.classList.add("qv-open");qv.classList.add("on");p.g.style.visibility="hidden";
-  qvi.getAnimations().forEach(a=>a.cancel());
-  an(qvi,[{transformOrigin:"0 0",transform:`translate(${from.x-m.x}px,${from.y-m.top}px) scale(${from.h/qh})`,opacity:.6},{transformOrigin:"0 0",transform:"none",opacity:1}],{duration:700,easing:EASE});
+  qvi.getAnimations().forEach(a=>a.cancel());lensReset();
+  an(qvi,[{transformOrigin:"0 0",transform:`translate(${from.x-m.x}px,${from.y-m.top}px) scale(${from.h/qh})`,opacity:.6},{transformOrigin:"0 0",transform:"none",opacity:1}],{duration:700,easing:EASE}).onfinish=()=>{if(tok!==qvTok)return;lensReady=true;placePad()};
   qv._tok=tok}
-function closeQV(instant){const i=qvIdx,p=pieces[i],tok=++qvTok;if(!p)return;document.body.classList.remove("qv-open");
+function closeQV(instant){const i=qvIdx,p=pieces[i],tok=++qvTok;if(!p)return;document.body.classList.remove("qv-open");lensReset();
   const done=()=>{if(tok!==qvTok)return;qv.classList.remove("on");p.g.style.visibility="";qvi.getAnimations().forEach(a=>a.cancel())};
   if(instant){qv.classList.remove("on");p.g.style.visibility="";an(p.dr,[{transform:`translateY(${-24*u}px)`,opacity:0},{transform:"none",opacity:1}],{duration:520,delay:260,easing:EASE,fill:"backwards"});p.av+=1.4;return}
   const m=qmetrics(),f=qvi.querySelector(".f-front").getBoundingClientRect(),r=anchor(p.g.querySelector(".f-side"));
@@ -135,7 +161,7 @@ function closeQV(instant){const i=qvIdx,p=pieces[i],tok=++qvTok;if(!p)return;doc
 qv.querySelector(".qv-x").onclick=()=>closeQV();
 qv.querySelectorAll(".qv-tabs button").forEach(bt=>bt.onclick=()=>{const v=bt.dataset.v;if(v===view)return;view=v;
   qv.querySelectorAll(".qv-tabs button").forEach(x=>x.classList.toggle("on",x===bt));
-  qvi.querySelector(".f-front").style.opacity=v==="front"?1:0;qvi.querySelector(".f-side").style.opacity=v==="side"?1:0});
+  qvi.querySelector(".f-front").style.opacity=v==="front"?1:0;qvi.querySelector(".f-side").style.opacity=v==="side"?1:0;lensOff();placePad()});
 qv.querySelectorAll(".qv-sizes button").forEach(bt=>bt.onclick=()=>{size=bt.textContent;qv.querySelectorAll(".qv-sizes button").forEach(x=>x.classList.toggle("on",x===bt))});
 
 // add to cart: the figure flies into the bag icon

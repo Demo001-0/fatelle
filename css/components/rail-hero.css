@@ -65,6 +65,19 @@ body.qv-open .rh-stage{opacity:0;filter:blur(8px);pointer-events:none}
 .qv-meta{display:flex;justify-content:space-between;margin-top:calc(22*var(--u));padding-top:calc(16*var(--u));border-top:1px solid #DDD5C9;font-size:calc(13.5*var(--u))}.qv-meta a{text-decoration:underline}
 .qv.ph .qv-desc{display:none}.qv.ph .qv-color{margin-bottom:calc(12*var(--u))}
 .qv.ph .qv-info{left:20px;top:auto;bottom:24px;width:350px;translate:none;padding:14px;background:rgba(246,220,230,.95)}
+/* magnifier lens in the quick view: follows the mouse on desktop; on phones switch it on with the button, then drag a finger over the piece */
+.qv-info{z-index:3}.qv-x{z-index:4}
+.qv.lz{cursor:crosshair}
+.qv-lens{position:absolute;z-index:5;left:0;top:0;width:190px;height:190px;border-radius:50%;background-color:var(--pink-wash);background-repeat:no-repeat;box-shadow:0 16px 34px -12px rgba(40,25,20,.45);pointer-events:none;display:none}
+.qv-lens.on{display:block}
+.qv-pad{position:absolute;z-index:2;display:none;touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+.qv.lensing .qv-pad{display:block}
+.qv-lensbtn{position:absolute;z-index:4;top:calc(22*var(--u));left:calc(28*var(--u));display:flex;align-items:center;gap:6px;height:calc(32*var(--u));padding:0 calc(14*var(--u));border:1.5px solid #1A1716;border-radius:99px;background:var(--paper);font:500 calc(14*var(--u))/1 var(--font-body)}
+.qv-lensbtn svg{width:calc(16*var(--u));height:calc(16*var(--u));fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round}
+.qv.lensing .qv-lensbtn{background:var(--primary);border-color:var(--primary-deep);color:var(--on-primary)}
+@media (hover:hover) and (pointer:fine){.qv-lensbtn{display:none}}
+.qv.ph .qv-lensbtn{left:16px}
+@media (max-width:820px){.qv-lens{width:160px;height:160px}}
 @media (prefers-reduced-motion:reduce){.rh *,.qv *{transition-duration:0s!important;animation-duration:0s!important}}
 
 /* phone: progress bar on top, hint centred under it (they used to overlap) */
