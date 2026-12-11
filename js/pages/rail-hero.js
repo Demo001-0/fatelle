@@ -73,7 +73,7 @@ function build(){G.innerHTML="";pieces=[];const Hf=c.fh*u,cord=c.cord*u;
     G.append(g);pieces.push({g,dr,sw,it,a:0,av:0,off:0,h})})}
 
 function measure(){const vw=innerWidth,vh=innerHeight;if(!vw||!vh)return false;ph=vw<=820;
-  c=ph?{top:212,sag:30,gap:100,fh:240,cord:22,start:50}:{top:160,sag:74,gap:150,fh:390,cord:34,start:113};
+  c=ph?{top:194,sag:30,gap:108,fh:272,cord:22,start:54}:{top:160,sag:74,gap:150,fh:390,cord:34,start:113};
   const FH=ph?630:790,top=rh.getBoundingClientRect().top+scrollY,avail=Math.max(vh-top,420);
   u=Math.max(.6,Math.min(vw/(ph?390:1440),avail/FH));
   rh.style.setProperty("--u",u+"px");rh.style.height=FH*u+"px";rh.classList.toggle("ph",ph);W=rh.clientWidth;H=FH*u;
@@ -104,8 +104,9 @@ addEventListener("keydown",e=>{if(e.key==="Escape"){qv.classList.contains("on")&
   if(e.key==="ArrowRight")tgt=clamp(tgt+c.gap*u,0,max);if(e.key==="ArrowLeft")tgt=clamp(tgt-c.gap*u,0,max)});
 
 // quick-view: the figure hangs from a rod at the top of the screen, info panel beside it (bottom sheet on phones)
-const qmetrics=()=>{const vw=innerWidth,vh=innerHeight,qph=vw<=820,q=qph?Math.min(vw/390,vh/780):Math.min(vw/1440,vh/900),y=qph?64*q:62*q,cord=(qph?22:34)*q,
-  fh=qph?Math.min(480*q,vh-y-cord-475*q):730*q,off=qph?0:(vw-1440*q)/2; // desktop: the 1440-wide stage is centred, figure and info sit side by side
+let panelH=0; // phone: real height of the info sheet, measured in openQV so the piece gets all the space above it
+const qmetrics=()=>{const vw=innerWidth,vh=innerHeight,qph=vw<=820,q=qph?Math.min(vw/390,vh/780):Math.min(vw/1440,vh/900),y=qph?60*q:62*q,cord=(qph?20:34)*q,
+  fh=qph?Math.max(150*q,Math.min(520*q,vh-y-cord-(panelH||340*q)-22*q)):730*q,off=qph?0:(vw-1440*q)/2; // desktop: the 1440-wide stage is centred, figure and info sit side by side
   return{q,qph,x:qph?vw/2:off+400*q,y,cord,fh,top:y+cord,infoX:off+700*q,midY:y+cord+fh/2}};
 // magnifier lens: follows the mouse over the piece; on touch screens turn it on with the "عدسة" button, then drag a finger over the piece
 const lens=el("qv-lens"),pad=el("qv-pad"),lbtn=qv.querySelector(".qv-lensbtn");let lensReady=false;
@@ -135,7 +136,16 @@ lbtn.onclick=()=>{const on=qv.classList.toggle("lensing");lbtn.setAttribute("ari
 addEventListener("resize",()=>{lensOff();if(qv.classList.contains("on"))placePad()});
 const pvOf=f=>+f.dataset.pv;
 const anchor=f=>{const r=f.getBoundingClientRect();return{x:r.left+r.width*pvOf(f),y:r.top,h:r.height}};
-function openQV(i){const p=pieces[i],it=p.it,m=qmetrics(),tok=++qvTok;qvIdx=i;view="front";size="S";
+function fillInfo(it,i){
+  $("#qvN").textContent=`${i+1} / ${N}`;$("#qvName").textContent=it.name;$("#qvMn").innerHTML=`شحن مجاني للطلبات فوق ${typeof FREE_SHIPPING_TXT!=="undefined"?FREE_SHIPPING_TXT:"2,500 ر.س"}`;$("#qvPrice").innerHTML=MONEY(it.price);$("#qvDesc").textContent=it.desc||"";
+  const sw2=[].concat(it.swatch||"#ccc");$("#qvSw").style.background=sw2.length>1?`linear-gradient(135deg,${sw2[0]} 50%,${sw2[1]} 50%)`:sw2[0];$("#qvColor").textContent=it.color||"";
+  $("#qvLink").href=it.url||"product.html?id="+it.id;
+  qv.querySelectorAll(".qv-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v==="front"));
+  qv.querySelectorAll(".qv-sizes button").forEach(x=>x.classList.toggle("on",x.textContent==="S"));
+  qv.querySelectorAll(".qv-info>*").forEach((e,j)=>e.style.setProperty("--j",j));
+}
+function openQV(i){const p=pieces[i],it=p.it,tok=++qvTok;qvIdx=i;view="front";size="S";
+  const m0=qmetrics();qv.style.setProperty("--u",m0.q+"px");qv.classList.toggle("ph",m0.qph);$(".qv-info").style.cssText="";fillInfo(it,i);panelH=m0.qph?$(".qv-info").offsetHeight+12*m0.q:0;const m=qmetrics();
   const from=anchor(p.g.querySelector(hov===i?".f-front":".f-side"));setHov(-1);
   qv.style.setProperty("--u",m.q+"px");qv.classList.toggle("ph",m.qph);
   qvi.innerHTML="";qvi.style.cssText=`left:${m.x}px;top:${m.top}px`;
@@ -143,12 +153,6 @@ function openQV(i){const p=pieces[i],it=p.it,m=qmetrics(),tok=++qvTok;qvIdx=i;vi
   fs.style.cssText=`width:${sw}px;left:${-sw/2}px;top:${qh-6*m.q}px`;qvi.append(fs,f,b);
   $(".qv-info").style.cssText=m.qph?"":`left:${m.infoX}px;top:${m.midY}px;translate:0 -50%`;
   $(".qv-rod").style.cssText=`left:${m.x}px;height:${m.top}px`;
-  $("#qvN").textContent=`${i+1} / ${N}`;$("#qvName").textContent=it.name;$("#qvMn").innerHTML=`شحن مجاني للطلبات فوق ${typeof FREE_SHIPPING_TXT!=="undefined"?FREE_SHIPPING_TXT:"2,500 ر.س"}`;$("#qvPrice").innerHTML=MONEY(it.price);$("#qvDesc").textContent=it.desc||"";
-  const sw2=[].concat(it.swatch||"#ccc");$("#qvSw").style.background=sw2.length>1?`linear-gradient(135deg,${sw2[0]} 50%,${sw2[1]} 50%)`:sw2[0];$("#qvColor").textContent=it.color||"";
-  $("#qvLink").href=it.url||"product.html?id="+it.id;
-  qv.querySelectorAll(".qv-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v==="front"));
-  qv.querySelectorAll(".qv-sizes button").forEach(x=>x.classList.toggle("on",x.textContent==="S"));
-  qv.querySelectorAll(".qv-info>*").forEach((e,j)=>e.style.setProperty("--j",j));
   document.body.classList.add("qv-open");qv.classList.add("on");p.g.style.visibility="hidden";
   qvi.getAnimations().forEach(a=>a.cancel());lensReset();
   an(qvi,[{transformOrigin:"0 0",transform:`translate(${from.x-m.x}px,${from.y-m.top}px) scale(${from.h/qh})`,opacity:.6},{transformOrigin:"0 0",transform:"none",opacity:1}],{duration:700,easing:EASE}).onfinish=()=>{if(tok!==qvTok)return;lensReady=true;placePad()};
