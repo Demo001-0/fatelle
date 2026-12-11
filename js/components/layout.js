@@ -14,7 +14,7 @@ function layout() {
   <header class="header" id="header">
     <div class="container header-row">
       <button type="button" class="icon-btn menu-btn" id="openMenu" aria-label="القائمة">${icons.more}</button>
-      <a class="logo" href="home.html" aria-label="فتيل"><img src="assets/images/logo.png" alt="Fatelle فتيل" width="1920" height="1080"></a>
+      <a class="logo" href="home.html" aria-label="فتيل"><img src="../assets/images/brand/logo-pink.png" alt="Fatelle فتيل" width="1920" height="1080"></a>
       <nav class="nav" id="nav" aria-label="التنقل الرئيسي">${links}</nav>
       <div class="h-actions">
         <button class="icon-btn h-search" data-open="search" aria-label="بحث">${icons.search}</button>
@@ -44,7 +44,7 @@ function layout() {
   document.body.insertAdjacentHTML("beforeend", `
   <footer class="footer"><div class="container">
     <div class="cols">
-      <div><img class="footer-logo" src="assets/images/logo.png" alt="Fatelle فتيل" width="1920" height="1080"><p>أزياء محجبات بروح هادئة وأنيقة — لكل امرأة أنيقة في يومها.</p>
+      <div><img class="footer-logo" src="../assets/images/brand/logo.png" alt="Fatelle فتيل" width="1920" height="1080"><p>أزياء محجبات بروح هادئة وأنيقة — لكل امرأة أنيقة في يومها.</p>
         <form id="newsletter"><input type="email" required placeholder="بريدك الإلكتروني"><button>اشتراك</button></form></div>
       <div><h5>تسوّقي</h5><ul><li><a href="shop.html">كل المنتجات</a></li>${cats.map(c => `<li><a href="shop.html?cat=${c}">${catName(c)}</a></li>`).join("")}</ul></div>
       <div><h5>المساعدة</h5><ul><li><a href="info.html?p=about">من نحن</a></li><li><a href="info.html?p=policy">سياستنا</a></li><li><a href="info.html?p=contact">تواصلي معنا</a></li></ul></div>

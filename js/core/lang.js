@@ -52,7 +52,7 @@
     "نفدت الكمية": "Sold out", "تخفيض": "Sale", "لا توجد نتائج لـ": "No results for",
     /* shop page */
     "حجابات وعبايات وخمارات وأطقم بألوان هادئة وأقمشة ناعمة.": "Hijabs, abayas, khimars and sets in calm colours and soft fabrics.",
-    "التخفيضات": "Sale", "لا توجد منتجات تطابق اختيارك.": "No products match your selection.", "تصفية": "Filter", "التوفر": "Availability", "متوفر": "In stock", "غير متوفر": "Out of stock",
+    "التخفيضات": "Sale", "لا توجد منتجات تطابق اختيارك.": "No products match your selection.", "تصفية": "Filter", "تصفية المنتجات": "Filter products", "الأقسام": "Categories", "الكل": "All", "عرض النتائج": "Show results", "لا توجد نتائج": "No results", "التوفر": "Availability", "متوفر": "In stock", "غير متوفر": "Out of stock",
     "السعر": "Price", "من": "From", "إلى": "To", "القسم": "Category", "ترتيب حسب": "Sort by", "الأحدث أولًا": "Newest first", "الأقدم أولًا": "Oldest first", "أبجديًا": "Alphabetical",
     "السعر: من الأقل للأعلى": "Price: low to high", "السعر: من الأعلى للأقل": "Price: high to low",
     "لا توجد منتجات": "No products", "منتج واحد": "1 product", "منتجان": "2 products", "قطعة واحدة": "1 piece", "قطعتان": "2 pieces",

@@ -1,6 +1,6 @@
 .section{padding:84px 0}
 .section.tight-top{padding-top:0}
-.section-title{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(30px,3.6vw,42px);color:var(--green-deep);text-align:center;line-height:1.2;margin-bottom:38px}
+.section-title{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(30px,3.6vw,42px);color:var(--head);text-align:center;line-height:1.2;margin-bottom:38px}
 .section-title::after{content:"";display:block;width:48px;height:3px;margin:14px auto 0;background:var(--primary);border-radius:3px}
 .center{text-align:center}
 
@@ -13,13 +13,13 @@
 .ccard:hover .cc-img>img{transform:scale(1.04)}
 .ccard:hover .cc-img .cutwrap{transform:scale(1.03)}
 .cc-info{padding:16px 18px 18px;text-align:center}
-.cc-info h3{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:27px;color:var(--green-deep)}
+.cc-info h3{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:27px;color:var(--head)}
 .cc-count{font-size:17px;color:var(--muted);}
 
 /* brand story */
 .story{background:var(--pink-soft);text-align:center;padding:90px 0}
 .story .mark{width:64px;height:3px;border-radius:3px;background:var(--primary);margin:0 auto 26px}
-.story h2{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(30px,4vw,48px);color:var(--green-deep);line-height:1.2;max-width:16em;margin:0 auto}
+.story h2{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(30px,4vw,48px);color:var(--head);line-height:1.2;max-width:16em;margin:0 auto}
 .story p{max-width:36em;margin:20px auto 30px;color:var(--muted);font-size:19px}
 /* dua: one large tag hung by two cords from the same brass rail as the hero */
 .dua-rail{position:relative;max-width:860px;margin:0 auto;padding-top:60px}
@@ -31,14 +31,14 @@
 .dua-body::before{content:"";position:absolute;inset:44px 14px 14px;border:1.5px dashed var(--primary);border-radius:8px;pointer-events:none}
 .dua-body::after{content:"";position:absolute;top:18px;left:0;right:0;height:16px;background:radial-gradient(circle at 14% 50%,var(--pink-soft) 5px,#A58E5E 5.5px 7px,transparent 7.5px),radial-gradient(circle at 86% 50%,var(--pink-soft) 5px,#A58E5E 5.5px 7px,transparent 7.5px)}
 .story .dua-body h2{font-size:clamp(22px,2.4vw,28px)}
-.story .dua-body p{max-width:22em;margin:18px auto 0;color:var(--green-deep);font-family:var(--font-ar);font-size:clamp(21px,2.8vw,33px);font-weight:500;line-height:2.1;text-wrap:balance}
+.story .dua-body p{max-width:22em;margin:18px auto 0;color:var(--head);font-family:var(--font-ar);font-size:clamp(21px,2.8vw,33px);font-weight:500;line-height:2.1;text-wrap:balance}
 @media (max-width:600px){.dua-body{padding:60px 28px 38px}}
 
 /* sale */
 .sale{display:grid;grid-template-columns:1.4fr 1fr;align-items:center;background:var(--pink-soft);border-radius:var(--radius);overflow:hidden}
 .sale-copy{padding:54px 56px}
-.sale-tag{font-weight:var(--fw-medium);display:inline-block;font-size:16.5px;color:var(--green-deep);background:var(--surface);padding:5px 14px;border-radius:999px}
-.sale h2{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(28px,3.4vw,40px);color:var(--green-deep);margin:16px 0 8px;line-height:1.2}
+.sale-tag{font-weight:var(--fw-medium);display:inline-block;font-size:16.5px;color:var(--head);background:var(--surface);padding:5px 14px;border-radius:999px}
+.sale h2{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(28px,3.4vw,40px);color:var(--head);margin:16px 0 8px;line-height:1.2}
 .sale p{color:var(--muted);margin-bottom:24px}
 .sale-art{display:grid;place-items:center;align-self:stretch;background:var(--pink)}
 .sale-art b{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(80px,10vw,128px);line-height:1;color:var(--cream)}
@@ -46,9 +46,9 @@
 
 /* features */
 .features{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;text-align:center}
-.fi{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;color:var(--green-deep)}
+.fi{width:56px;height:56px;margin:0 auto 14px;border-radius:50%;background:var(--pink-soft);display:grid;place-items:center;color:var(--green)}
 .fi svg{width:26px;height:26px}
-.features h4{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:26px;color:var(--green-deep)}
+.features h4{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:26px;color:var(--head)}
 .features p{color:var(--muted);font-size:19px}
 
 /* home perks: three equal stitched cards on desktop, compact rows on phone */

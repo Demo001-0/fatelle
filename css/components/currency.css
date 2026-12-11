@@ -1,5 +1,5 @@
 /* Saudi riyal sign. Drawn as a mask over currentColor, so it follows the text colour everywhere
-   (price tags, black buttons, cards...). Source artwork: assets/images/riyal.png.
+   (price tags, black buttons, cards...). Source artwork: assets/images/brand/riyal.png.
    Markup produced by fmt() in js/core/config.js:  <span class="money"><bdi>1,450</bdi><i class="sar"></i></span> */
 .money{display:inline-block;direction:rtl;unicode-bidi:isolate;white-space:nowrap}
 .sar{display:inline-block;width:.72em;height:.8em;margin-right:.26em;vertical-align:-.05em;background:currentColor;

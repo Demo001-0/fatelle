@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fbe4ec">
+<link rel="icon" href="../assets/images/brand/logo.png" type="image/png">
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../css/main.css">
+<link rel="prefetch" href="product.html">
+<script>document.documentElement.classList.add("has-ph")</script>
+<script src="../js/core/lang.js"></script>
+<title>المتجر – فتيل</title>
+</head>
+<body>
+<main>
+  <section class="page-head"><div class="container">
+    <h1 id="title">كل المنتجات</h1><p id="subtitle">حجابات وعبايات وخمارات وأطقم بألوان هادئة وأقمشة ناعمة.</p>
+  </div></section>
+
+  <div class="container">
+    <div class="shopbar">
+      <button type="button" class="fbtn" id="fBtn" aria-haspopup="dialog" aria-controls="fSheet">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+        <span>تصفية</span><b id="fN" hidden></b>
+      </button>
+      <nav class="catbar" id="catbar" aria-label="الأقسام"></nav>
+    </div>
+    <div class="fs-back" id="fBack" hidden></div>
+    <div class="toolbar">
+      <div class="left fsheet" id="fSheet" role="group" aria-label="تصفية المنتجات">
+        <div class="fs-head"><span>تصفية المنتجات</span><button type="button" id="fClose" aria-label="إغلاق">×</button></div>
+        <div class="fs-body">
+          <span class="fs-lbl">تصفية:</span>
+          <details class="filter"><summary>التوفر</summary>
+            <div class="dropdown">
+              <label><input type="checkbox" id="fIn"> متوفر</label>
+              <label><input type="checkbox" id="fOut"> غير متوفر</label>
+            </div></details>
+          <details class="filter"><summary>السعر</summary>
+            <div class="dropdown"><div class="row"><input type="number" id="pMin" inputmode="numeric" placeholder="من"> <span>–</span> <input type="number" id="pMax" inputmode="numeric" placeholder="إلى"></div></div></details>
+          <details class="filter"><summary>القسم</summary>
+            <div class="dropdown" id="catList"></div></details>
+          <details class="filter"><summary>اللون</summary>
+            <div class="dropdown colors" id="colorList"></div></details>
+        </div>
+        <div class="fs-foot">
+          <button type="button" class="btn" id="fClear">مسح الكل</button>
+          <button type="button" class="btn solid" id="fApply">عرض النتائج</button>
+        </div>
+      </div>
+      <div class="right">
+        <label>ترتيب حسب:
+          <select class="sort" id="sort">
+            <option value="new">الأحدث أولًا</option>
+            <option value="old">الأقدم أولًا</option>
+            <option value="az">أبجديًا</option>
+            <option value="low">السعر: من الأقل للأعلى</option>
+            <option value="high">السعر: من الأعلى للأقل</option>
+          </select></label>
+        <span id="count" aria-live="polite"></span>
+        <div class="density" id="density" role="group" aria-label="عرض الشبكة"></div>
+      </div>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</main>
+<script src="../js/data/products.js"></script>
+<script src="../js/data/rail-products.js"></script>
+<script src="../js/core/config.js"></script>
+<script src="../js/data/catalog.js"></script>
+<script src="../js/components/product-visual.js"></script>
+<script src="../js/core/icons.js"></script>
+<script src="../js/core/navigation.js"></script>
+<script src="../js/components/layout.js"></script>
+<script src="../js/components/cart-state.js"></script>
+<script src="../js/core/ui.js"></script>
+<script src="../js/components/cart.js"></script>
+<script src="../js/components/wishlist.js"></script>
+<script src="../js/components/product-card.js"></script>
+<script src="../js/components/search.js"></script>
+<script src="../js/core/bootstrap.js"></script>
+<script src="../js/pages/shop.js"></script>
+</body>
+</html>

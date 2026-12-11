@@ -1,20 +1,20 @@
-/* IBM Plex Sans Arabic — self-hosted (OFL license in assets/fonts/OFL.txt).
+/* IBM Plex Sans Arabic — self-hosted (OFL license in assets/fonts/licenses/OFL-ibm-plex-sans-arabic.txt).
    Only three weights are shipped on purpose: 400 / 500 / 600.
    Need another weight later? Convert its .ttf to .woff2 and add one block here. */
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:400;font-style:normal;font-display:swap;
-  src:url("../../assets/fonts/IBMPlexSansArabic-Regular.woff2") format("woff2")}
+  src:url("../../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:500;font-style:normal;font-display:swap;
-  src:url("../../assets/fonts/IBMPlexSansArabic-Medium.woff2") format("woff2")}
+  src:url("../../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Medium.woff2") format("woff2")}
 @font-face{font-family:"IBM Plex Sans Arabic";font-weight:600;font-style:normal;font-display:swap;
-  src:url("../../assets/fonts/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
+  src:url("../../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.woff2") format("woff2")}
 
 /* English mode (language button): Cormorant Garamond for headings, Assistant for text.
    size-adjust enlarges the Latin glyphs so they sit at the same visual size as the Arabic font. */
 @font-face{font-family:"Cormorant Garamond";font-weight:500;font-style:normal;font-display:swap;size-adjust:126%;
-  src:url("../../assets/fonts/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
+  src:url("../../assets/fonts/cormorant-garamond/cormorant-garamond-latin-500-normal.woff2") format("woff2")}
 @font-face{font-family:"Assistant";font-weight:400;font-style:normal;font-display:swap;size-adjust:108%;
-  src:url("../../assets/fonts/assistant-latin-400-normal.woff2") format("woff2")}
+  src:url("../../assets/fonts/assistant/assistant-latin-400-normal.woff2") format("woff2")}
 @font-face{font-family:"Assistant";font-weight:500;font-style:normal;font-display:swap;size-adjust:108%;
-  src:url("../../assets/fonts/assistant-latin-500-normal.woff2") format("woff2")}
+  src:url("../../assets/fonts/assistant/assistant-latin-500-normal.woff2") format("woff2")}
 @font-face{font-family:"Assistant";font-weight:600;font-style:normal;font-display:swap;size-adjust:108%;
-  src:url("../../assets/fonts/assistant-latin-600-normal.woff2") format("woff2")}
+  src:url("../../assets/fonts/assistant/assistant-latin-600-normal.woff2") format("woff2")}

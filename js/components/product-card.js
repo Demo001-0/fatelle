@@ -3,9 +3,10 @@
    - badges: sold out / sale % / new
    - colour dots: the other colours of the same design (family) — each one opens that piece
    - heart (favourites) and "إضافة سريعة" (asks for the size first when the piece has sizes) */
+const CAN_HOVER = matchMedia("(hover:hover)").matches;   /* phones never show the second photo, so they never download it */
 function card(p) {
   const sold = !p.available, pct = discountPct(p), fam = familyOf(p), href = `product.html?id=${p.id}`;
-  const second = p.imgs && p.imgs[1] ? `<span class="v v2" aria-hidden="true">${productVisual(p, 1, "")}</span>` : "";
+  const second = CAN_HOVER && p.imgs && p.imgs[1] ? `<span class="v v2" aria-hidden="true">${productVisual(p, 1, "")}</span>` : "";
   const badge = sold ? `<span class="badge sold">نفدت الكمية</span>`
     : pct ? `<span class="badge sale"><bdi>−${pct}%</bdi></span>`
     : p.new ? `<span class="badge new">جديد</span>` : "";

@@ -5,56 +5,70 @@
    The look of each variant lives in css/motion/scroll3d.css. */
 (function () {
   if (!matchMedia("(max-width:1024px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const root = document.documentElement, bnav = document.querySelector(".bnav"), rh = document.querySelector(".rh");
+  const root = document.documentElement, bnav = document.querySelector(".bnav"), rh = document.querySelector(".rh"), hd = document.getElementById("header");
   root.classList.add("s3d");
+  /* the shop list can hold many cards and is re-filtered often: its cards stay flat (cheaper scrolling, instant filtering) */
+  const flat = !!document.getElementById("grid");
+  if (flat) root.classList.add("flat-cards");
 
   const MAP = [
     [".section-title", "title"],
-    [".card,.ccard", "side"],
+    [flat ? ".ccard" : ".card,.ccard", "side"],
     [".sale", "tilt"],
     [".sale-art b", "spin"],
     [".features > div", "flip"],
     [".story .container > *,.section .center,.hero .container > *,.page-head .container > *,.info-page > *,.product > *,.crumbs", "rise"]
   ];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
-  let items = [], docH = 0, ticking = false, lastY = scrollY;
+  let items = [], docH = 0, rhH = 0, ticking = false, lastY = scrollY, lastSp = "", lastHs = "";
 
   /* layout position without transforms (offsetTop ignores them, so the effect can't feed back into itself) */
   const pos = el => { let x = 0, y = 0, n = el; while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; };
   function measure() {
     items.forEach(i => { const p = pos(i.el); i.top = p.y; i.h = i.el.offsetHeight; i.s = p.x + i.el.offsetWidth / 2 < innerWidth / 2 ? -1 : 1; i.el.style.setProperty("--s", i.s); });
-    docH = root.scrollHeight;
+    docH = root.scrollHeight; rhH = rh ? rh.offsetHeight : 0;
   }
   function collect() {
     const seen = new Set(); items = [];
-    MAP.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el)) return; seen.add(el); el.dataset.s3d = v; items.push({ el, e: "", l: "", p: "" }); }));
+    MAP.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el)) return; seen.add(el); el.dataset.s3d = v; items.push({ el, e: "", l: "", p: "", n: false, usesP: v === "spin" || v === "flip" }); }));
     measure(); frame();
   }
 
   function frame() {
     ticking = false;
-    const vh = innerHeight, sy = scrollY, maxS = root.scrollHeight - vh, atBottom = sy >= maxS - 3;
-    if (root.scrollHeight !== docH) measure();
+    const vh = innerHeight, sy = scrollY, maxS = docH - vh, atBottom = sy >= maxS - 3;   /* docH is cached (ResizeObserver) — reading scrollHeight here forced a layout every frame */
     for (const i of items) {
       const tTop = (i.top - sy) / vh, tBot = (i.top + i.h - sy) / vh;
+      /* only elements within ~one screen of the viewport get a GPU layer and per-frame updates */
+      const near = tTop < 1.5 && tBot > -0.5;
+      if (near !== i.n) { i.n = near; i.el.classList.toggle("near", near); }
+      if (!near && i.e !== "") continue;
       let e = ease(clamp((tTop - 0.62) / 0.38, 0, 1));
       if (atBottom && tTop < 0.98) e = 0;                       /* nothing stays half-hidden at the very bottom */
       const l = clamp((0.25 - tBot) / 0.25, 0, 1);
-      const p = clamp((i.top + i.h / 2 - sy - vh / 2) / (vh / 2 + i.h / 2), -1, 1);
-      const E = e.toFixed(3), L = l.toFixed(3), P = p.toFixed(3);
+      const E = e.toFixed(3), L = l.toFixed(3);
       if (E !== i.e) { i.el.style.setProperty("--e", E); i.e = E; }
       if (L !== i.l) { i.el.style.setProperty("--l", L); i.l = L; }
-      if (P !== i.p) { i.el.style.setProperty("--p", P); i.p = P; }
+      if (i.usesP) {   /* --p only matters for the spinning “30%” and the flipping icons */
+        const P = clamp((i.top + i.h / 2 - sy - vh / 2) / (vh / 2 + i.h / 2), -1, 1).toFixed(3);
+        if (P !== i.p) { i.el.style.setProperty("--p", P); i.p = P; }
+      }
     }
-    root.style.setProperty("--sp", maxS > 0 ? clamp(sy / maxS, 0, 1).toFixed(4) : 0);
-    if (rh) rh.style.setProperty("--hs", clamp(sy / (rh.offsetHeight * 0.9), 0, 1).toFixed(3));
+    /* progress line: set on the header, not <html> — a custom property changed on the root restyles the whole page */
+    const sp = maxS > 0 ? clamp(sy / maxS, 0, 1).toFixed(3) : "0";
+    if (sp !== lastSp && hd) { lastSp = sp; hd.style.setProperty("--sp", sp); }
+    if (rh && rhH) { const hs = clamp(sy / (rhH * 0.9), 0, 1).toFixed(3); if (hs !== lastHs) { lastHs = hs; rh.style.setProperty("--hs", hs); } }
     /* bottom bar tips away on the way down, comes back on the way up */
     if (bnav) { const dy = sy - lastY; if (sy > 140 && dy > 6) bnav.classList.add("away"); else if (dy < -6 || sy <= 140 || atBottom) bnav.classList.remove("away"); }
     lastY = sy;
   }
-  const req = () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
+  /* the hero's idle sway pauses while the page is moving (it competes with the scroll effects) and resumes ~180ms after you stop */
+  let calm;
+  const moving = () => { if (!rh) return; rh.classList.add("scrolling"); clearTimeout(calm); calm = setTimeout(() => rh.classList.remove("scrolling"), 180); };
+  const req = () => { moving(); if (!ticking) { ticking = true; requestAnimationFrame(frame); } };
   addEventListener("scroll", req, { passive: true });
   addEventListener("resize", () => { measure(); req(); });
+  if ("ResizeObserver" in window) new ResizeObserver(() => { const h = root.scrollHeight; if (h !== docH) { measure(); req(); } }).observe(document.body);
   addEventListener("load", () => { measure(); req(); });
 
   /* products added/removed by filters or search → pick up the new cards */
@@ -65,7 +79,7 @@
   const rest = () => { if (held) { ["--tx", "--ty", "--ts"].forEach(v => held.style.removeProperty(v)); held = null; } };
   document.addEventListener("pointerdown", ev => {
     if (ev.pointerType !== "touch") return;
-    const c = ev.target.closest(".card,.ccard"), img = c && c.querySelector(".img,.cc-img"); if (!img) return;
+    const c = ev.target.closest(flat ? ".ccard" : ".card,.ccard"), img = c && c.querySelector(".img,.cc-img"); if (!img) return;
     const r = img.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width - 0.5, fy = (ev.clientY - r.top) / r.height - 0.5;
     held = img; img.style.setProperty("--tx", (fx * 16).toFixed(1) + "deg"); img.style.setProperty("--ty", (-fy * 14).toFixed(1) + "deg"); img.style.setProperty("--ts", ".96");
   }, { passive: true });

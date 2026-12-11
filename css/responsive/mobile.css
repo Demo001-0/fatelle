@@ -14,16 +14,12 @@
   .hero p.lead{font-size:18.5px}
   .section{padding:56px 0}
   .story{padding:64px 0}
-  .grid{grid-template-columns:repeat(2,1fr);gap:22px 14px}
+  .grid{grid-template-columns:repeat(2,1fr);gap:26px 12px}
   .grid.big{grid-template-columns:repeat(2,1fr)}
-  .card h3{font-size:20px}
   .buy .add{flex:1 1 100%;order:10;min-width:0}
   .buy .qty{margin-inline-end:auto}
   .density{display:none}
   .toolbar{padding:16px 0;gap:12px}
-  .toolbar .left{gap:8px}
-  .toolbar .left>span{display:none}
-  details.filter summary{padding:6px 13px;font-size:16px}
   .toolbar .right{width:100%;justify-content:space-between}
   .cats{gap:14px;max-width:none}
   .cc-info h3{font-size:22.5px}
@@ -33,5 +29,11 @@
   .features{grid-template-columns:1fr;gap:26px}
   .product{grid-template-columns:1fr}
   .footer .cols{grid-template-columns:1fr;gap:32px}
-  .dropdown{min-width:190px}
+}
+
+/* Phone experience: full-width bag drawer, 16px inputs (new arrivals use the same 2-column grid as the shop) */
+@media (max-width:760px){
+  .drawer{width:100%;max-width:100%}
+  /* 16px inputs stop iPhone from zooming in on focus */
+  input,select,textarea{font-size:16px!important}
 }

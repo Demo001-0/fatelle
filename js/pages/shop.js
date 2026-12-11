@@ -1,20 +1,14 @@
 /* js/pages/shop.js — page logic for shop.html (defines window.pageInit)
    Filters (availability, price, category, colour), sort, removable filter chips, grid density.
    Everything is kept in the URL, so a filtered shop can be shared:  shop.html?cat=Abayas&color=sage&sort=low
-   Special views: ?sale=1 (sale) · ?new=1 (new arrivals) · ?wish=1 (favourites) · ?q=… (search) */
+   Special views: ?sale=1 (sale) · ?new=1 (new arrivals) · ?wish=1 (favourites) · ?q=… (search)
+   Speed: links to shop.html?… (category bar, header, footer, search) switch the list in place — no page reload.
+   Phones: the filters open as a bottom sheet (#fSheet); on desktop they stay as dropdowns. */
 window.pageInit = () => {
   const $ = id => document.getElementById(id);
-  const params = new URLSearchParams(location.search);
-  const list = k => (params.get(k) || "").split(",").filter(Boolean);
-  const state = {
-    cats: new Set(list("cat")), colors: new Set(list("color")),
-    sale: params.get("sale") === "1", newOnly: params.get("new") === "1", wish: params.get("wish") === "1", q: (params.get("q") || "").trim()
-  };
+  const mobile = () => matchMedia("(max-width:760px)").matches;
+  const state = { cats: new Set(), colors: new Set(), sale: false, newOnly: false, wish: false, q: "" };
   const sortEl = $("sort"), SORTS = ["new", "old", "az", "low", "high"];
-  if (SORTS.includes(params.get("sort"))) sortEl.value = params.get("sort");
-  $("fIn").checked = params.get("av") === "in"; $("fOut").checked = params.get("av") === "out";
-  if (params.get("min")) $("pMin").value = params.get("min");
-  if (params.get("max")) $("pMax").value = params.get("max");
 
   /* dropdown contents (with counts) */
   const cats = [...new Set(SHELF.map(p => p.cat))];
@@ -22,6 +16,32 @@ window.pageInit = () => {
   $("catList").innerHTML = cats.map(c => `<label><input type="checkbox" value="${c}" ${state.cats.has(c) ? "checked" : ""}> ${catName(c)} <small>${SHELF.filter(p => p.cat === c).length}</small></label>`).join("");
   $("colorList").innerHTML = colorKeys.map(k => `<label><input type="checkbox" value="${k}" ${state.colors.has(k) ? "checked" : ""}><i class="cdot" style="--c:${colorHex(k)}"></i> ${colorName(k)}</label>`).join("");
   if (!colorKeys.length) $("colorList").closest("details").hidden = true;
+
+  /* read everything from a URLSearchParams (first load, back/forward, and in-place link clicks) */
+  function loadParams(params) {
+    const list = k => (params.get(k) || "").split(",").filter(Boolean);
+    state.cats.clear(); list("cat").forEach(v => state.cats.add(v));
+    state.colors.clear(); list("color").forEach(v => state.colors.add(v));
+    state.sale = params.get("sale") === "1"; state.newOnly = params.get("new") === "1"; state.wish = params.get("wish") === "1";
+    state.q = (params.get("q") || "").trim();
+    sortEl.value = SORTS.includes(params.get("sort")) ? params.get("sort") : "new";
+    $("fIn").checked = params.get("av") === "in"; $("fOut").checked = params.get("av") === "out";
+    $("pMin").value = params.get("min") || ""; $("pMax").value = params.get("max") || "";
+    document.querySelectorAll("#catList input").forEach(i => i.checked = state.cats.has(i.value));
+    document.querySelectorAll("#colorList input").forEach(i => i.checked = state.colors.has(i.value));
+  }
+  loadParams(new URLSearchParams(location.search));
+
+  /* category bar: real links (so they work without JS), switched in place by the click handler below */
+  const catbar = $("catbar");
+  catbar.innerHTML = `<a class="pill" href="shop.html" data-cat="">الكل</a>` + cats.map(c => `<a class="pill" href="shop.html?cat=${c}" data-cat="${c}">${catName(c)}</a>`).join("");
+  function paintCatbar() {
+    const special = state.sale || state.newOnly || state.wish || state.q;
+    const cur = special ? null : state.cats.size === 0 ? "" : state.cats.size === 1 ? [...state.cats][0] : null;
+    let on = null;
+    catbar.querySelectorAll(".pill").forEach(a => { const is = cur !== null && a.dataset.cat === cur; a.classList.toggle("on", is); is ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current"); if (is) on = a; });
+    if (on) { const r = on.getBoundingClientRect(), b = catbar.getBoundingClientRect(); if (r.left < b.left + 24 || r.right > b.right - 24) on.scrollIntoView({ block: "nearest", inline: "center" }); }
+  }
 
   /* grid density (big = 3 columns on desktop / 1 on phones · small = 4 / 2) */
   let dens = store.get("fatelle_density", "small");
@@ -96,25 +116,89 @@ window.pageInit = () => {
     const s = u.toString(); return location.pathname + (s ? "?" + s : "");
   }
 
-  function render() {
+  /* number on the "تصفية" button = active filters (category, colour, price, availability) */
+  function filterCount() {
+    const n = state.cats.size + state.colors.size + ($("pMin").value || $("pMax").value ? 1 : 0) + ($("fIn").checked !== $("fOut").checked ? 1 : 0);
+    $("fN").hidden = !n; $("fN").textContent = n;
+  }
+
+  let lastKey = null;
+  function render(push) {
     const l = filtered();
-    heading(); chips();
-    try { history.replaceState(null, "", url()); } catch (e) {}
+    heading(); chips(); paintCatbar(); filterCount();
+    try {
+      const u = url();
+      if (push && u !== location.pathname + location.search) history.pushState(null, "", u); else history.replaceState(null, "", u);
+    } catch (e) {}
     $("count").textContent = productsTxt(l.length);
+    $("fApply").textContent = l.length ? `عرض النتائج (${l.length})` : "لا توجد نتائج";
+    /* same products in the same order → keep the DOM (no flicker, no image reload) */
+    const key = l.map(p => p.id).join("|") + "#" + (state.wish ? 1 : 0);
+    if (key === lastKey) return;
+    lastKey = key;
     grid.innerHTML = l.length ? l.map(card).join("")
       : state.wish && !wish.length ? `<div class="empty"><p>لم تضيفي أي منتج إلى المفضلة بعد.</p><a class="btn solid" href="shop.html">تصفّحي المنتجات</a></div>`
       : `<div class="empty"><p>لا توجد منتجات تطابق اختيارك.</p><button type="button" class="btn" id="clr">مسح الفلاتر</button></div>`;
+    /* first row loads right away; the rest stay lazy */
+    grid.querySelectorAll(".card:nth-child(-n+4) img").forEach(i => { i.loading = "eager"; });
     const clr = $("clr"); if (clr) clr.onclick = () => { clearAll(); render(); };
   }
-  document.querySelectorAll("#fIn,#fOut,#pMin,#pMax,#sort").forEach(el => el.addEventListener("input", render));
+
+  /* typing a price re-renders after a short pause, everything else is instant */
+  let tm; const later = () => { clearTimeout(tm); tm = setTimeout(() => render(), 160); };
+  $("pMin").addEventListener("input", later); $("pMax").addEventListener("input", later);
+  document.querySelectorAll("#fIn,#fOut,#sort").forEach(el => el.addEventListener("input", () => render()));
   const bind = (box, set) => $(box).addEventListener("change", e => { e.target.checked ? set.add(e.target.value) : set.delete(e.target.value); render(); });
   bind("catList", state.cats); bind("colorList", state.colors);
   document.addEventListener("wishchange", () => { if (state.wish) render(); });
 
-  /* filters: opening one closes the others; clicking anywhere else (or Esc) closes all */
+  /* ---- in-place navigation: any link to this page (category bar, header, footer, search) just updates the list ---- */
+  const markNav = () => document.querySelectorAll(".nav a,.mnav-links a").forEach(a => {
+    const [hp, hq] = a.getAttribute("href").split("?"); if (hp !== page) return;
+    const q = location.search.replace(/^\?/, ""), on = hq ? q.split("&").includes(hq) : !q.includes("new=1");
+    a.classList.toggle("active", on); on ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current");
+  });
+  function toGrid() {   /* after switching, don't leave the visitor halfway down a different list */
+    const y = grid.getBoundingClientRect().top + scrollY - (mobile() ? 122 : 100);
+    if (scrollY > y) scrollTo({ top: Math.max(0, y), behavior: "instant" });
+  }
+  document.addEventListener("click", e => {
+    if (e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const a = e.target.closest("a[href]"); if (!a || (a.target && a.target !== "_self") || a.hasAttribute("download")) return;
+    const u = new URL(a.href, location.href);
+    if (u.origin !== location.origin || u.pathname !== location.pathname) return;
+    e.preventDefault();
+    const fromBar = !!a.closest("#catbar");
+    closeAll(true); closeSheet();
+    const sp = new URLSearchParams(u.search);
+    if (fromBar) { const cur = new URLSearchParams(location.search); ["sort", "av", "min", "max", "color"].forEach(k => { if (cur.has(k) && !sp.has(k)) sp.set(k, cur.get(k)); }); }
+    loadParams(sp); render(true); markNav();
+    if (fromBar) toGrid(); else scrollTo({ top: 0, behavior: "instant" });
+  });
+  addEventListener("popstate", () => { loadParams(new URLSearchParams(location.search)); render(); markNav(); });
+
+  /* ---- filters ----
+     desktop: dropdowns — opening one closes the others; clicking elsewhere (or Esc) closes all
+     phones (≤760px): one bottom sheet with every filter as an accordion, "عرض النتائج" closes it */
   const filters = [...document.querySelectorAll("details.filter")];
-  filters.forEach(d => d.addEventListener("toggle", () => { if (d.open) filters.forEach(o => { if (o !== d) o.open = false; }); }));
-  document.addEventListener("click", e => filters.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false; }));
-  document.addEventListener("keydown", e => { if (e.key === "Escape") filters.forEach(d => d.open = false); });
+  filters.forEach(d => d.addEventListener("toggle", () => { if (d.open && !mobile()) filters.forEach(o => { if (o !== d) o.open = false; }); }));
+  document.addEventListener("click", e => { if (!mobile()) filters.forEach(d => { if (d.open && !d.contains(e.target)) d.open = false; }); });
+
+  const sheet = $("fSheet"), back = $("fBack"), fBtn = $("fBtn");
+  function openSheet() {
+    sheet.classList.add("open"); back.hidden = false; requestAnimationFrame(() => back.classList.add("on"));
+    document.documentElement.classList.add("fs-lock"); fBtn.setAttribute("aria-expanded", "true");
+    $("fClose").focus({ preventScroll: true });
+  }
+  function closeSheet() {
+    if (!sheet.classList.contains("open")) return;
+    sheet.classList.remove("open"); back.classList.remove("on"); document.documentElement.classList.remove("fs-lock"); fBtn.setAttribute("aria-expanded", "false");
+    setTimeout(() => { if (!sheet.classList.contains("open")) back.hidden = true; }, 260);
+  }
+  fBtn.onclick = openSheet; $("fClose").onclick = closeSheet; $("fApply").onclick = closeSheet; back.onclick = closeSheet;
+  $("fClear").onclick = () => { clearAll(); render(); };
+  matchMedia("(max-width:760px)").addEventListener("change", closeSheet);
+  document.addEventListener("keydown", e => { if (e.key === "Escape") { filters.forEach(d => { if (!mobile()) d.open = false; }); closeSheet(); } });
+
   render();
 };

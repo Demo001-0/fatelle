@@ -5,6 +5,9 @@
   .rh.ph .g:nth-child(even) .drop{animation-delay:-1.7s}
   .rh.ph .g:nth-child(3n) .drop{animation-duration:4.2s}
 
+  /* nothing animates while the hero is scrolled out of view */
+  .rh.off .drop,.rh.scrolling .drop{animation-play-state:paused}
+
   /* dua tag drops onto the rail and swings until it settles */
   .dua-tag.ma{opacity:0;transform-origin:50% -58px}
   .dua-tag.ma-in{animation:ma-drop 1.9s ease-out both}

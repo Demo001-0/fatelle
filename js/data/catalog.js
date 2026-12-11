@@ -2,6 +2,13 @@
    The pieces that hang on the home-page rail (js/data/rail-products.js) are real products too: they are copied here so they
    appear in the shop, search, product pages and the cart, with their cut-out photos (front + side). New pieces come first.
    Load order on every page: products.js → rail-products.js → config.js → catalog.js */
+/* Pages live in /pages, so image paths written in the data files ("assets/images/…", relative to the site root) get "../" in front. */
+(() => {
+  const fix = s => (typeof s === "string" && s && !/^(?:[a-z][a-z0-9+.-]*:|\/|\.\.\/)/i.test(s)) ? "../" + s : s;
+  if (typeof PRODUCTS !== "undefined") PRODUCTS.forEach(p => { if (p.img) p.img = fix(p.img); if (p.imgs) p.imgs = p.imgs.map(fix); });
+  if (typeof RAIL_PRODUCTS !== "undefined") RAIL_PRODUCTS.forEach(r => { r.front = fix(r.front); r.side = fix(r.side); });
+})();
+
 (() => {
   const SIZES = ["S", "M", "L", "XL"];
   const rail = (typeof RAIL_PRODUCTS !== "undefined" ? RAIL_PRODUCTS : []).map(r => ({

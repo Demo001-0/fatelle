@@ -1,8 +1,0 @@
-/* Phone experience: full-width bag drawer, 16px inputs (new arrivals use the same 2-column grid as the shop) */
-@media (max-width:760px){
-
-
-  .drawer{width:100%;max-width:100%}
-  /* 16px inputs stop iPhone from zooming in on focus */
-  input,select,textarea{font-size:16px!important}
-}

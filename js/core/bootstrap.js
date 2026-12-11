@@ -12,5 +12,5 @@ document.addEventListener("DOMContentLoaded", () => {
   onScroll(); addEventListener("scroll", onScroll, { passive: true });
   initSearch(); renderCart(); renderWish();
   if (window.pageInit) window.pageInit();
-  ["reveal","scroll3d","mobile-anim"].forEach(n => { const fx = document.createElement("script"); fx.src = `js/features/${n}.js`; document.body.appendChild(fx); });
+  ["reveal","scroll3d","mobile-anim"].forEach(n => { const fx = document.createElement("script"); fx.src = `../js/features/${n}.js`; document.body.appendChild(fx); });
 });

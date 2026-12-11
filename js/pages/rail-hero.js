@@ -74,18 +74,23 @@ function build(){G.innerHTML="";pieces=[];const Hf=c.fh*u,cord=c.cord*u;
 
 function measure(){const vw=innerWidth,vh=innerHeight;if(!vw||!vh)return false;ph=vw<=820;
   c=ph?{top:194,sag:30,gap:108,fh:272,cord:22,start:54}:{top:160,sag:74,gap:150,fh:390,cord:34,start:113};
-  const FH=ph?630:790,top=rh.getBoundingClientRect().top+scrollY,avail=Math.max(vh-top,420);
+  /* the floating header overlaps the hero (negative bottom margin): push the stage down by that much so nothing hides under it */
+  const hd=document.getElementById("header"),off=hd?Math.max(0,-(parseFloat(getComputedStyle(hd).marginBottom)||0)):0;
+  const FH=ph?630:790,top=rh.getBoundingClientRect().top+scrollY+off,avail=Math.max(vh-top,420);
   u=Math.max(.6,Math.min(vw/(ph?390:1440),avail/FH));
-  rh.style.setProperty("--u",u+"px");rh.style.height=FH*u+"px";rh.classList.toggle("ph",ph);W=rh.clientWidth;H=FH*u;
+  rh.style.setProperty("--u",u+"px");rh.style.setProperty("--off",off+"px");rh.style.height=FH*u+off+"px";rh.classList.toggle("ph",ph);W=rh.clientWidth;H=FH*u;
   max=Math.max(0,(2*c.start+(N-1)*c.gap)*u-W);tgt=clamp(tgt,0,max);cur=clamp(cur,0,max);rh.classList.toggle("noscroll",!max);drawRail();return true}
 function layout(){if(measure()&&booted)build()}
 
 let last=performance.now();
-function frame(t){const dt=Math.min(3,(t-last)/16.667||1);last=t;const pv=cur;cur+=(tgt-cur)*(1-Math.pow(1-.085,dt));vel=(cur-pv)/dt;
+let vis=true,running=true;   /* the loop sleeps while the hero is off-screen (it used to run forever) */
+function frame(t){if(!vis){running=false;return}const dt=Math.min(3,(t-last)/16.667||1);last=t;const pv=cur;cur+=(tgt-cur)*(1-Math.pow(1-.085,dt));vel=(cur-pv)/dt;
   const sc=c.gap/121,X0=x0();pieces.forEach((p,i)=>{const d=hov<0?9:i-hov,to=hov<0?0:Math.sign(d)*[0,50,24,9,0][Math.min(Math.abs(d),4)]*sc*u;
-    p.off+=(to-p.off)*.16;const x=(X0+i*c.gap)*u-cur+p.off,y=railY(x)-3*u;p.g.style.transform=`translate3d(${x}px,${y}px,0)`;
-    if(!RM){const ta=clamp(-vel*.22,-7,7);p.av+=(ta-p.a)*.05*dt;p.av*=Math.pow(.88,dt);p.a+=p.av*dt;p.sw.style.transform=`rotate(${p.a}deg)`}});
-  thumb.style.left=(max?cur/max*42:0)+"%";requestAnimationFrame(frame)}
+    p.off+=(to-p.off)*.16;const x=(X0+i*c.gap)*u-cur+p.off,y=railY(x)-3*u;{const tr=`translate3d(${x.toFixed(2)}px,${y.toFixed(2)}px,0)`;if(tr!==p.tr){p.tr=tr;p.g.style.transform=tr}}
+    if(!RM){const ta=clamp(-vel*.22,-7,7);p.av+=(ta-p.a)*.05*dt;p.av*=Math.pow(.88,dt);p.a+=p.av*dt;{const sr=`rotate(${p.a.toFixed(2)}deg)`;if(sr!==p.sr){p.sr=sr;p.sw.style.transform=sr}}}});
+  {const tl=(max?cur/max*42:0).toFixed(2)+"%";if(tl!==thumbL){thumbL=tl;thumb.style.left=tl}}requestAnimationFrame(frame)}
+let thumbL="";
+if("IntersectionObserver" in window)new IntersectionObserver(es=>{const v=es[es.length-1].isIntersecting;rh.classList.toggle("off",!v);if(v&&!vis&&!running){running=true;last=performance.now();requestAnimationFrame(frame)}vis=v},{rootMargin:"120px 0px"}).observe(rh);
 
 function setHov(i){if(hov>=0&&pieces[hov])pieces[hov].g.classList.remove("hov");hov=i;rh.classList.toggle("hovering",i>=0);
   if(i>=0){pieces[i].g.classList.add("hov");$("#rhLabN").textContent=pieces[i].it.name;$("#rhLabP").innerHTML=MONEY(pieces[i].it.price)}}

@@ -1,4 +1,4 @@
-.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;border-radius:999px;border:1.5px solid var(--primary);color:var(--green-deep);font-size:18px;font-weight:var(--fw-semibold);transition:background .2s,color .2s,transform .2s}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:13px 30px;border-radius:999px;border:1.5px solid var(--primary);color:var(--head);font-size:18px;font-weight:var(--fw-semibold);transition:background .2s,color .2s,transform .2s}
 .btn:hover{background:var(--pink-soft);border-color:var(--primary-hover)}
 .btn.solid{background:var(--primary);color:var(--on-primary)}
 .btn.solid:hover{background:var(--primary-hover);border-color:var(--primary-hover)}

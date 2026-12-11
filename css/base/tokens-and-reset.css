@@ -2,8 +2,8 @@
 :root{
   /* brand palette */
   --pink:#f6acc4;         /* PRIMARY — buttons, accents, highlights, soft backgrounds */
-  --green:#058059;        /* secondary */
-  --green-deep:#005947;   /* deep petroleum green — headings and text on pink */
+  --green:#058059;        /* secondary — now only for a few small accents (feature / perk icons) */
+  --head:#151515;         /* headings, nav icons, text on pink and other dark UI — neutral black */
   --sand:#e3c395;
   --cream:#f1eee5;
 
@@ -19,16 +19,16 @@
   --primary:var(--pink);
   --primary-hover:#f09ab8;  /* hover / pressed state of pink buttons */
   --primary-deep:#c75a82;   /* pink for focus rings, borders, small glyphs on light backgrounds */
-  --on-primary:var(--green-deep); /* text on pink (contrast 4.6:1) */
+  --on-primary:var(--head); /* text on pink (contrast 4.6:1) */
 
   /* text */
-  --ink:#0f2820;          /* body text (deep green-black) */
-  --muted:#43554d;
+  --ink:#222222;          /* body text (soft black) */
+  --muted:#5c5c5c;
   --line:#d3ccbb;
 
   --radius:14px;
   --radius-sm:10px;
-  --shadow:0 10px 30px -18px rgba(0,89,71,.35);
+  --shadow:0 10px 30px -18px rgba(0,0,0,.30);
 
   /* typography — one family, one small weight scale used everywhere */
   --font-base:"IBM Plex Sans Arabic",system-ui,"Segoe UI",Tahoma,sans-serif;
@@ -54,6 +54,6 @@ b,strong{font-weight:var(--fw-semibold)}
 ul{padding:0;list-style:none}
 .container{width:min(1200px,100% - 48px);margin-inline:auto}
 :focus-visible{outline:2px solid var(--primary-deep);outline-offset:3px;border-radius:4px}
-::selection{background:var(--pink);color:var(--green-deep)}
+::selection{background:var(--pink);color:var(--head)}
 [dir="auto"]{font-family:var(--font-ar)}
 main{min-height:60vh}

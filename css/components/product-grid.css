@@ -2,8 +2,10 @@
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 22px}
 .grid.big{grid-template-columns:repeat(3,1fr)}
 .card{position:relative;display:block}
+/* off-screen cards are not laid out or painted until they get near the viewport (long lists scroll and re-filter faster) */
+.grid>.card{content-visibility:auto;contain-intrinsic-size:auto 440px}
 .media{position:relative}
-.card .img{position:relative;display:block;aspect-ratio:4/5;border-radius:var(--radius);overflow:hidden;background:var(--pink-wash)}
+.card .img{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--pink-wash);box-shadow:0 14px 24px -22px rgba(0,0,0,.6);transition:box-shadow .35s}
 .card .img .v{position:absolute;inset:0;transition:opacity .45s ease}
 .card .img .v>img,.card .img .v>.ph{width:100%;height:100%;object-fit:cover}
 .card .img .v>img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -12,11 +14,12 @@
 
 /* cut-out pieces (transparent photos) stand on a soft backdrop tinted with the piece's own colour */
 .has-cut{background:var(--pink-wash);background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#f6acc4) 8%,var(--surface)),color-mix(in srgb,var(--tint,#f6acc4) 22%,var(--surface)))}
-.has-cut::after{content:"";position:absolute;left:20%;right:20%;bottom:3.5%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,40,30,.2),transparent);pointer-events:none}
+.has-cut::after{content:"";position:absolute;left:20%;right:20%;bottom:3.5%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),transparent);pointer-events:none}
 .cutwrap{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding:7% 6% 6%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
-.cutwrap .cut{height:calc(100% * var(--sc,1))!important;width:auto!important;max-width:100%;object-fit:contain!important;transform:none!important;filter:drop-shadow(0 12px 12px rgba(0,40,30,.14))}
+.cutwrap .cut{height:calc(100% * var(--sc,1))!important;width:auto!important;max-width:100%;object-fit:contain!important;transform:none!important;filter:drop-shadow(0 12px 12px rgba(0,0,0,.14))}
 
 @media (hover:hover){
+  .card:hover .img{box-shadow:0 22px 34px -22px rgba(0,0,0,.55)}
   .card:hover .v1>img{transform:scale(1.04)}
   .card:hover .has-cut .cutwrap{transform:scale(1.03)}
   .card:hover .v2{opacity:1}
@@ -24,12 +27,12 @@
 }
 
 /* badges */
-.badge{position:absolute;z-index:2;top:12px;inset-inline-start:12px;background:var(--pink);color:var(--green-deep);font-size:15px;line-height:1.5;font-weight:var(--fw-semibold);padding:3px 12px;border-radius:999px}
+.badge{position:absolute;z-index:2;top:10px;inset-inline-start:10px;background:var(--pink);color:var(--head);font-size:14px;line-height:1.5;font-weight:var(--fw-semibold);padding:2px 11px;border-radius:999px;box-shadow:0 4px 10px -6px rgba(0,0,0,.45)}
 .badge.new{background:var(--surface)}
 .badge.sold{background:var(--surface);color:var(--muted)}
 
 /* favourites heart */
-.wish{position:absolute;z-index:3;top:10px;inset-inline-end:10px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);color:var(--green-deep);transition:transform .2s,background .2s}
+.wish{position:absolute;z-index:3;top:10px;inset-inline-end:10px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);color:var(--head);transition:transform .2s,background .2s}
 .wish:hover{background:var(--surface);transform:scale(1.08)}
 .wish svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .2s,stroke .2s}
 .wish.on svg{fill:var(--primary-deep);stroke:var(--primary-deep)}
@@ -37,7 +40,7 @@
 @keyframes pop{40%{transform:scale(1.28)}}
 
 /* quick add — a pill that slides up on hover (desktop only; hidden on phones) */
-.qadd{position:absolute;z-index:3;inset-inline:12px;bottom:12px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--green-deep);font-size:16.5px;font-weight:var(--fw-semibold);box-shadow:0 8px 20px -12px rgba(0,60,48,.5);transition:opacity .25s,transform .25s,background .2s}
+.qadd{position:absolute;z-index:3;inset-inline:12px;bottom:12px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--head);font-size:16.5px;font-weight:var(--fw-semibold);box-shadow:0 8px 20px -12px rgba(0,0,0,.5);transition:opacity .25s,transform .25s,background .2s}
 .qadd:hover{background:var(--primary)}
 .qadd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .qadd-ic{display:grid}
@@ -49,18 +52,19 @@
   .qadd{display:none}   /* no quick-add bag on phones: tap the card to pick a size on the product page */
 }
 
-.card .info{padding:14px 2px 0;text-align:center}
-.card h3{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:23.5px;line-height:1.25;color:var(--green-deep)}
+.card .info{padding:12px 2px 6px;text-align:center}   /* the bottom padding keeps the colour-dot outline inside the card (content-visibility clips at the card edge) */
+/* names: at most two lines, and every card reserves two lines so prices and colour dots line up across a row */
+.card h3{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:21px;line-height:1.4;color:var(--head);min-height:2.8em;display:flex;align-items:center;justify-content:center}
+.card h3 a{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 .card h3 a:hover{color:var(--primary-deep)}
-@media (min-width:761px){.card h3{min-height:2.5em;display:flex;align-items:center;justify-content:center}}
-.price{color:var(--ink);font-weight:var(--fw-semibold);font-size:18px;margin-top:4px}
-.price s{color:var(--muted);font-weight:var(--fw-regular);margin-inline-end:8px}
+.price{color:var(--ink);font-weight:var(--fw-semibold);font-size:17.5px;margin-top:2px}
+.price s{color:var(--muted);font-weight:var(--fw-regular);font-size:.88em;margin-inline-end:8px}
 
 /* colour dots: the other colours of the same design */
-.dots{display:flex;justify-content:center;gap:9px;margin-top:10px}
+.dots{display:flex;justify-content:center;gap:10px;margin-top:8px;min-height:18px}
 .dot{position:relative;width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14)}
 .dot::after{content:"";position:absolute;inset:-6px}
-.dot.on{outline:2px solid var(--green-deep);outline-offset:2px}
+.dot.on{outline:2px solid var(--head);outline-offset:2px}
 .dot:hover{transform:scale(1.15)}
 
 .empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 0}
@@ -72,16 +76,16 @@
 .ph img{width:62%!important;height:auto!important;object-fit:contain!important;opacity:.28;transform:none!important}
 
 /* shared: size chips (product page + quick add) */
-.opt-l{font-weight:var(--fw-medium);margin-bottom:10px;color:var(--green-deep)}
+.opt-l{font-weight:var(--fw-medium);margin-bottom:10px;color:var(--head)}
 .sizes{display:flex;gap:10px;flex-wrap:wrap}
 .sizes button{min-width:50px;height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-weight:var(--fw-semibold);transition:border-color .2s,background .2s,color .2s}
 .sizes button:hover{border-color:var(--primary-deep)}
-.sizes button.on{background:var(--green-deep);border-color:var(--green-deep);color:#fff}
+.sizes button.on{background:var(--head);border-color:var(--head);color:#fff}
 .sizes.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
 /* quick-add bottom sheet (<dialog id="dlg">) */
-dialog.sheet{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:20px;width:min(420px,calc(100% - 24px));box-shadow:0 30px 60px -30px rgba(0,60,48,.6)}
+dialog.sheet{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:20px;width:min(420px,calc(100% - 24px));box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
 dialog.sheet::backdrop{background:rgba(70,30,48,.35)}
 .qa{position:relative;padding:22px}
 .qa-x{position:absolute;top:8px;inset-inline-end:14px;font-size:30px;line-height:1;color:var(--muted)}
@@ -89,7 +93,20 @@ dialog.sheet::backdrop{background:rgba(70,30,48,.35)}
 .qa-img{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--pink-wash);background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#f6acc4) 8%,var(--surface)),color-mix(in srgb,var(--tint,#f6acc4) 22%,var(--surface)))}
 .qa-img>img,.qa-img>.ph{width:100%;height:100%;object-fit:cover}
 .qa-img .cutwrap{padding:6% 4% 4%}
-.qa h4{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:20px;line-height:1.35;color:var(--green-deep);padding-inline-end:22px}
+.qa h4{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:20px;line-height:1.35;color:var(--head);padding-inline-end:22px}
 .qa .sizes{margin-bottom:20px}
 .qa-more{display:block;text-align:center;margin-top:14px;color:var(--muted);font-size:16px;text-decoration:underline;text-underline-offset:4px}
 @media (max-width:760px){dialog.sheet{margin:auto auto 0;width:100%;border-radius:20px 20px 0 0}}
+
+/* phones: smaller overlay buttons, tighter text, bigger colour-dot tap area */
+@media (max-width:760px){
+  .card .img{border-radius:14px}
+  .wish{top:8px;inset-inline-end:8px;width:34px;height:34px}
+  .wish svg{width:18px;height:18px}
+  .badge{top:8px;inset-inline-start:8px;font-size:13px;padding:1px 10px}
+  .card h3{font-size:17.5px;line-height:1.4}
+  .price{font-size:16.5px}
+  .dot{width:18px;height:18px}
+  .dot::after{inset:-7px}
+  .grid>.card{contain-intrinsic-size:auto 330px}
+}
