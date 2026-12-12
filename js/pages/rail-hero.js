@@ -67,7 +67,7 @@ function build(){G.innerHTML="";pieces=[];const Hf=c.fh*u,cord=c.cord*u;
       const sh=el("sh"),sd=Hf*.34;sh.style.cssText=`width:${sd}px;left:${-sd/2}px;top:${h+4*u}px`;
       const hit=el("hit","button");hit.setAttribute("aria-label",`${it.name}، ${MONEYT(it.price)}`);hit.style.cssText=`width:${c.gap*u}px;left:${-c.gap*u/2}px;height:${h}px`;
       hit.onpointerenter=e=>{if(e.pointerType==="mouse"&&!dragging&&!busy)setHov(i)};hit.onpointerleave=e=>{if(e.pointerType==="mouse")setHov(-1)};
-      hit.onclick=()=>{if(moved)return;if(TOUCH&&hov!==i){setHov(i);return}openQV(i)};
+      hit.onclick=()=>{if(moved)return;if(TOUCH&&hov!==i){setHov(i);return}goProduct(i)};
       if((it.scale||1)===1)g.prepend(sh); /* half-body pieces hang above the floor: no floor shadow */
       g.append(hit)}
     G.append(g);pieces.push({g,dr,sw,it,a:0,av:0,off:0,h})})}
@@ -107,6 +107,12 @@ rh.addEventListener("wheel",e=>{if(qv.classList.contains("on")||!max)return;if(M
 addEventListener("keydown",e=>{if(e.key==="Escape"){qv.classList.contains("on")&&closeQV();return}
   const r=rh.getBoundingClientRect();if(qv.classList.contains("on")||r.bottom<0||r.top>innerHeight||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;
   if(e.key==="ArrowRight")tgt=clamp(tgt+c.gap*u,0,max);if(e.key==="ArrowLeft")tgt=clamp(tgt-c.gap*u,0,max)});
+
+/* click a piece on the rail → its real product page (product.html), the same page every other product opens */
+let going=false;
+function goProduct(i){if(going)return;const it=pieces[i].it;going=true;setHov(-1);rh.classList.add("leaving");
+  setTimeout(()=>{location.href="product.html?id="+encodeURIComponent(it.id)},RM?0:320)}
+addEventListener("pageshow",e=>{if(e.persisted){going=false;rh.classList.remove("leaving")}});
 
 // quick-view: the figure hangs from a rod at the top of the screen, info panel beside it (bottom sheet on phones)
 let panelH=0; // phone: real height of the info sheet, measured in openQV so the piece gets all the space above it

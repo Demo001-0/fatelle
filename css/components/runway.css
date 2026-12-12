@@ -61,22 +61,26 @@ html[data-theme="dark"] .rw .rw-stage{background:radial-gradient(ellipse 60% 70%
 
 /* ───── the 3D room (js/features/runway3d.js adds .rw3d once WebGL is up; without it nothing below applies) ───── */
 .rw-gl{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
-.rw3d{
-  /* the room is a dark theatre in both themes: the section borrows the dark tokens */
-  --paper:#131110; --surface:#1c1917; --line:rgba(241,238,229,.13); --head:#f4f0e6; --ink:#e8e3d6; --muted:#c3b9ab; --black:#151515;
-  --shadow:0 14px 34px -18px rgba(0,0,0,.85); --pink-ink:var(--pink); color:var(--ink);background:#0b0709}
-.rw3d .rw-stage,html[data-theme="dark"] .rw.rw3d .rw-stage,html:not([dir="ltr"]) .rw3d .rw-stage{background:#0b0709}
+.rw3d{color:var(--ink);background:var(--pink-wash)}                                   /* light theme: a bright blush studio (the shader fades between the two looks) */
+html .rw3d .rw-stage,html:not([dir="ltr"]) .rw3d .rw-stage{background:var(--pink-wash)}
 .rw3d .rw-line{display:none}
-/* lens vignette + a little film grain over the picture, under the texts */
+/* soft vignette + a little film grain over the picture, under the texts */
 .rw3d .rw-stage::before,.rw3d .rw-stage::after{content:"";position:absolute;inset:0;z-index:110;pointer-events:none}
-.rw3d .rw-stage::before{background:radial-gradient(ellipse 90% 85% at 50% 52%,transparent 52%,rgba(5,3,4,.62) 100%),linear-gradient(rgba(5,3,4,.55),transparent 22%)}
+.rw3d .rw-stage::before{background:radial-gradient(ellipse 90% 85% at 50% 52%,transparent 60%,rgba(246,172,196,.3) 100%),linear-gradient(rgba(255,255,255,.38),transparent 22%)}
 .rw3d .rw-stage::after{opacity:.07;mix-blend-mode:overlay;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.rw3d .rw-title{color:#f6efe8;text-shadow:0 2px 30px rgba(0,0,0,.55)}
-.rw3d .rw-intro p{color:rgba(246,239,232,.78);text-shadow:0 1px 14px rgba(0,0,0,.7)}
-.rw3d .rw-look,.rw3d .rw-shop{color:#f6efe8;text-shadow:0 1px 14px rgba(0,0,0,.7)}
-.rw3d .rw-ring{border-color:#f6efe8}
 .rw3d .rw-ring.drag{border-color:var(--primary)}
-.rw3d .rw-card.alt{background:#17110f}
 .rw3d .rw-meta h3 a{color:var(--head)}
+/* dark theme: the room is a dark theatre, the section borrows the dark tokens */
+html[data-theme="dark"] .rw3d{
+  --paper:#131110; --surface:#1c1917; --line:rgba(241,238,229,.13); --head:#f4f0e6; --ink:#e8e3d6; --muted:#c3b9ab; --black:#151515;
+  --shadow:0 14px 34px -18px rgba(0,0,0,.85); --pink-ink:var(--pink); color:var(--ink);background:#0b0709}
+html[data-theme="dark"] .rw.rw3d .rw-stage,html[data-theme="dark"]:not([dir="ltr"]) .rw3d .rw-stage{background:#0b0709}
+html[data-theme="dark"] .rw3d .rw-stage::before{background:radial-gradient(ellipse 90% 85% at 50% 52%,transparent 52%,rgba(5,3,4,.62) 100%),linear-gradient(rgba(5,3,4,.55),transparent 22%)}
+html[data-theme="dark"] .rw3d .rw-title{color:#f6efe8;text-shadow:0 2px 30px rgba(0,0,0,.55)}
+html[data-theme="dark"] .rw3d .rw-intro p{color:rgba(246,239,232,.78);text-shadow:0 1px 14px rgba(0,0,0,.7)}
+html[data-theme="dark"] .rw3d .rw-look,html[data-theme="dark"] .rw3d .rw-shop{color:#f6efe8;text-shadow:0 1px 14px rgba(0,0,0,.7)}
+html[data-theme="dark"] .rw3d .rw-ring{border-color:#f6efe8}
+html[data-theme="dark"] .rw3d .rw-ring.drag{border-color:var(--primary)}
+html[data-theme="dark"] .rw3d .rw-card.alt{background:#17110f}
 @media (prefers-reduced-motion:reduce){.rw3d .rw-stage::after{display:none}}

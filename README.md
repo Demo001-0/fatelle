@@ -42,7 +42,7 @@ Products without `img` show a neutral Fatelle placeholder, and are **hidden from
 Language: the site opens in Arabic. The globe button in the header switches to English (Cormorant Garamond + Assistant, self-hosted) and remembers the choice. English strings live in `js/core/lang.js`.
 
 ## Hero rail (pages/home.html)
-The hero shows the pieces in `js/data/rail-products.js`: each hangs from the rail in side view, turns to the front on hover, and opens a quick view (front / side) on click.
+The hero shows the pieces in `js/data/rail-products.js`: each hangs from the rail in side view, turns to the front on hover, and opens its product page (`product.html?id=…`, the same page as every other product) on click. (The old full-screen quick view is still in the code but is no longer opened.)
 To add a piece: put `<name>-side.webp` and `<name>-front.webp` (transparent background, same height, head at the top) in `assets/images/hero/` and add one entry to `RAIL_PRODUCTS`.
 Empty "قريبًا" hangers keep places free until the rail holds `RAIL_MIN_SLOTS` pieces (default 8); every product you add replaces one. Set `RAIL_MIN_SLOTS = 0` to hide them.
 Prices on the rail are placeholders (1,450 / 1,590 / 1,690 / 1,790 SAR) — edit them in the same file. The hero's "add to cart" is still visual only (these pieces are not in `products.js`).
@@ -80,7 +80,7 @@ The hero title neither shakes nor changes colour. All of it is skipped when the 
 ## Colour system & dark mode
 - **One palette**: pink `#f6acc4`, green `#058059`, black `#151515`, sand `#e3c395`, cream `#f1eee5`. Every other tone in `css/base/tokens-and-reset.css` is a mix of these (`color-mix`). Pink stays on the hero, buttons and badges only; hover / focus / small accents use the brand green (`--primary-deep`).
 - **Product photos** sit on neutral cream/sand tiles (`--tile`, `--tile-flat`, `--tile-glow`) — never pink, never tinted by the product colour.
-- **Dark mode** (`css/base/dark.css` + `js/features/theme.js`): toggle in the header, remembered in `localStorage["ft-theme"]`, first visit follows the system. Dark tokens are defined once in `html[data-theme="dark"]`; product tiles stay cream so dark garments keep contrast.
+- **Dark mode** (`css/base/dark.css` + `js/features/theme.js`): toggle in the header, remembered in `localStorage["ft-theme-v2"]`; the site always opens in light mode (it no longer follows the system). The Fatelle Show room is a bright blush studio in light mode and a dark theatre in dark mode. Dark tokens are defined once in `html[data-theme="dark"]`; product tiles stay cream so dark garments keep contrast.
 
 ## Desktop header (≥1025px)
 A floating, see-through glass pill (`css/components/header.css`, last block) — the hero / pink title band runs underneath it (header `margin-bottom:-84px`; `rail-hero.js` pushes its stage down by the same overlap), so there is no empty strip above it: logo · links | search · wishlist · bag · theme · language. Every link has two icons built in `js/components/layout.js` (`NI`): outline = inactive, filled = active (CSS swaps them; active also gets bold text and a soft pink capsule). Phones/tablets keep their own compact pill and side menu.

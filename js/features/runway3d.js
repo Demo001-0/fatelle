@@ -1,5 +1,5 @@
 /* js/features/runway3d.js — "the room": Fatelle Show as a real 3D stage (raw WebGL, no library).
-   The camera walks inside a dark theatre: a glossy floor with a lit runway strip, a draped back wall, and a spotlight
+   The camera walks inside a theatre (dark in the dark theme, a bright blush studio in the light theme — uniform uTh): a glossy floor with a lit runway strip, a draped back wall, and a spotlight
    hanging above every look. Each look is a photo standing in real 3D space — it comes closer / moves away with true
    perspective, casts a soft shadow on the floor (projected from its own spotlight), has a contact shadow under each shoe
    and a blurred mirror image in the floor. Pieces far away fall out of focus and into the haze.
@@ -24,7 +24,7 @@
   /* the room: ray-cast floor + back wall, one full-screen quad */
   const BG_VS = `attribute vec2 a; void main(){ gl_Position = vec4(a * 2. - 1., 0., 1.); }`;
   const BG_FS = PREC + NOISE + `
-    uniform vec3 uCam; uniform vec4 uPr, uLine; uniform vec2 uRes, uGlow; uniform float uT, uZW;
+    uniform vec3 uCam; uniform vec4 uPr, uLine; uniform vec2 uRes, uGlow; uniform float uT, uZW, uTh;
     uniform vec4 uSpot[${MAXS}], uLamp[${MAXS}];
     vec3 wall(vec2 xy){                                      /* the draped backdrop, lit from behind the far end of the runway */
       float x = xy.x;
@@ -35,34 +35,41 @@
       vec3 deep = vec3(.052, .031, .042), plum = vec3(.21, .10, .14), pink = vec3(.96, .64, .76);
       vec3 c = mix(deep, plum, f * .75) * (.34 + .85 * glow);
       c += pink * glow * glow * (.10 + .16 * f);
-      return c * up;
+      c *= up;
+      float sh = (1. - f) * .6 * (1. - .45 * glow);                /* light theme: pale blush drapes, folds a little deeper pink */
+      vec3 cl = mix(vec3(1., .955, .955), vec3(.89, .71, .79), sh);
+      cl *= .94 + .1 * glow;
+      cl = mix(vec3(.94, .84, .88), cl, up);
+      return mix(c, cl, uTh);
     }
     vec3 floorCol(vec3 P, vec3 rd, float t){
       vec2 q = P.xz;
       float n = vnoise(q * 1.7) * .5 + vnoise(q * 5.3) * .25;
-      vec3 col = vec3(.038, .026, .033) + n * .012;
+      vec3 col = mix(vec3(.038, .026, .033) + n * .012, vec3(.935, .87, .885) + n * .014, uTh);
       vec2 tg = abs(fract(q / 1.2 - .5) - .5) * 1.2;           /* faint tile seams */
-      col -= smoothstep(.014, .0, min(tg.x, tg.y)) * .012;
+      col -= smoothstep(.014, .0, min(tg.x, tg.y)) * mix(.012, .06, uTh);
       vec2 rel = q - uLine.xy; float s = dot(rel, uLine.zw), e = dot(rel, vec2(-uLine.w, uLine.z));
       float inS = 1. - smoothstep(STRIPW - .06, STRIPW + .06, abs(e));
-      col = mix(col, vec3(.082, .058, .068) + n * .015, inS);
+      col = mix(col, mix(vec3(.082, .058, .068) + n * .015, vec3(.99, .955, .965) + n * .01, uTh), inS);
       float edge = abs(abs(e) - STRIPW), dash = mix(.4, 1., smoothstep(.1, .5, fract(s / .725)));
-      col += vec3(1., .6, .77) * (exp(-edge * 60.) * .75 * dash + exp(-edge * 7.) * .07);
+      float ln = exp(-edge * 60.) * .75 * dash + exp(-edge * 7.) * .07;
+      col = mix(col + vec3(1., .6, .77) * ln, mix(col, vec3(.93, .45, .62), clamp(ln * 1.05, 0., .9)), uTh);
       for (int i = 0; i < ${MAXS}; i++) {                       /* pools of light under every spotlight */
         float dd = length(q - uSpot[i].xy), pl = smoothstep(uSpot[i].w, 0., dd); pl *= pl;
-        col += vec3(1., .82, .79) * pl * uSpot[i].z * .5 * (.75 + .5 * n);
+        col += vec3(1., .82, .79) * pl * uSpot[i].z * mix(.5, .1, uTh) * (.75 + .5 * n);
       }
       vec3 rr = vec3(rd.x, -rd.y, rd.z);                        /* mirror: the backdrop and the lamps, reflected */
       float tw = (uZW - P.z) / rr.z; vec3 W = P + rr * tw;
       float fres = .05 + .95 * pow(1. - clamp(-rd.y, 0., 1.), 5.);
-      col += wall(W.xy) * fres * mix(.55, 1.25, inS);
+      vec3 wc = wall(W.xy);
+      col = mix(col + wc * fres * mix(.55, 1.25, inS), mix(col, wc * .985, clamp(fres * mix(.4, .65, inS), 0., 1.)), uTh);
       rr.x += (vnoise(P.xz * vec2(3., .7)) - .5) * .03;
       for (int i = 0; i < ${MAXS}; i++) {
         vec3 tl = normalize(uLamp[i].xyz - P);
-        col += vec3(1., .8, .78) * pow(max(dot(rr, tl), 0.), 80.) * uLamp[i].w * .55 * (.5 + inS);
+        col += vec3(1., .8, .78) * pow(max(dot(rr, tl), 0.), 80.) * uLamp[i].w * .55 * (.5 + inS) * (1. - .8 * uTh);
       }
       float fog = 1. - exp(-t * .06);
-      return mix(col, wall(vec2(W.x, .5)) * .9, fog * .85);
+      return mix(col, wall(vec2(W.x, .5)) * mix(.9, 1., uTh), fog * .85);
     }
     void main(){
       vec2 ndc = gl_FragCoord.xy / uRes * 2. - 1.;
@@ -111,7 +118,7 @@
     }`;
   /* light and dark that is not a photo: shafts, glows, contact shadows, lamp housings */
   const F_FS = PREC + NOISE + `
-    uniform float uFx, uI, uT; uniform vec3 uCol; varying vec2 vA; varying vec3 vP;
+    uniform float uFx, uI, uT, uTh; uniform vec3 uCol; varying vec2 vA; varying vec3 vP;
     void main(){
       vec2 q = vA * 2. - 1.;
       if (uFx < .5) {                                       /* shaft of light: wide at the floor, tight at the lamp */
@@ -124,7 +131,7 @@
         float r = length(q); gl_FragColor = vec4(0., 0., 0., pow(clamp(1. - r, 0., 1.), 1.4) * uI);
       } else {                                              /* lamp housing */
         vec2 b = abs(q) - vec2(.76, .7); float sd = length(max(b, vec2(0.))) + min(max(b.x, b.y), 0.) - .22, m = 1. - smoothstep(-.02, .03, sd);
-        vec3 c = mix(vec3(.03, .022, .028), vec3(.2, .15, .16), (1. - vA.y) * (1. - vA.y));
+        vec3 c = mix(mix(vec3(.03, .022, .028), vec3(.2, .15, .16), (1. - vA.y) * (1. - vA.y)), mix(vec3(.66, .6, .63), vec3(.97, .94, .95), (1. - vA.y) * (1. - vA.y)), uTh);
         gl_FragColor = vec4(c * m, m);
       }
     }`;
@@ -152,9 +159,9 @@
     if (!gl) return null;
     let BG, MD, FX;
     try {
-      BG = program(gl, BG_VS, BG_FS, "uCam uPr uLine uRes uGlow uT uZW uSpot uLamp");
+      BG = program(gl, BG_VS, BG_FS, "uCam uPr uLine uRes uGlow uT uZW uTh uSpot uLamp");
       MD = program(gl, Q_VS, M_FS, "uVP uC uUp uR uLamp uW uMode uTex uBias uAlpha uLight uFog uRefl uShadow uBlur uPad uHaze");
-      FX = program(gl, Q_VS, F_FS, "uVP uC uUp uR uLamp uW uMode uFx uI uT uCol");
+      FX = program(gl, Q_VS, F_FS, "uVP uC uUp uR uLamp uW uMode uFx uI uT uTh uCol");
     } catch (e) { return null; }
 
     /* textures: power-of-two copies of the photos so they can be mip-mapped (that is what makes the far looks blur smoothly) */
@@ -213,6 +220,8 @@
 
     /* ───────────── state ───────────── */
     let P = 0, Pprev = 0, vel = 0, ptx = 0, pty = 0, px = 0, py = 0, t0 = performance.now(), raf = 0, vis = true, alive = true, lastT = performance.now(), fn = 0, slow = 0, nowT = 0;
+    const themeT = () => document.documentElement.dataset.theme === "dark" ? 0 : 1;   /* 1 = light studio, 0 = dark theatre; th eases between them */
+    let th = themeT();
     const rects = new Array(N).fill(null), mat = new Float32Array(16), lampPos = [[0, 0, 0]];
     const spots = new Float32Array(MAXS * 4), lamps = new Float32Array(MAXS * 4);
 
@@ -244,7 +253,7 @@
 
       gl.disable(gl.BLEND); gl.useProgram(BG.p);
       gl.uniform3f(BG.uCam, cx, cy, cz); gl.uniform4f(BG.uPr, Px, Py, ox, oy); gl.uniform4f(BG.uLine, L.line[0], L.line[1], L.line[2], L.line[3]);
-      gl.uniform2f(BG.uRes, cv.width, cv.height); gl.uniform2f(BG.uGlow, L.glow[0], L.glow[1]); gl.uniform1f(BG.uT, t); gl.uniform1f(BG.uZW, L.zw);
+      gl.uniform2f(BG.uRes, cv.width, cv.height); gl.uniform2f(BG.uGlow, L.glow[0], L.glow[1]); gl.uniform1f(BG.uT, t); gl.uniform1f(BG.uZW, L.zw); gl.uniform1f(BG.uTh, th);
       gl.uniform4fv(BG.uSpot, spots); gl.uniform4fv(BG.uLamp, lamps);
       gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       gl.enable(gl.BLEND);
@@ -254,7 +263,7 @@
         gl.uniform2f(u.uW, w0, w1); gl.uniform3f(u.uLamp, lamp[0], lamp[1], lamp[2]); gl.uniform1f(u.uMode, mode); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
       const RIGHT = [1, 0, 0], NOL = [0, 0, 0];
-      const fx = (kind, C, Up, w0, w1, I, col, mode = 0) => { gl.useProgram(FX.p); gl.uniform1f(FX.uFx, kind); gl.uniform1f(FX.uI, I); gl.uniform1f(FX.uT, t); gl.uniform3f(FX.uCol, col[0], col[1], col[2]); quad(FX, C, Up, RIGHT, w0, w1, NOL, mode); };
+      const fx = (kind, C, Up, w0, w1, I, col, mode = 0) => { const k = kind < 1.5 ? 1 - .72 * th : kind < 2.5 ? 1 - .25 * th : 1; gl.useProgram(FX.p); gl.uniform1f(FX.uFx, kind); gl.uniform1f(FX.uTh, th); gl.uniform1f(FX.uI, I * k); gl.uniform1f(FX.uT, t); gl.uniform3f(FX.uCol, col[0], col[1], col[2]); quad(FX, C, Up, RIGHT, w0, w1, NOL, mode); };
       const WARM = [1, .86, .83];
 
       for (const it of items) {
@@ -262,12 +271,12 @@
         const I = it.I !== undefined ? it.I : lightOf(d), Lp = it.L || [X, LAMP_Y, -D + .85];
         const C = [X, -(1 - fl) * HM + bob, -D], Up = [0, HM, 0];
         const hpx = Py * HM / D * .5 * H, wpx = Py * w / D * .5 * H, bl = blurOf(d);
-        const fog = sstep(.8, 5.2, d) * .85, light = mix(.5, 1.12, clamp(I, 0, 1)), haze = [.24, .15, .2];
+        const fog = sstep(.8, 5.2, d) * .85, light = mix(mix(.5, .88, th), mix(1.12, 1.02, th), clamp(I, 0, 1)), haze = [mix(.24, .97, th), mix(.15, .9, th), mix(.2, .93, th)];
         const padX = clamp(bl / wpx * 1.4, 0, .7), padY = clamp(bl / hpx * 1.4, 0, .3), wp = w * (1 + 2 * padX);
         gl.useProgram(MD.p); gl.uniform1i(MD.uTex, 0); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
         gl.uniform2f(MD.uBlur, bl / wpx, bl / hpx); gl.uniform1f(MD.uBias, clamp(Math.log2(1 + bl) * .9 - .3, 0, 4.5)); gl.uniform1f(MD.uAlpha, a);
         gl.uniform1f(MD.uLight, light); gl.uniform1f(MD.uFog, fog); gl.uniform3f(MD.uHaze, haze[0], haze[1], haze[2]);
-        gl.uniform1f(MD.uShadow, .5 * clamp(.35 + I, 0, 1) * a * (1 - fog * .6)); gl.uniform1f(MD.uRefl, mix(.3, .5, clamp(d / 4, 0, 1)));
+        gl.uniform1f(MD.uShadow, .5 * clamp(.35 + I, 0, 1) * a * (1 - fog * .6)); gl.uniform1f(MD.uRefl, mix(.3, .5, clamp(d / 4, 0, 1)) * mix(1, .75, th));
         /* shadow of the look on the floor, projected from its own spotlight */
         gl.uniform2f(MD.uPad, padX, 0); quad(MD, [X, 0, -D], Up, RIGHT, wp, wp, Lp, 2);
         /* contact shadow under every shoe */
@@ -294,7 +303,8 @@
       const dt = Math.min(.05, (now - lastT) / 1000) || .016; lastT = now; nowT = now;
       vel += ((P - Pprev) / dt - vel) * Math.min(1, dt * 8); Pprev = P;
       px += (ptx - px) * Math.min(1, dt * 3.2); py += (pty - py) * Math.min(1, dt * 3.2);
-      const moving = Math.abs(vel) > .01 || Math.abs(ptx - px) > .004 || Math.abs(pty - py) > .004;
+      const tt = themeT(); th = RM ? tt : th + (tt - th) * Math.min(1, dt * 5); if (Math.abs(tt - th) < .003) th = tt;
+      const moving = Math.abs(vel) > .01 || Math.abs(ptx - px) > .004 || Math.abs(pty - py) > .004 || th !== tt;
       if (moving || RM || !(fn++ & 1)) {                      /* resting: 30 fps is plenty for the slow ambient motion */
         render(now);
         if (moving) { slow = dt > .026 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && scale > .6) { scale *= .85; slow = 0; layout(); } }
@@ -311,13 +321,14 @@
     stage.addEventListener("pointermove", onMove); stage.addEventListener("pointerleave", onLeave);
     const io = "IntersectionObserver" in window ? new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis) wake(); }) : null; if (io) io.observe(stage);
     const onVis = () => wake(); document.addEventListener("visibilitychange", onVis);
+    const mo = new MutationObserver(() => wake()); mo.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     const ro = "ResizeObserver" in window ? new ResizeObserver(() => { layout(); wake(); render(performance.now()); }) : null; if (ro) ro.observe(stage);
     cv.addEventListener("webglcontextlost", e => { e.preventDefault(); destroy(); if (o.onLost) o.onLost(); });
 
     function destroy() {
       if (!alive) return; alive = false; cancelAnimationFrame(raf);
       stage.removeEventListener("pointermove", onMove); stage.removeEventListener("pointerleave", onLeave); document.removeEventListener("visibilitychange", onVis);
-      if (io) io.disconnect(); if (ro) ro.disconnect(); cv.remove();
+      if (io) io.disconnect(); if (ro) ro.disconnect(); mo.disconnect(); cv.remove();
     }
 
     stage.insertBefore(cv, stage.firstChild); layout(); render(performance.now()); wake();

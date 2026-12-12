@@ -1,5 +1,5 @@
-/* css/base/dark.css — dark theme. Toggle button in the header (js/features/theme.js, saved as localStorage "ft-theme");
-   first visit follows the system. Every dark tone is a mix of the brand palette; product photos stay on cream tiles so dark garments keep contrast. */
+/* css/base/dark.css — dark theme. Toggle button in the header (js/features/theme.js, saved as localStorage "ft-theme-v2");
+   the site always opens in light mode. Every dark tone is a mix of the brand palette; product photos stay on cream tiles so dark garments keep contrast. */
 html[data-theme="dark"]{
   color-scheme:dark;
   --paper:#131110; --surface:#1c1917; --line:rgba(241,238,229,.13);

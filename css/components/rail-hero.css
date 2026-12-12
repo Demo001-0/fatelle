@@ -1,7 +1,7 @@
 /* "The Rail" hero — every size is calc(N * var(--u)); JS sets --u from the hero's size. */
 .rh{--u:1px;--zt:120;--zb:120;position:relative;overflow:hidden;background:linear-gradient(180deg,var(--pink-wash),var(--pink-soft));direction:ltr;user-select:none;-webkit-user-select:none;color:var(--head)}
 .rh-stage{position:absolute;inset:var(--off,0px) 0 0 0;transition:opacity .45s,filter .45s}
-body.qv-open .rh-stage{opacity:0;filter:blur(8px);pointer-events:none}
+body.qv-open .rh-stage,.rh.leaving .rh-stage{opacity:0;filter:blur(8px);pointer-events:none}
 .rh-title{position:absolute;z-index:3;top:calc(66*var(--u));left:0;right:0;margin:0 auto;display:flex;justify-content:center;flex-wrap:wrap;gap:0 .24em;direction:rtl;text-align:center;font:var(--fw-heading) calc(62*var(--u))/1.25 var(--font-display)}
 .rh-title span:nth-child(1){color:var(--head)}.rh-title span:nth-child(2){color:var(--ink)}
 .rh-title span:nth-child(3){background:linear-gradient(90deg,var(--green),var(--green));-webkit-background-clip:text;background-clip:text;color:transparent}
