@@ -10,7 +10,7 @@
    API: FtRunway3D.mount({ stage, imgs, looks, rtl, onLost }) → Promise<{ set(p), resize(), hit(x, y), destroy() } | null> */
 (function () {
   const RM = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const HM = 1.75, SZ = 1.45, LAMP_Y = 3.9, MAXS = 7, STRIPW = 1.05, TH = Math.tan(19 * Math.PI / 180);   /* figure height (m), spacing between looks, lamp height, lamps drawn at once, runway half-width, tan(fov/2) */
+  const HM = 1.75, SZ = 1.45, LAMP_Y = 3.9, MAXS = innerWidth <= 820 ? 3 : 7, STRIPW = 1.05, TH = Math.tan(19 * Math.PI / 180);   /* figure height (m), spacing between looks, lamp height, lamps drawn at once, runway half-width, tan(fov/2) */
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x)), mix = (a, b, t) => a + (b - a) * t, wrap = (x, n) => ((x % n) + n) % n;
   const sstep = (a, b, x) => { const t = clamp((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
   const pot = (n, up) => 2 ** (up ? Math.ceil(Math.log2(n)) : Math.round(Math.log2(n)));
@@ -36,27 +36,27 @@
       vec3 c = mix(deep, plum, f * .75) * (.34 + .85 * glow);
       c += pink * glow * glow * (.10 + .16 * f);
       c *= up;
-      float sh = (1. - f) * .6 * (1. - .45 * glow);                /* light theme: pale blush drapes, folds a little deeper pink */
-      vec3 cl = mix(vec3(1., .955, .955), vec3(.89, .71, .79), sh);
-      cl *= .94 + .1 * glow;
-      cl = mix(vec3(.94, .84, .88), cl, up);
+      float sh = (1. - f) * .5 * (1. - .4 * glow);                 /* light theme: cream-blush drapes (same cream + pink as the page), folds a little deeper */
+      vec3 cl = mix(vec3(.962, .905, .895), vec3(.905, .79, .80), sh);
+      cl *= .975 + .05 * glow;
+      cl = mix(vec3(.93, .86, .865), cl, up);
       return mix(c, cl, uTh);
     }
     vec3 floorCol(vec3 P, vec3 rd, float t){
       vec2 q = P.xz;
       float n = vnoise(q * 1.7) * .5 + vnoise(q * 5.3) * .25;
-      vec3 col = mix(vec3(.038, .026, .033) + n * .012, vec3(.935, .87, .885) + n * .014, uTh);
+      vec3 col = mix(vec3(.038, .026, .033) + n * .012, vec3(.925, .885, .875) + n * .012, uTh);
       vec2 tg = abs(fract(q / 1.2 - .5) - .5) * 1.2;           /* faint tile seams */
-      col -= smoothstep(.014, .0, min(tg.x, tg.y)) * mix(.012, .06, uTh);
+      col -= smoothstep(.014, .0, min(tg.x, tg.y)) * mix(.012, .04, uTh);
       vec2 rel = q - uLine.xy; float s = dot(rel, uLine.zw), e = dot(rel, vec2(-uLine.w, uLine.z));
       float inS = 1. - smoothstep(STRIPW - .06, STRIPW + .06, abs(e));
-      col = mix(col, mix(vec3(.082, .058, .068) + n * .015, vec3(.99, .955, .965) + n * .01, uTh), inS);
+      col = mix(col, mix(vec3(.082, .058, .068) + n * .015, vec3(.965, .935, .925) + n * .008, uTh), inS);
       float edge = abs(abs(e) - STRIPW), dash = mix(.4, 1., smoothstep(.1, .5, fract(s / .725)));
       float ln = exp(-edge * 60.) * .75 * dash + exp(-edge * 7.) * .07;
-      col = mix(col + vec3(1., .6, .77) * ln, mix(col, vec3(.93, .45, .62), clamp(ln * 1.05, 0., .9)), uTh);
+      col = mix(col + vec3(1., .6, .77) * ln, mix(col, vec3(.90, .50, .66), clamp(ln * 1.05, 0., .9)), uTh);
       for (int i = 0; i < ${MAXS}; i++) {                       /* pools of light under every spotlight */
         float dd = length(q - uSpot[i].xy), pl = smoothstep(uSpot[i].w, 0., dd); pl *= pl;
-        col += vec3(1., .82, .79) * pl * uSpot[i].z * mix(.5, .1, uTh) * (.75 + .5 * n);
+        col += vec3(1., .82, .79) * pl * uSpot[i].z * mix(.5, .05, uTh) * (.75 + .5 * n);
       }
       vec3 rr = vec3(rd.x, -rd.y, rd.z);                        /* mirror: the backdrop and the lamps, reflected */
       float tw = (uZW - P.z) / rr.z; vec3 W = P + rr * tw;
@@ -213,20 +213,21 @@
       const e = clamp(-d, 0, 1.2), D = L.dist0 - e * SZ * .82, Xex = sg * 1.5 * D / L.Px;
       return { X: mix(L.X0, Xex, Math.pow(e, 1.15)), D };
     }
-    const alphaOf = d => sstep(-.85, -.2, d) * (1 - sstep(4.3, 5.6, d));
+    const alphaOf = d => sstep(-.85, -.2, d) * (1 - (phone ? sstep(2.6, 3.8, d) : sstep(4.3, 5.6, d)));
     const lightOf = d => d < 0 ? sstep(-.9, -.05, d) : Math.exp(-d * .55) * (1 - sstep(4, 5.4, d));
     const BLUR = [0, 1.5, 4, 8, 12, 17];
-    const blurOf = d => { const k = clamp(d, 0, 5), a = Math.floor(k), b = Math.min(5, a + 1); return mix(BLUR[a], BLUR[b], k - a) * (phone ? .12 : 1); };   /* phone: the other looks stay almost sharp (they fade into the haze instead) */
+    const blurOf = d => { const k = clamp(d, 0, 5), a = Math.floor(k), b = Math.min(5, a + 1); return mix(BLUR[a], BLUR[b], k - a) * (phone ? 0 : 1); };   /* phone: the other looks stay almost sharp (they fade into the haze instead) */
 
     /* ───────────── state ───────────── */
     let P = 0, Pprev = 0, vel = 0, ptx = 0, pty = 0, px = 0, py = 0, t0 = performance.now(), raf = 0, vis = true, alive = true, lastT = performance.now(), fn = 0, slow = 0, nowT = 0;
+    const lite = () => RM || phone;                                  /* no idle animation on phones: it only draws while you swipe (cooler, lighter) */
     const themeT = () => document.documentElement.dataset.theme === "dark" ? 0 : 1;   /* 1 = light studio, 0 = dark theatre; th eases between them */
     let th = themeT();
     const rects = new Array(N).fill(null), mat = new Float32Array(16), lampPos = [[0, 0, 0]];
     const spots = new Float32Array(MAXS * 4), lamps = new Float32Array(MAXS * 4);
 
     function render(now) {
-      const t = RM ? 0 : (now - t0) / 1000 % 900, speed = clamp(Math.abs(vel), 0, 2.5);
+      const t = lite() ? 0 : (now - t0) / 1000 % 900, speed = clamp(Math.abs(vel), 0, 2.5);
       const zoom = 1 + speed * .012, Px = L.Px * zoom, Py = L.Py * zoom;
       const cx = px * .3, cy = L.camH - py * .06 + Math.sin(t * .6) * .006, cz = -clamp(speed * .22, 0, .4) + Math.sin(t * .45) * .035;
       /* view-projection (off-axis: verticals stay vertical) */
@@ -263,7 +264,7 @@
         gl.uniform2f(u.uW, w0, w1); gl.uniform3f(u.uLamp, lamp[0], lamp[1], lamp[2]); gl.uniform1f(u.uMode, mode); gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
       };
       const RIGHT = [1, 0, 0], NOL = [0, 0, 0];
-      const fx = (kind, C, Up, w0, w1, I, col, mode = 0) => { const k = kind < 1.5 ? 1 - .72 * th : kind < 2.5 ? 1 - .25 * th : 1; gl.useProgram(FX.p); gl.uniform1f(FX.uFx, kind); gl.uniform1f(FX.uTh, th); gl.uniform1f(FX.uI, I * k); gl.uniform1f(FX.uT, t); gl.uniform3f(FX.uCol, col[0], col[1], col[2]); quad(FX, C, Up, RIGHT, w0, w1, NOL, mode); };
+      const fx = (kind, C, Up, w0, w1, I, col, mode = 0) => { const k = kind < 1.5 ? 1 - th : kind < 2.5 ? 1 - .25 * th : 1; if ((kind < 2.5 && I * k < .01) || (kind > 2.5 && th > .995)) return; gl.useProgram(FX.p); gl.uniform1f(FX.uFx, kind); gl.uniform1f(FX.uTh, th); gl.uniform1f(FX.uI, I * k); gl.uniform1f(FX.uT, t); gl.uniform3f(FX.uCol, col[0], col[1], col[2]); quad(FX, C, Up, RIGHT, w0, w1, NOL, mode); };
       const WARM = [1, .86, .83];
 
       for (const it of items) {
@@ -271,18 +272,18 @@
         const I = it.I !== undefined ? it.I : lightOf(d), Lp = it.L || [X, LAMP_Y, -D + .85];
         const C = [X, -(1 - fl) * HM + bob, -D], Up = [0, HM, 0];
         const hpx = Py * HM / D * .5 * H, wpx = Py * w / D * .5 * H, bl = blurOf(d);
-        const fog = sstep(.8, 5.2, d) * .85, light = mix(mix(.5, .88, th), mix(1.12, 1.02, th), clamp(I, 0, 1)), haze = [mix(.24, .97, th), mix(.15, .9, th), mix(.2, .93, th)];
+        const fog = sstep(.8, 5.2, d) * mix(.85, .35, th), light = mix(mix(.5, .93, th), mix(1.12, 1.02, th), clamp(I, 0, 1)), haze = [mix(.24, .95, th), mix(.15, .88, th), mix(.2, .88, th)];
         const padX = clamp(bl / wpx * 1.4, 0, .7), padY = clamp(bl / hpx * 1.4, 0, .3), wp = w * (1 + 2 * padX);
         gl.useProgram(MD.p); gl.uniform1i(MD.uTex, 0); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
         gl.uniform2f(MD.uBlur, bl / wpx, bl / hpx); gl.uniform1f(MD.uBias, clamp(Math.log2(1 + bl) * .9 - .3, 0, 4.5)); gl.uniform1f(MD.uAlpha, a);
         gl.uniform1f(MD.uLight, light); gl.uniform1f(MD.uFog, fog); gl.uniform3f(MD.uHaze, haze[0], haze[1], haze[2]);
         gl.uniform1f(MD.uShadow, .5 * mix(1, .5, th) * clamp(.35 + I, 0, 1) * a * (1 - fog * .6)); gl.uniform1f(MD.uRefl, mix(.3, .5, clamp(d / 4, 0, 1)) * mix(1, .75, th));
         /* shadow of the look on the floor, projected from its own spotlight */
-        gl.uniform2f(MD.uPad, padX, 0); quad(MD, [X, 0, -D], Up, RIGHT, wp, wp, Lp, 2);
+        if (!phone) { gl.uniform2f(MD.uPad, padX, 0); quad(MD, [X, 0, -D], Up, RIGHT, wp, wp, Lp, 2); }
         /* contact shadow under every shoe */
         feet[i].forEach(ft => fx(2, [X + (ft.u - .5) * w, .004, -D + .16], [0, 0, -.34], ft.w * w * 1.35 + .1, ft.w * w * 1.35 + .1, .72 * a * (1 - fog * .5), [0, 0, 0], 0));
         /* mirror image */
-        gl.useProgram(MD.p); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.uniform2f(MD.uPad, padX, 0); quad(MD, C, Up, RIGHT, wp, wp, NOL, 1);
+        if (!phone) { gl.useProgram(MD.p); gl.bindTexture(gl.TEXTURE_2D, tex[i]); gl.uniform2f(MD.uPad, padX, 0); quad(MD, C, Up, RIGHT, wp, wp, NOL, 1); }
         /* light behind and around the look: shaft from the lamp + a glow where it hangs */
         if (I > .01) {
           fx(0, [X, 0, -D - .1], [Lp[0] - X, LAMP_Y, 0], 2.6, .26, .95 * I * a, WARM);
@@ -305,11 +306,11 @@
       px += (ptx - px) * Math.min(1, dt * 3.2); py += (pty - py) * Math.min(1, dt * 3.2);
       const tt = themeT(); th = RM ? tt : th + (tt - th) * Math.min(1, dt * 5); if (Math.abs(tt - th) < .003) th = tt;
       const moving = Math.abs(vel) > .01 || Math.abs(ptx - px) > .004 || Math.abs(pty - py) > .004 || th !== tt;
-      if (moving || RM || !(fn++ & 1)) {                      /* resting: 30 fps is plenty for the slow ambient motion */
+      if (moving || lite() || !(fn++ & 1)) {                      /* resting: 30 fps is plenty for the slow ambient motion */
         render(now);
-        if (moving) { slow = dt > .026 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && scale > .6) { scale *= .85; slow = 0; layout(); } }
+        if (moving) { slow = dt > .026 ? slow + 1 : Math.max(0, slow - 1); if (slow > 24 && scale > .75) { scale *= .85; slow = 0; layout(); } }
       }
-      if (vis && !document.hidden && (!RM || moving)) raf = requestAnimationFrame(frame);
+      if (vis && !document.hidden && (!lite() || moving)) raf = requestAnimationFrame(frame);
     }
     function wake() { if (!raf && alive && vis && !document.hidden) { lastT = performance.now(); raf = requestAnimationFrame(frame); } }
 
