@@ -15,7 +15,7 @@
     id: r.id, name: r.name, cat: r.cat || "Abayas", price: r.price, compare: r.compare || null, available: r.available !== false, desc: r.desc || "",
     img: r.front, imgs: [r.front, r.side], cutout: true, scale: r.scale || 1,
     colors: r.colors || [], colorLabel: r.color, swatch: [].concat(r.swatch || []), sizes: SIZES, family: r.family || null,
-    new: true, rail: true, bg: "#fdf2f6"
+    new: true, rail: true, bg: "#f1eee5"
   }));
   PRODUCTS.unshift(...rail);
 })();

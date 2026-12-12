@@ -25,7 +25,7 @@ const productsTxt = n => n === 0 ? "لا توجد منتجات" : plural(n, "م�
    Add a colour here, then use its key in `colors: []` of a product. */
 const COLORS = {
   sage:{ ar:"أخضر هادي", hex:"#a3a878" }, olive:{ ar:"زيتوني", hex:"#8a937c" }, petrol:{ ar:"أخضر بترولي", hex:"#1f5a4c" },
-  blush:{ ar:"وردي ناعم", hex:"#f2c4d2" }, rose:{ ar:"وردي", hex:"#e29ab4" },
+  blush:{ ar:"وردي ناعم", hex:"#f6acc4" }, rose:{ ar:"وردي", hex:"#d495aa" },
   cream:{ ar:"كريمي", hex:"#e6dfd0" }, sand:{ ar:"رملي", hex:"#d8bd93" }, beige:{ ar:"بيج", hex:"#d9cdc4" },
   cocoa:{ ar:"كاكاو", hex:"#8c6450" }, terracotta:{ ar:"تيراكوتا", hex:"#b55043" }, burgundy:{ ar:"عنابي", hex:"#6b1a33" },
   ash:{ ar:"رمادي فحمي", hex:"#55565c" }, denim:{ ar:"أزرق", hex:"#4a5a80" }, navy:{ ar:"كحلي", hex:"#1b2238" }, black:{ ar:"أسود", hex:"#141414" }

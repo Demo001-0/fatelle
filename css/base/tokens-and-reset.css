@@ -6,20 +6,29 @@
   --head:#151515;         /* headings, nav icons, text on pink and other dark UI — neutral black */
   --sand:#e3c395;
   --cream:#f1eee5;
+  --black:#151515;        /* fixed black — text on pink / on cream tiles in both themes */
+  /* sand ramp (rail, cords, ring): sand lightened / darkened, nothing else */
+  --sand-light:#e9d6b9; --sand-deep:#a99271; --sand-dark:#7c6c55;
+  /* neutral text ramp */
+  --faint:#6f695f;
+  --pink-ink:color-mix(in srgb,var(--pink) 74%,var(--head)); /* the pink the headings sweep to — readable on cream */
+  /* product photo backing: ALWAYS neutral cream / sand (never pink, never tinted by the product colour) */
+  --tile:linear-gradient(180deg,#f4f0e7,#e6dcc8); --tile-flat:#ece5d6;
+  --tile-glow:radial-gradient(ellipse at 50% 38%,#f6f2e9 0,#e6dcc8 82%);
 
   /* soft derived tones (tints of the palette) */
   --paper:#ede8dd;        /* page background */
-  --pink-soft:#f3ccda;
-  --pink-wash:#f6dce6;
+  --pink-soft:color-mix(in srgb,var(--pink) 58%,var(--cream));
+  --pink-wash:color-mix(in srgb,var(--pink) 30%,var(--cream));
   --surface:#f7f3eb;      /* cards, inputs, panels (was pure white) */
-  --sand-soft:#e8d8bd;
-  --green-wash:#d3e3da;
+  --sand-soft:color-mix(in srgb,var(--sand) 60%,var(--cream));
+  --green-wash:color-mix(in srgb,var(--green) 18%,var(--cream));
 
   /* primary (pink) roles */
   --primary:var(--pink);
-  --primary-hover:#f09ab8;  /* hover / pressed state of pink buttons */
-  --primary-deep:#c75a82;   /* pink for focus rings, borders, small glyphs on light backgrounds */
-  --on-primary:var(--head); /* text on pink (contrast 4.6:1) */
+  --primary-hover:color-mix(in srgb,var(--pink) 86%,var(--head));  /* hover / pressed state of pink buttons */
+  --primary-deep:var(--green); /* hover / focus / small accents: the brand green, so the page only ever uses pink + green + black + sand + cream */
+  --on-primary:var(--black); /* text on pink (contrast 4.6:1) */
 
   /* text */
   --ink:#222222;          /* body text (soft black) */

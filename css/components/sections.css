@@ -23,13 +23,13 @@
 .story p{max-width:36em;margin:20px auto 30px;color:var(--muted);font-size:19px}
 /* dua: one large tag hung by two cords from the same brass rail as the hero */
 .dua-rail{position:relative;max-width:860px;margin:0 auto;padding-top:60px}
-.dua-rail::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:6px;background:linear-gradient(#E9DCBC,#C2A877 45%,#7F6743)}
+.dua-rail::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;border-radius:6px;background:linear-gradient(var(--sand-light),var(--sand-deep) 45%,var(--sand-dark))}
 .dua-tag{position:relative;max-width:740px;margin:0 auto;filter:drop-shadow(0 16px 20px rgba(110,60,75,.16))}
-.dua-tag::before,.dua-tag::after{content:"";position:absolute;z-index:1;top:-58px;left:14%;width:1.5px;height:83px;background:#A58E5E}
+.dua-tag::before,.dua-tag::after{content:"";position:absolute;z-index:1;top:-58px;left:14%;width:1.5px;height:83px;background:var(--sand-deep)}
 .dua-tag::after{left:86%}
 .dua-body{position:relative;padding:66px 48px 50px;background:var(--surface);clip-path:polygon(34px 0,calc(100% - 34px) 0,100% 34px,100% 100%,0 100%,0 34px)}
 .dua-body::before{content:"";position:absolute;inset:44px 14px 14px;border:1.5px dashed var(--primary);border-radius:8px;pointer-events:none}
-.dua-body::after{content:"";position:absolute;top:18px;left:0;right:0;height:16px;background:radial-gradient(circle at 14% 50%,var(--pink-soft) 5px,#A58E5E 5.5px 7px,transparent 7.5px),radial-gradient(circle at 86% 50%,var(--pink-soft) 5px,#A58E5E 5.5px 7px,transparent 7.5px)}
+.dua-body::after{content:"";position:absolute;top:18px;left:0;right:0;height:16px;background:radial-gradient(circle at 14% 50%,var(--pink-soft) 5px,var(--sand-deep) 5.5px 7px,transparent 7.5px),radial-gradient(circle at 86% 50%,var(--pink-soft) 5px,var(--sand-deep) 5.5px 7px,transparent 7.5px)}
 .story .dua-body h2{font-size:clamp(22px,2.4vw,28px)}
 .story .dua-body p{max-width:22em;margin:18px auto 0;color:var(--head);font-family:var(--font-ar);font-size:clamp(21px,2.8vw,33px);font-weight:500;line-height:2.1;text-wrap:balance}
 @media (max-width:600px){.dua-body{padding:60px 28px 38px}}

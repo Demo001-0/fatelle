@@ -33,7 +33,7 @@ const face=(p,v,H,top=0)=>{const w=H*(AR[p[v]]||FALLBACK_AR[v]),pv=(p.pivot&&p.p
 const HOV_S=1.2,HOV_Y=12,CORD_TOP=8; // keep in sync with `.g.hov .lift` in css/components/rail-hero.css
 function hook(k){const d=el("hk");
   Object.assign(d.style,{width:24*k+"px",height:20*k+"px",left:-10*k+"px",top:-6*k+"px"});
-  d.innerHTML=`<svg viewBox="0 0 24 20" width="100%" height="100%" aria-hidden="true"><path d="M10 20V13C10 4.6 12 1.7 15 1.7C18.4 1.7 19.6 5 19.6 12" fill="none" stroke="#A58E5E" stroke-width="1.5" stroke-linecap="round"/></svg>`;return d}
+  d.innerHTML=`<svg viewBox="0 0 24 20" width="100%" height="100%" aria-hidden="true"><path d="M10 20V13C10 4.6 12 1.7 15 1.7C18.4 1.7 19.6 5 19.6 12" fill="none" stroke="#a99271" stroke-width="1.5" stroke-linecap="round"/></svg>`;return d}
 function cordEl(cord,k){const d=el("cd");
   Object.assign(d.style,{left:-.75*k+"px",top:CORD_TOP*k+"px",width:1.5*k+"px",height:(cord-CORD_TOP)*k+"px"});
   d.style.setProperty("--cs",(HOV_S*cord+HOV_Y-CORD_TOP)/(cord-CORD_TOP));return d}
@@ -43,7 +43,7 @@ function dotEl(cord,k){const d=el("dt");
 /* empty hanger: dashed abaya outline */
 function ghost(H,cord,k){const w=H*220/560,d=el("sil");
   Object.assign(d.style,{width:w+"px",height:H+"px",left:-w/2+"px",top:cord*k+"px"});
-  d.innerHTML=`<svg viewBox="0 0 220 560" width="100%" height="100%" aria-hidden="true"><path d="M110 8C140 8 158 30 158 64C158 88 150 102 150 114C176 124 190 146 194 180C200 300 208 440 216 548C160 558 60 558 4 548C12 440 20 300 26 180C30 146 44 124 70 114C70 102 62 88 62 64C62 30 80 8 110 8Z" fill="rgba(255,255,255,.28)" stroke="#C4BAAB" stroke-width="2" stroke-dasharray="6 8" stroke-linejoin="round"/>
+  d.innerHTML=`<svg viewBox="0 0 220 560" width="100%" height="100%" aria-hidden="true"><path d="M110 8C140 8 158 30 158 64C158 88 150 102 150 114C176 124 190 146 194 180C200 300 208 440 216 548C160 558 60 558 4 548C12 440 20 300 26 180C30 146 44 124 70 114C70 102 62 88 62 64C62 30 80 8 110 8Z" fill="rgba(255,255,255,.28)" stroke="#ead8bd" stroke-width="2" stroke-dasharray="6 8" stroke-linejoin="round"/>
   </svg>`;return d}
 
 let W,H,u,ph,c,pieces=[],cur=0,tgt=0,vel=0,max=0,hov=-1,dragging=false,moved=false,intro=false,booted=false,qvIdx=-1,qvTok=0,view="front",size="S",busy=false;
@@ -52,7 +52,7 @@ const railY=x=>{const t=(x-W/2)/(W/2);return(c.top+c.sag*(1-t*t))*u};
 const x0=()=>Math.max(c.start,(W/u-(N-1)*c.gap)/2); // centred while everything fits, left-aligned (and scrollable) once it doesn't
 
 function drawRail(){const y0=railY(0),yc=2*railY(W/2)-y0,d=`M0 ${y0}Q${W/2} ${yc} ${W} ${y0}`,sh=`M0 ${y0+4*u}Q${W/2} ${yc+4*u} ${W} ${y0+4*u}`,hi=`M0 ${y0-1.3*u}Q${W/2} ${yc-1.3*u} ${W} ${y0-1.3*u}`;
-  svg.innerHTML=`<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E9DCBC"/><stop offset=".45" stop-color="#C2A877"/><stop offset="1" stop-color="#7F6743"/></linearGradient></defs>
+  svg.innerHTML=`<defs><linearGradient id="rg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9d6b9"/><stop offset=".45" stop-color="#a99271"/><stop offset="1" stop-color="#7c6c55"/></linearGradient></defs>
   <path d="${sh}" fill="none" stroke="rgba(80,60,35,.12)" stroke-width="${3*u}"/><path d="${d}" fill="none" stroke="url(#rg)" stroke-width="${5.2*u}"/><path d="${hi}" fill="none" stroke="rgba(255,247,226,.85)" stroke-width="${1.1*u}"/>`}
 
 function build(){G.innerHTML="";pieces=[];const Hf=c.fh*u,cord=c.cord*u;

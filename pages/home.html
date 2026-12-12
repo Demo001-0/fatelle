@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#fbe4ec">
+<meta name="theme-color" content="#ede8dd">
 <link rel="icon" href="../assets/images/brand/logo.png" type="image/png">
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="../assets/fonts/ibm-plex-sans-arabic/IBMPlexSansArabic-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
@@ -11,6 +11,7 @@
 <script src="../js/core/lang.js"></script>
 <title>فتيل – أزياء المحجبات | Fatelle</title>
 <meta name="description" content="فتيل — حجابات وعبايات وخمارات وأطقم للمحجبات بأقمشة ناعمة وألوان هادئة.">
+<script>try{var t=localStorage.getItem("ft-theme")||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");document.documentElement.dataset.theme=t}catch(e){}</script>
 </head>
 <body>
 <main>
@@ -49,6 +50,22 @@
     <div class="grid" id="featured" style="padding-bottom:34px"></div>
     <p class="center"><a class="btn" href="shop.html">عرض الكل</a></p>
   </div></section>
+
+  <section class="rw" id="runway" aria-label="Fatelle Show">
+    <div class="rw-stage" tabindex="0" role="group" aria-label="قطع فتيل — استخدمي الأسهم للتنقل">
+      <div class="rw-line" aria-hidden="true"></div>
+      <div class="rw-intro">
+        <h2 class="rw-title" lang="en" dir="ltr">Fatelle Show</h2>
+        <p>قصّات انسيابية وأقمشة ناعمة بألوان هادئة. اسحبي لتشاهدي القطعة التالية.</p>
+      </div>
+      <div class="rw-tag">
+        <div class="rw-look" aria-live="polite"><span>إطلالة رقم</span><span class="rw-win"><span class="rw-roll"></span></span></div>
+        <a class="rw-shop" href="shop.html">تسوّقي الإطلالة</a>
+      </div>
+      <div class="rw-ring" aria-hidden="true"></div>
+    </div>
+    <aside class="rw-rail" aria-label="قطع الإطلالة"></aside>
+  </section>
 
   <section class="story"><div class="container">
     <div class="dua-rail">
@@ -94,5 +111,7 @@
 <script src="../js/core/bootstrap.js"></script>
 <script src="../js/pages/home.js"></script>
 <script src="../js/pages/rail-hero.js"></script>
+<script src="../js/data/show-looks.js"></script>
+<script src="../js/pages/runway.js"></script>
 </body>
 </html>

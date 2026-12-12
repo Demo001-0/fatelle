@@ -1,12 +1,14 @@
-/* js/features/scroll3d.js — Phone-only 3D scroll effects (≤1024px, skipped for reduced motion).
+/* js/features/scroll3d.js — 3D scroll effects on every screen size (skipped for reduced motion).
+   Phones/tablets (≤1024px) get the full-strength moves; desktop gets the same moves with gentler angles (html.wide, see css/motion/depth3d.css).
    Every target gets CSS variables updated while you scroll:
      --e  entering (0 → 1 as it rises into view)   --l  leaving (0 → 1 as it exits at the top)
      --p  continuous position (-1 … 1)             --s  side of the screen (-1 left / 1 right)
    The look of each variant lives in css/motion/scroll3d.css. */
 (function () {
-  if (!matchMedia("(max-width:1024px)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const wide = !matchMedia("(max-width:1024px)").matches;
   const root = document.documentElement, bnav = document.querySelector(".bnav"), rh = document.querySelector(".rh"), hd = document.getElementById("header");
-  root.classList.add("s3d");
+  root.classList.add("s3d"); if (wide) root.classList.add("wide");
   /* the shop list can hold many cards and is re-filtered often: its cards stay flat (cheaper scrolling, instant filtering) */
   const flat = !!document.getElementById("grid");
   if (flat) root.classList.add("flat-cards");
@@ -20,7 +22,7 @@
     [".story .container > *,.section .center,.hero .container > *,.page-head .container > *,.info-page > *,.product > *,.crumbs", "rise"]
   ];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
-  let items = [], docH = 0, rhH = 0, ticking = false, lastY = scrollY, lastSp = "", lastHs = "";
+  let items = [], docH = 0, rhH = 0, ticking = false, lastY = scrollY, lastHs = "";
 
   /* layout position without transforms (offsetTop ignores them, so the effect can't feed back into itself) */
   const pos = el => { let x = 0, y = 0, n = el; while (n) { x += n.offsetLeft; y += n.offsetTop; n = n.offsetParent; } return { x, y }; };
@@ -30,7 +32,7 @@
   }
   function collect() {
     const seen = new Set(); items = [];
-    MAP.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el)) return; seen.add(el); el.dataset.s3d = v; items.push({ el, e: "", l: "", p: "", n: false, usesP: v === "spin" || v === "flip" }); }));
+    MAP.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el) || (wide && el.matches(".gallery-wrap"))) return;   /* the product gallery is position:sticky on desktop */ seen.add(el); el.dataset.s3d = v; items.push({ el, e: "", l: "", p: "", n: false, usesP: v === "spin" || v === "flip" }); }));
     measure(); frame();
   }
 
@@ -54,9 +56,6 @@
         if (P !== i.p) { i.el.style.setProperty("--p", P); i.p = P; }
       }
     }
-    /* progress line: set on the header, not <html> — a custom property changed on the root restyles the whole page */
-    const sp = maxS > 0 ? clamp(sy / maxS, 0, 1).toFixed(3) : "0";
-    if (sp !== lastSp && hd) { lastSp = sp; hd.style.setProperty("--sp", sp); }
     if (rh && rhH) { const hs = clamp(sy / (rhH * 0.9), 0, 1).toFixed(3); if (hs !== lastHs) { lastHs = hs; rh.style.setProperty("--hs", hs); } }
     /* bottom bar tips away on the way down, comes back on the way up */
     if (bnav) { const dy = sy - lastY; if (sy > 140 && dy > 6) bnav.classList.add("away"); else if (dy < -6 || sy <= 140 || atBottom) bnav.classList.remove("away"); }

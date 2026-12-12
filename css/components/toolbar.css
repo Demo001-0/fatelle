@@ -37,11 +37,11 @@ select.sort{padding:7px 14px;border:1px solid var(--line);border-radius:999px;ba
 .catbar .pill:first-child{margin-inline-start:auto}.catbar .pill:last-child{margin-inline-end:auto}  /* centred when it fits, scrolls from the start when it does not */
 .pill{flex:none;padding:7px 22px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--head);font-size:17px;font-weight:var(--fw-medium);line-height:1.5;white-space:nowrap;transition:background .2s,border-color .2s,color .2s}
 .pill:hover{border-color:var(--primary-deep)}
-.pill.on{background:var(--head);border-color:var(--head);color:#fff}
+.pill.on{background:var(--head);border-color:var(--head);color:var(--paper)}
 
 /* ---- filters: dropdowns on desktop, one bottom sheet on phones ---- */
 .fbtn{display:none}
-.fs-back{position:fixed;inset:0;z-index:54;background:rgba(70,30,48,.38);opacity:0;transition:opacity .25s}
+.fs-back{position:fixed;inset:0;z-index:54;background:rgba(21,21,21,.38);opacity:0;transition:opacity .25s}
 .fs-back.on{opacity:1}
 .fs-back[hidden]{display:none}
 .fsheet .fs-head,.fsheet .fs-foot{display:none}

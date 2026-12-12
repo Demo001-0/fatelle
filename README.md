@@ -1,6 +1,6 @@
 # Fatelle
 
-Static storefront for Fatelle (hijabi fashion: hijabs, abayas, khimars, sets). No build step — open `index.html` (it forwards to `pages/home.html`) or serve the folder with any static server. Arabic-first (RTL, IBM Plex Sans Arabic font (self-hosted in assets/fonts, weights 400/500/600)), light theme only. Arabic category labels live in `js/core/config.js`; page texts are in the HTML files and `js/pages/`.
+Static storefront for Fatelle (hijabi fashion: hijabs, abayas, khimars, sets). No build step — open `index.html` (it forwards to `pages/home.html`) or serve the folder with any static server. Arabic-first (RTL, IBM Plex Sans Arabic font (self-hosted in assets/fonts, weights 400/500/600)), light + dark theme (header toggle). Arabic category labels live in `js/core/config.js`; page texts are in the HTML files and `js/pages/`.
 
 ## Structure
 ```
@@ -22,13 +22,13 @@ fatelle/
 │   ├── base/         fonts, colour tokens + reset
 │   ├── components/   header, hero, rail-hero, sections, product grid, cart, search, footer …
 │   ├── responsive/   mobile.css (all phone/tablet layout overrides)
-│   └── motion/       reveal (desktop fade-up) · scroll3d + mobile-anim (phone)
+│   └── motion/       scroll3d (all screens) · mobile-anim · depth3d (WebGL silk, extruded 30%, tilt, phone tilt)
 └── js/
     ├── data/         products.js, rail-products.js (edit here), catalog.js
     ├── core/         config, lang (AR/EN strings), icons, navigation, ui, bootstrap
     ├── components/   layout (header/footer), cart, wishlist, search, product card …
     ├── pages/        home, shop, product, info, rail-hero
-    └── features/     reveal.js, scroll3d.js, mobile-anim.js
+    └── features/     scroll3d.js, mobile-anim.js, depth3d.js, silk3d.js, tilt3d.js (reveal.js is retired)
 ```
 
 ## Brand colours (css/base/tokens-and-reset.css)
@@ -63,3 +63,23 @@ Prices on the rail are placeholders (1,450 / 1,590 / 1,690 / 1,790 SAR) — edit
 - **Filters on phones (≤760px)**: the "تصفية" button (with a counter of active filters) opens a bottom sheet with all filters as an accordion and a live "عرض النتائج (N)" button. On desktop they stay as dropdowns. Styles: `css/components/toolbar.css`.
 - **Speed**: the list is only re-drawn when the products actually change; price typing is debounced; the first row of photos loads immediately, the rest lazily; phones don't download the hover (second) photo; off-screen cards use `content-visibility:auto`; the shop cards no longer get the 3D scroll transforms on phones (`html.flat-cards` in `js/features/scroll3d.js`).
 - **Cards** (`css/components/product-grid.css`): names clamp to two lines and reserve the space so prices and colour dots line up; tighter badges/hearts on phones.
+
+## 3D animations
+- **Hero silk** (`js/features/silk3d.js`, home only): a real-time WebGL cloth (raw WebGL, no library) behind the rail — drifts by itself, ripples under the mouse/finger, rolls with scroll. Pauses off-screen / in a hidden tab; not created without WebGL or with reduced motion (the plain pink gradient stays). Colours are in the fragment shader (`deep / mid / light`); `.rh-silk` mask in `css/motion/depth3d.css` keeps the title clear.
+- **3D scroll** (`js/features/scroll3d.js` + `css/motion/scroll3d.css`): now on every screen size. Phones/tablets use the full angles; desktop (`html.wide`) uses gentler overrides at the end of `css/motion/depth3d.css`.
+- **Extruded “30%”** (`js/features/depth3d.js`): 14 stacked layers in real 3D space that keep swaying; shows only while a product is on sale.
+- **Mouse tilt + glare** on product / category photos (desktop mouse only; the shop grid stays flat for speed).
+- Hanging pieces sway on desktop too; the dua tag drops and swings on every screen.
+- **Phone tilt** (`js/features/tilt3d.js`, touch devices only): tilt the phone (gyroscope) or swipe the rail and the rail + hanging pieces turn in 3D while the silk follows. iOS asks for motion permission on the first tap on the hero (needs https); without it, swiping still works. Strength: `cx*8` / `cy*4.5` degrees in that file.
+- **Fatelle Show — runway** (`js/pages/runway.js` + `css/components/runway.css`, section `#runway` in `home.html`): pieces stand in a line that recedes into a blur, with a product rail beside them. Drag, click a piece, arrow keys or horizontal wheel. Images and order: `js/data/show-looks.js`.
+- **Shake** (`js/features/shake.js`): every 2 s all headings on screen except the hero (h1, h2, feature and footer titles) and the "تسوّقي الإطلالة" link of Fatelle Show shake (`.shake` keyframes at the end of `css/motion/depth3d.css`; interval `EVERY`, selector `SEL` in the JS).
+- **Ink sweep** (`css/motion/ink.css` + `js/features/ink.js`): every 2 s all headings change between black and a shade of the brand pink (`--pink-ink`, a pink/black mix so it stays readable), wiping in from the right; the short, thin, soft line under section titles (56×2 px, faded ends) runs pink ⇄ black (the opposite) in the same wipe. One 4-second CSS loop (`--ft-p` on `<html>`); change the colour in `--ft-pink`, the timing in `@keyframes ft-p`.
+The hero title neither shakes nor changes colour. All of it is skipped when the visitor has "reduce motion" turned on.
+
+## Colour system & dark mode
+- **One palette**: pink `#f6acc4`, green `#058059`, black `#151515`, sand `#e3c395`, cream `#f1eee5`. Every other tone in `css/base/tokens-and-reset.css` is a mix of these (`color-mix`). Pink stays on the hero, buttons and badges only; hover / focus / small accents use the brand green (`--primary-deep`).
+- **Product photos** sit on neutral cream/sand tiles (`--tile`, `--tile-flat`, `--tile-glow`) — never pink, never tinted by the product colour.
+- **Dark mode** (`css/base/dark.css` + `js/features/theme.js`): toggle in the header, remembered in `localStorage["ft-theme"]`, first visit follows the system. Dark tokens are defined once in `html[data-theme="dark"]`; product tiles stay cream so dark garments keep contrast.
+
+## Desktop header (≥1025px)
+A floating, see-through glass pill (`css/components/header.css`, last block) — the hero / pink title band runs underneath it (header `margin-bottom:-84px`; `rail-hero.js` pushes its stage down by the same overlap), so there is no empty strip above it: logo · links | search · wishlist · bag · theme · language. Every link has two icons built in `js/components/layout.js` (`NI`): outline = inactive, filled = active (CSS swaps them; active also gets bold text and a soft pink capsule). Phones/tablets keep their own compact pill and side menu.

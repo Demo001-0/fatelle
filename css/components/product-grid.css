@@ -5,7 +5,7 @@
 /* off-screen cards are not laid out or painted until they get near the viewport (long lists scroll and re-filter faster) */
 .grid>.card{content-visibility:auto;contain-intrinsic-size:auto 440px}
 .media{position:relative}
-.card .img{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--pink-wash);box-shadow:0 14px 24px -22px rgba(0,0,0,.6);transition:box-shadow .35s}
+.card .img{position:relative;display:block;aspect-ratio:4/5;border-radius:16px;overflow:hidden;background:var(--tile-flat);box-shadow:0 14px 24px -22px rgba(0,0,0,.6);transition:box-shadow .35s}
 .card .img .v{position:absolute;inset:0;transition:opacity .45s ease}
 .card .img .v>img,.card .img .v>.ph{width:100%;height:100%;object-fit:cover}
 .card .img .v>img{transition:transform .6s cubic-bezier(.2,.8,.2,1)}
@@ -13,7 +13,7 @@
 .card.soldout .img .v{opacity:.55}
 
 /* cut-out pieces (transparent photos) stand on a soft backdrop tinted with the piece's own colour */
-.has-cut{background:var(--pink-wash);background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#f6acc4) 8%,var(--surface)),color-mix(in srgb,var(--tint,#f6acc4) 22%,var(--surface)))}
+.has-cut{background:var(--tile-flat);background:var(--tile)}
 .has-cut::after{content:"";position:absolute;left:20%;right:20%;bottom:3.5%;height:4.5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),transparent);pointer-events:none}
 .cutwrap{position:absolute;inset:0;z-index:1;display:flex;align-items:flex-end;justify-content:center;padding:7% 6% 6%;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .cutwrap .cut{height:calc(100% * var(--sc,1))!important;width:auto!important;max-width:100%;object-fit:contain!important;transform:none!important;filter:drop-shadow(0 12px 12px rgba(0,0,0,.14))}
@@ -32,15 +32,15 @@
 .badge.sold{background:var(--surface);color:var(--muted)}
 
 /* favourites heart */
-.wish{position:absolute;z-index:3;top:10px;inset-inline-end:10px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);color:var(--head);transition:transform .2s,background .2s}
+.wish{position:absolute;z-index:3;top:10px;inset-inline-end:10px;width:38px;height:38px;display:grid;place-items:center;border-radius:50%;background:rgba(255,255,255,.88);backdrop-filter:blur(4px);color:var(--black);transition:transform .2s,background .2s}
 .wish:hover{background:var(--surface);transform:scale(1.08)}
 .wish svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:fill .2s,stroke .2s}
-.wish.on svg{fill:var(--primary-deep);stroke:var(--primary-deep)}
+.wish.on svg{fill:var(--pink);stroke:var(--black)}
 .wish.pop{animation:pop .45s ease}
 @keyframes pop{40%{transform:scale(1.28)}}
 
 /* quick add — a pill that slides up on hover (desktop only; hidden on phones) */
-.qadd{position:absolute;z-index:3;inset-inline:12px;bottom:12px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--head);font-size:16.5px;font-weight:var(--fw-semibold);box-shadow:0 8px 20px -12px rgba(0,0,0,.5);transition:opacity .25s,transform .25s,background .2s}
+.qadd{position:absolute;z-index:3;inset-inline:12px;bottom:12px;height:42px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:999px;background:rgba(255,255,255,.94);backdrop-filter:blur(6px);color:var(--black);font-size:16.5px;font-weight:var(--fw-semibold);box-shadow:0 8px 20px -12px rgba(0,0,0,.5);transition:opacity .25s,transform .25s,background .2s}
 .qadd:hover{background:var(--primary)}
 .qadd svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .qadd-ic{display:grid}
@@ -72,7 +72,7 @@
 .empty.nf{padding:110px 0}
 
 /* neutral placeholder shown until a real product photo is set */
-.ph{width:100%;height:100%;display:grid;place-items:center;background:var(--pink-wash)}
+.ph{width:100%;height:100%;display:grid;place-items:center;background:var(--tile-flat)}
 .ph img{width:62%!important;height:auto!important;object-fit:contain!important;opacity:.28;transform:none!important}
 
 /* shared: size chips (product page + quick add) */
@@ -80,17 +80,17 @@
 .sizes{display:flex;gap:10px;flex-wrap:wrap}
 .sizes button{min-width:50px;height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-weight:var(--fw-semibold);transition:border-color .2s,background .2s,color .2s}
 .sizes button:hover{border-color:var(--primary-deep)}
-.sizes button.on{background:var(--head);border-color:var(--head);color:#fff}
+.sizes button.on{background:var(--head);border-color:var(--head);color:var(--paper)}
 .sizes.shake{animation:shake .4s}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
 /* quick-add bottom sheet (<dialog id="dlg">) */
 dialog.sheet{border:0;padding:0;background:var(--paper);color:var(--ink);border-radius:20px;width:min(420px,calc(100% - 24px));box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-dialog.sheet::backdrop{background:rgba(70,30,48,.35)}
+dialog.sheet::backdrop{background:rgba(21,21,21,.35)}
 .qa{position:relative;padding:22px}
 .qa-x{position:absolute;top:8px;inset-inline-end:14px;font-size:30px;line-height:1;color:var(--muted)}
 .qa-top{display:grid;grid-template-columns:84px 1fr;gap:14px;align-items:center;margin-bottom:20px}
-.qa-img{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--pink-wash);background:linear-gradient(180deg,color-mix(in srgb,var(--tint,#f6acc4) 8%,var(--surface)),color-mix(in srgb,var(--tint,#f6acc4) 22%,var(--surface)))}
+.qa-img{position:relative;aspect-ratio:4/5;border-radius:10px;overflow:hidden;background:var(--tile-flat);background:var(--tile)}
 .qa-img>img,.qa-img>.ph{width:100%;height:100%;object-fit:cover}
 .qa-img .cutwrap{padding:6% 4% 4%}
 .qa h4{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:20px;line-height:1.35;color:var(--head);padding-inline-end:22px}

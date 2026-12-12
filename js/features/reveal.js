@@ -1,8 +1,8 @@
 /* Fatelle — gentle fade-up as sections scroll into view (skipped for reduced motion). */
 (function () {
-  /* phones get the 3D scroll effects instead (js/features/scroll3d.js) */
-  if (matchMedia("(max-width:1024px)").matches) return;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches || !("IntersectionObserver" in window)) return;
+  /* Retired: every screen size now gets the 3D scroll effects (js/features/scroll3d.js), which drive the same elements with
+     transforms — running both would make them fight. Delete this line to bring the plain fade-up back (and give scroll3d.js a return). */
+  return;
   const targets = [...document.querySelectorAll(".hero .container > *,.page-head .container > *,.section-title,.ccard,.card,.story .container > *,.sale,.features > div,.info-page > *,.product > *,.crumbs")];
   document.documentElement.classList.add("js-reveal");
   const io = new IntersectionObserver(es => {

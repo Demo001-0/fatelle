@@ -1,0 +1,69 @@
+/* Real-depth effects: WebGL silk behind the hero, extruded “30%”, mouse tilt + glare, desktop idle sway.
+   Scripts: js/features/silk3d.js · js/features/depth3d.js */
+
+/* ---------- hero silk canvas (WebGL) ---------- */
+.rh{isolation:isolate}
+.rh-silk{position:absolute;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:0;transition:opacity 1.4s ease}
+.rh.silk-on .rh-silk{opacity:1}
+/* the cloth fades out behind the headline so the title always stays crisp */
+.rh-silk{-webkit-mask-image:linear-gradient(180deg,transparent 12%,#000 36%);mask-image:linear-gradient(180deg,transparent 12%,#000 36%)}
+body.qv-open .rh-silk{visibility:hidden}
+
+/* ---------- extruded “30%” ---------- */
+.sale-art b.x3d{position:relative;display:inline-block;transform-style:preserve-3d;text-shadow:none!important}
+.x3d-in{position:relative;display:block;transform-style:preserve-3d;animation:x3d-sway 5.5s ease-in-out infinite alternate}
+.x3d-f,.x3d-l{display:block;white-space:nowrap}
+.x3d-l{position:absolute;inset:0;transform:translateZ(calc(var(--z)*-3px));color:hsl(340 52% calc(80% - var(--z)*2.6%))}
+.x3d-f{position:relative;transform:translateZ(0)}
+@keyframes x3d-sway{from{transform:rotateY(-24deg) rotateX(4deg)}to{transform:rotateY(24deg) rotateX(-3deg)}}
+
+/* ---------- mouse tilt + glare on photos ---------- */
+.card .img::after,.cc-img::after{content:"";position:absolute;inset:0;pointer-events:none;opacity:var(--go,0);transition:opacity .3s;
+  background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.34),rgba(255,255,255,0) 55%);mix-blend-mode:soft-light}
+html.s3d .card .img.tilting,html.s3d .ccard .cc-img.tilting{transition:transform .12s linear,box-shadow .35s;box-shadow:0 26px 36px -22px rgba(21,21,21,.5)}
+
+/* the old hover-lift on category cards used `transform`, which now belongs to the scroll effect: use `translate` instead */
+html.s3d .ccard{transition:box-shadow .3s,translate .3s}
+html.s3d .ccard:hover{translate:0 -4px}
+
+/* ---------- hanging pieces keep swaying on desktop too (phones already had this in mobile-anim.css) ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .rh:not(.ph) .drop{animation:ma-idle 3.8s ease-in-out infinite alternate}
+  .rh:not(.ph) .g:nth-child(even) .drop{animation-delay:-1.9s}
+  .rh:not(.ph) .g:nth-child(3n) .drop{animation-duration:4.6s}
+  .rh:not(.ph).off .drop,.rh:not(.ph).scrolling .drop,.rh:not(.ph).hovering .drop{animation-play-state:paused}
+  /* the dua tag drops onto its rail and swings until it settles — on every screen size */
+  .dua-tag.ma{opacity:0;transform-origin:50% -58px}
+  .dua-tag.ma-in{animation:ma-drop 1.9s ease-out both}
+  .dua-tag.ma-in p{animation:ma-text 1.1s .5s ease both}
+}
+
+/* ---------- desktop (≥1025px) versions of the scroll effects: same moves as the phone, gentler angles ---------- */
+html.s3d.wide [data-s3d="rise"]{transform:perspective(1400px) translate3d(0,calc(var(--e)*44px),calc(var(--e)*-130px)) rotateX(calc(var(--e)*18deg)) rotateX(calc(var(--l)*-6deg))}
+html.s3d.wide [data-s3d="title"]{transform:perspective(1200px) rotateX(calc(var(--e)*-62deg)) translateZ(calc(var(--e)*-50px))}
+html.s3d.wide [data-s3d="side"]{transform:perspective(1500px) translate3d(calc(var(--s)*var(--e)*36px),calc(var(--e)*56px),calc(var(--e)*-160px)) rotateY(calc(var(--s)*var(--e)*-38deg)) rotateX(calc(var(--e)*10deg)) rotateX(calc(var(--l)*-5deg))}
+html.s3d.wide [data-s3d="tilt"]{transform:perspective(1600px) translateZ(calc(var(--e)*-200px)) rotateX(calc(var(--e)*24deg)) scale(calc(1 - var(--e)*.05))}
+html.s3d.wide [data-s3d="spin"]{transform:perspective(900px) rotateY(calc(var(--p)*-70deg))}
+html.s3d.wide [data-s3d="flip"]{transform:perspective(1200px) rotateY(calc(var(--e)*-72deg)) translateZ(calc(var(--e)*-90px))}
+html.s3d.wide .features > div .fi{transform:perspective(420px) rotateY(calc(var(--p)*200deg))}
+html.s3d.wide .rh-title{transform:perspective(1200px) translate3d(0,calc(var(--hs)*30px),calc(var(--hs)*-180px)) rotateX(calc(var(--hs)*-20deg))}
+/* cards on the home page may poke out of their box while tilting: don't clip them */
+html.s3d.wide:not(.flat-cards) .grid>.card{content-visibility:visible}
+
+/* ---------- phone: the rail and its pieces turn in 3D with the phone's tilt / your swipe (js/features/tilt3d.js) ---------- */
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+  .rh .rh-rail,.rh .rh-zone{transform:perspective(1100px) rotateY(var(--ry,0deg)) rotateX(var(--rx,0deg));transform-origin:50% 22%}
+}
+
+/* ---------- headings (and the "عرض" link) shake every 2 seconds — js/features/shake.js adds .shake ----------
+   Uses the separate `translate` / `rotate` properties so it never fights the 3D `transform`s used by the scroll effects. */
+.shake{animation:ft-shake .5s cubic-bezier(.36,.07,.19,.97);transform-origin:50% 60%}
+/* sharp but calm: short, crisp direction flips, small travel, quick decay */
+@keyframes ft-shake{
+  0%,100%{translate:0 0;rotate:0deg}
+  8%{translate:-6px 0;rotate:-1.8deg}   18%{translate:6px 0;rotate:1.8deg}
+  28%{translate:-5px 0;rotate:-1.5deg}  38%{translate:5px 0;rotate:1.5deg}
+  48%{translate:-4px 0;rotate:-1.1deg}  58%{translate:3px 0;rotate:.9deg}
+  68%{translate:-2px 0;rotate:-.5deg}   80%{translate:1px 0;rotate:.2deg}
+}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}

@@ -1,0 +1,32 @@
+/* Heading "ink sweep": every 2 seconds the heading text changes between black and a shade of the brand pink, wiping in from the right (the reading
+   start in Arabic); the line under section titles changes pink ⇄ black (the opposite) in exactly the same wipe. One 4-second loop drives all headings:
+   a registered custom property (--ft-p) on <html> slides the gradient window over a black | pink | black strip.
+   js/features/ink.js adds .ft-h to the headings (and .ft-c to centred ones so they can shrink-wrap their text). */
+@property --ft-p{syntax:"<percentage>";inherits:true;initial-value:0%}
+
+@media (prefers-reduced-motion:no-preference){
+  html{animation:ft-p 4s linear infinite}
+  /* 0–1.5s black · wipe to pink (1.5–2.0s) · pink until 3.5s · wipe back to black (3.5–4.0s) */
+  @keyframes ft-p{
+    0%{--ft-p:0%}
+    37.5%{--ft-p:0%;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+    50%{--ft-p:50%}
+    87.5%{--ft-p:50%;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+    100%{--ft-p:100%}
+  }
+
+  .ft-h{width:fit-content;max-width:100%}
+  .ft-c{margin-inline:auto}
+  .ft-h{
+    --ft-ink:var(--head);--ft-pink:var(--pink-ink);
+    background-image:linear-gradient(90deg,var(--ft-ink) 0 31%,var(--ft-pink) 35.5% 64.5%,var(--ft-ink) 69% 100%);
+    background-size:360% 100%;background-position:var(--ft-p) 0;
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  /* the hero title is not part of the sweep: it keeps its own static colours (css/components/rail-hero.css) */
+
+  /* the underline under section titles: short, thin and soft (rounded, faded ends) — not full width; pink ⇄ black (opposite of the text) with the same wipe */
+  .section-title.ft-h::after{width:56px;height:2px;margin:14px auto 0;border-radius:99px;opacity:.8;
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);
+    background-image:linear-gradient(90deg,var(--primary) 0 31%,var(--ft-ink) 35.5% 64.5%,var(--primary) 69% 100%);
+    background-size:360% 100%;background-position:var(--ft-p) 0}
+}

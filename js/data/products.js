@@ -14,7 +14,7 @@
 const PRODUCTS = [
   { id: "chiffon-hijab-sage", img: null, name: "حجاب شيفون – أخضر هادي", cat: "Hijabs", bg: "#e7eedf", colors: ["sage"], price: 380, compare: null, available: true,
     desc: "حجاب شيفون خفيف وناعم بلون أخضر هادي، ثابت على الرأس وسهل اللف، مناسب للاستخدام اليومي." },
-  { id: "jersey-hijab-blush", img: null, name: "حجاب جيرسيه – وردي ناعم", cat: "Hijabs", bg: "#fbe4ec", colors: ["blush"], price: 320, compare: 400, available: true,
+  { id: "jersey-hijab-blush", img: null, name: "حجاب جيرسيه – وردي ناعم", cat: "Hijabs", bg: "#f1eee5", colors: ["blush"], price: 320, compare: 400, available: true,
     desc: "حجاب جيرسيه مريح بملمس قطني مرن لا يحتاج إلى كي، بدرجة وردي ناعمة." },
   { id: "satin-scarf-sand", img: null, name: "إيشارب ساتان – رملي", cat: "Hijabs", bg: "#f3e8d6", colors: ["sand"], price: 450, compare: null, available: true,
     desc: "إيشارب ساتان بلمعة هادئة ولون رملي دافئ، يمنحك إطلالة أنيقة للمناسبات." },
@@ -22,7 +22,7 @@ const PRODUCTS = [
     desc: "عباية مفتوحة بقصة واسعة وانسيابية من قماش كريب ناعم، باللون الأخضر البترولي المميز." },
   { id: "belted-abaya-cream", img: null, name: "عباية كريب بحزام – كريمي", cat: "Abayas", bg: "#f4efe3", colors: ["cream"], sizes: ["S","M","L","XL"], price: 1690, compare: 1950, available: true,
     desc: "عباية كريب بحزام يحدد الخصر بشكل أنيق، قماش مريح وغير شفاف، بلون كريمي هادئ." },
-  { id: "layered-khimar-rose", img: null, name: "خمار بطبقتين – وردي", cat: "Khimars", bg: "#f8dde6", colors: ["rose"], price: 780, compare: null, available: true,
+  { id: "layered-khimar-rose", img: null, name: "خمار بطبقتين – وردي", cat: "Khimars", bg: "#f1eee5", colors: ["rose"], price: 780, compare: null, available: true,
     desc: "خمار طويل بطبقتين يغطي الصدر والظهر، من قماش خفيف يمنحك الراحة طوال اليوم." },
   { id: "linen-set-sand", img: null, name: "طقم كتان قطعتين – رملي", cat: "Sets", bg: "#f3e8d6", colors: ["sand"], sizes: ["S","M","L","XL"], price: 1280, compare: 1600, available: true,
     desc: "طقم قطعتين من الكتان الخفيف: تونيك طويل مع تنورة واسعة، مثالي للصيف والخروجات." },

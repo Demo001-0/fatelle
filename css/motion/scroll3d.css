@@ -42,9 +42,4 @@ html.s3d .rh-title{will-change:transform,opacity;transform-origin:50% 0;
   transform:perspective(800px) translate3d(0,calc(var(--hs)*50px),calc(var(--hs)*-220px)) rotateX(calc(var(--hs)*-32deg));
   opacity:calc(1 - var(--hs)*1.25)}
 
-/* scroll progress line under the header */
-html.s3d .header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;pointer-events:none;
-  background:linear-gradient(90deg,var(--primary),var(--primary-deep));transform-origin:100% 50%;transform:scaleX(var(--sp,0))}
-html.s3d.en .header::after{transform-origin:0 50%}
-
 /* bottom bar tips away while scrolling down */

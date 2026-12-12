@@ -38,6 +38,8 @@
     "عباية مفتوحة بأزرار – تيراكوتا وأسود": "Button-Front Open Abaya – Terracotta & Black",
     "طقم عباية مع بنطلون واسع – عنابي": "Abaya Set with Wide-Leg Trousers – Burgundy", "عباية مفتوحة وبلوزة داخلية بيج وبنطلون واسع بقماش منقوش بنفس اللون.": "An open abaya with a beige inner top and wide-leg trousers in a tonal textured fabric.", "عباية مفتوحة بياقة عالية وأزرار قماش على الصدر، مع فستان داخلي أسود.": "An open abaya with a high collar and fabric knot buttons down the front, worn over a black inner dress.",
     /* home sections */
+    "قصّات انسيابية وأقمشة ناعمة بألوان هادئة. اسحبي لتشاهدي القطعة التالية.": "Flowing cuts and soft fabrics in calm colours. Drag to see the next piece.",
+    "إطلالة رقم": "Look", "تسوّقي الإطلالة": "Shop the look", "قطع الإطلالة": "Pieces in the show",
     "تسوّقي حسب القسم": "Shop by category", "حجابات": "Hijabs", "عبايات": "Abayas", "خمارات": "Khimars", "أطقم": "Sets", "عرض الكل": "View all",
     "صُمّمت للمحجبات الأنيقات.": "Designed for elegant hijabi women.",
     "أناقة بسيطة وخطوط انسيابية بلا تعقيد. أقمشة ناعمة تلبسينها طوال اليوم، بألوان هادئة.": "Simple elegance and flowing lines, without fuss. Soft fabrics you can wear all day, in calm colours.",
