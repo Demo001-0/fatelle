@@ -132,7 +132,7 @@
       } else {                                              /* lamp housing */
         vec2 b = abs(q) - vec2(.76, .7); float sd = length(max(b, vec2(0.))) + min(max(b.x, b.y), 0.) - .22, m = 1. - smoothstep(-.02, .03, sd);
         vec3 c = mix(mix(vec3(.03, .022, .028), vec3(.2, .15, .16), (1. - vA.y) * (1. - vA.y)), mix(vec3(.66, .6, .63), vec3(.97, .94, .95), (1. - vA.y) * (1. - vA.y)), uTh);
-        gl_FragColor = vec4(c * m, m);
+        gl_FragColor = vec4(c * m, m) * (1. - uTh);
       }
     }`;
 
@@ -197,7 +197,7 @@
     function layout() {
       W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight); phone = innerWidth <= 820;
       const asp = W / H, Py = 1 / TH, Px = Py / asp;
-      const hFrac = phone ? .6 : .74, feetY = .8, hy = .46, fx0 = .744, vx = .085;
+      const hFrac = phone ? .7 : .74, feetY = phone ? .775 : .8, hy = .46, fx0 = phone ? .68 : .744, vx = .085;   /* phone: bigger model, room left under its feet for the title */
       const dist0 = HM / (2 * TH * hFrac), oy = 1 - 2 * hy, camH = (1 - 2 * feetY - oy) * -1 * dist0 / Py;
       const X0 = sg * (2 * fx0 - 1) * dist0 / Px, SX = sg * (2 * vx - 1) * SZ / Px;
       const zw = -(dist0 + SZ * 5 + 4.5), Xw = X0 + SX * (-zw - dist0) / SZ, ld = Math.hypot(SX, SZ);
@@ -216,7 +216,7 @@
     const alphaOf = d => sstep(-.85, -.2, d) * (1 - sstep(4.3, 5.6, d));
     const lightOf = d => d < 0 ? sstep(-.9, -.05, d) : Math.exp(-d * .55) * (1 - sstep(4, 5.4, d));
     const BLUR = [0, 1.5, 4, 8, 12, 17];
-    const blurOf = d => { const k = clamp(d, 0, 5), a = Math.floor(k), b = Math.min(5, a + 1); return mix(BLUR[a], BLUR[b], k - a); };
+    const blurOf = d => { const k = clamp(d, 0, 5), a = Math.floor(k), b = Math.min(5, a + 1); return mix(BLUR[a], BLUR[b], k - a) * (phone ? .12 : 1); };   /* phone: the other looks stay almost sharp (they fade into the haze instead) */
 
     /* ───────────── state ───────────── */
     let P = 0, Pprev = 0, vel = 0, ptx = 0, pty = 0, px = 0, py = 0, t0 = performance.now(), raf = 0, vis = true, alive = true, lastT = performance.now(), fn = 0, slow = 0, nowT = 0;
@@ -276,7 +276,7 @@
         gl.useProgram(MD.p); gl.uniform1i(MD.uTex, 0); gl.bindTexture(gl.TEXTURE_2D, tex[i]);
         gl.uniform2f(MD.uBlur, bl / wpx, bl / hpx); gl.uniform1f(MD.uBias, clamp(Math.log2(1 + bl) * .9 - .3, 0, 4.5)); gl.uniform1f(MD.uAlpha, a);
         gl.uniform1f(MD.uLight, light); gl.uniform1f(MD.uFog, fog); gl.uniform3f(MD.uHaze, haze[0], haze[1], haze[2]);
-        gl.uniform1f(MD.uShadow, .5 * clamp(.35 + I, 0, 1) * a * (1 - fog * .6)); gl.uniform1f(MD.uRefl, mix(.3, .5, clamp(d / 4, 0, 1)) * mix(1, .75, th));
+        gl.uniform1f(MD.uShadow, .5 * mix(1, .5, th) * clamp(.35 + I, 0, 1) * a * (1 - fog * .6)); gl.uniform1f(MD.uRefl, mix(.3, .5, clamp(d / 4, 0, 1)) * mix(1, .75, th));
         /* shadow of the look on the floor, projected from its own spotlight */
         gl.uniform2f(MD.uPad, padX, 0); quad(MD, [X, 0, -D], Up, RIGHT, wp, wp, Lp, 2);
         /* contact shadow under every shoe */
