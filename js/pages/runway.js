@@ -1,7 +1,9 @@
 /* js/pages/runway.js — Fatelle Show: the looks stand in one line that recedes into a blurred distance.
    One number drives everything: `p` = current look (float). Depth of look i is d = wrap(i - p, N).
    Arabic (RTL): front piece on the left, line recedes to the right. English: mirrored.
-   Drag / click a piece / arrow keys / horizontal wheel. Vertical wheel is left alone so the page keeps scrolling. */
+   Drag / click a piece / arrow keys / horizontal wheel. Vertical wheel is left alone so the page keeps scrolling.
+   With WebGL, js/features/runway3d.js turns the line into a real 3D room (floor mirror, spotlights, shadows, true depth): this file
+   stays the controller and only tells it the position `p`. Without WebGL (or if the GPU context is lost) the flat DOM line below is used. */
 (() => {
   const sec = document.getElementById("runway"); if (!sec || typeof SHOW_LOOKS === "undefined") return;
   const looks = SHOW_LOOKS.map(l => ({ ...l, p: SHELF.find(p => p.id === l.id) })).filter(l => l.p);
@@ -41,18 +43,20 @@
   for (let i = 0; i <= N; i++) { const b = document.createElement("b"); b.textContent = i % N + 1; roll.append(b); }
 
   let W = 0, H = 0, base = 0, cardS = 0, phone = false, p = 0, target = 0, last = 0, raf = 0, vis = true, shown = -1;
-  let mx = 0, my = 0, cx = 0, cy = 0;
+  let mx = 0, my = 0, cx = 0, cy = 0, R3 = null;                 /* R3 = the 3D room, once it is up */
 
   function size() {
     W = stage.clientWidth; H = stage.clientHeight; base = H * 1.2; phone = innerWidth <= 820;
     models.forEach(m => { m.e.style.width = base * m.r + "px"; m.e.style.height = base + "px"; });
     cardS = phone ? 160 : rail.clientHeight / 3;
     cards.forEach(c => c.style.height = phone ? "100%" : cardS + "px");
+    if (R3) R3.resize();
     paint();
   }
 
   function paint() {
-    models.forEach((m, i) => {
+    if (R3) R3.set(p);
+    else models.forEach((m, i) => {
       let d = wrap(i - p, N); if (d > N - 1) d -= N;
       const k = clamp(d + 1, 0, 6), a = Math.floor(k), b = Math.min(6, a + 1), t = k - a, mix = A => A[a] + (A[b] - A[a]) * t;
       const h = mix(KH) * H * (phone ? .76 : 1), s = h / base, w = h * m.r, fx = mix(KX), x = (RTL ? 1 - fx : fx) * W - w / 2, y = mix(KF) * H - h;
@@ -105,11 +109,11 @@
   const release = e => {
     if (!down) return; down = false; ring.classList.remove("drag");
     if (moved < 6 && e.type === "pointerup") {
-      const hit = document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList.contains("rw-m"));
-      if (hit) {
-        const d = Math.round(wrap(+hit.dataset.i - target, N));
+      const hit = R3 ? R3.hit(e.clientX, e.clientY) : (document.elementsFromPoint(e.clientX, e.clientY).find(x => x.classList.contains("rw-m")) || {}).dataset?.i ?? -1;
+      if (+hit >= 0) {
+        const d = Math.round(wrap(+hit - target, N));
         if (d > 0 && d < N) go(Math.round(target) + d);
-        else location.href = `product.html?id=${looks[+hit.dataset.i].p.id}`;   /* the front piece opens its page */
+        else location.href = `product.html?id=${looks[+hit].p.id}`;   /* the front piece opens its page */
       }
     } else go(Math.round(target));
   };
@@ -135,4 +139,14 @@
   addEventListener("resize", size);
   if ("IntersectionObserver" in window) new IntersectionObserver(es => { vis = es[es.length - 1].isIntersecting; if (vis) wake(); }, { rootMargin: "80px 0px" }).observe(sec);
   size(); if (document.fonts) document.fonts.ready.then(size);
+
+  /* the 3D room: built the first time the section comes near the screen; any failure leaves the flat runway as it is */
+  if (window.FtRunway3D && "IntersectionObserver" in window) {
+    const near = new IntersectionObserver(es => {
+      if (!es.some(e => e.isIntersecting)) return; near.disconnect();
+      FtRunway3D.mount({ stage, imgs: models.map(m => m.img), looks, rtl: RTL, onLost: () => { R3 = null; sec.classList.remove("rw3d"); size(); } })
+        .then(r => { if (!r) return; R3 = r; sec.classList.add("rw3d"); size(); }).catch(() => {});
+    }, { rootMargin: "600px 0px" });
+    near.observe(sec);
+  }
 })();

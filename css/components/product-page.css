@@ -82,3 +82,9 @@ details.acc p{padding:0 2px 16px;color:var(--muted);font-size:17.5px}
 .lens-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8}
 .gallery.lensing .lens-btn{background:var(--primary)}
 @media (max-width:760px){.lens{width:160px;height:160px}}
+
+/* hanging fabric (js/features/cloth3d.js): the WebGL canvas replaces the flat cut-out photo while it runs */
+.wv-canvas{position:absolute;z-index:1;pointer-events:none}
+.zoom.wv-on img.cut{opacity:0}
+.lens-in .wv-canvas{display:none}
+.lens-in.wv-on img.cut{opacity:1}

@@ -54,9 +54,11 @@ window.pageInit = () => {
     i = (i + nImg) % nImg; if (i === cur) return; cur = i;
     zoom.classList.remove("swap"); void zoom.offsetWidth;
     zoom.innerHTML = productVisual(p, i); zoom.classList.add("swap");
+    if (window.FtCloth) FtCloth.attach(zoom, p, i);
     ths.forEach((t, j) => { t.classList.toggle("on", j === i); t.setAttribute("aria-selected", j === i); });
   };
   ths.forEach(t => t.onclick = () => show(+t.dataset.i));
+  if (window.FtCloth) FtCloth.attach(zoom, p, 0);                    /* hanging-fabric effect on the first photo of pieces with cloth: true */
   /* ---- magnifier lens: follows the mouse; on touch screens turn it on with the button, then drag ---- */
   const Z = 2.6, lens = document.createElement("div"), pad = document.createElement("div"), lbtn = document.createElement("button");
   lens.className = "lens"; lens.setAttribute("aria-hidden", "true"); pad.className = "lens-pad";
