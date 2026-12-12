@@ -48,6 +48,7 @@
   --fw-regular:400;   /* body text, descriptions, struck-through prices */
   --fw-medium:500;    /* small UI labels: nav, tags, eyebrow, filters */
   --fw-semibold:600;  /* buttons, prices, badges, <strong>, counters */
+  --fw-nav:700;       /* nav bar (desktop pill + mobile side menu) */
   --fw-heading:500;   /* every heading + big display numerals (change here to retune all titles) */
 }
 *,*::before,*::after{box-sizing:border-box}

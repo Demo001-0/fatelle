@@ -18,6 +18,10 @@
 
   const models = looks.map((l, i) => {
     const e = document.createElement("div"); e.className = "rw-m"; e.dataset.i = i;
+    (l.feet || []).forEach(([x0, x1, yb, deg = 0]) => {   /* contact shadow under each shoe: centred on the sole line, tilted to match the shoe */
+      const sh = document.createElement("i"), pad = .025; sh.className = "rw-sh";
+      sh.style.cssText = `left:${(((x0 + x1) / 2) * 100).toFixed(2)}%;width:${((x1 - x0 + pad * 2) * 100).toFixed(2)}%;top:${(yb * 100).toFixed(2)}%;--r:${deg}deg`; e.append(sh);
+    });
     const img = new Image(); img.alt = ""; img.draggable = false; img.src = "../" + l.img;
     e.append(img); line.append(e);
     const m = { e, img, r: .42, f: "", o: "" };

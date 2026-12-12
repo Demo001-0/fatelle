@@ -7,7 +7,6 @@ function layout() {
     if (hp !== page) return false;
     return hq ? q.split("&").includes(hq) : !q.includes("new=1") && !(hp === "info.html");
   };
-  const links = navLinks.map(([h, t]) => `<a href="${h}" class="${isActive(h) ? "active" : ""}"${isActive(h) ? ' aria-current="page"' : ""}>${t}</a>`).join("");
   /* desktop nav: every link has two icons — outline (inactive) and filled (active); CSS swaps them (css/components/header.css) */
   const NI = {
     "home.html":'<path d="M3 11.4 12 4l9 7.4V20a1 1 0 0 1-1 1h-4.5v-6h-7v6H4a1 1 0 0 1-1-1z"/>',
@@ -25,7 +24,7 @@ function layout() {
   <header class="header" id="header">
     <div class="container header-row">
       <button type="button" class="icon-btn menu-btn" id="openMenu" aria-label="القائمة">${icons.more}</button>
-      <a class="logo" href="home.html" aria-label="فتيل"><img src="../assets/images/brand/logo-pink.png" alt="Fatelle فتيل" width="1920" height="1080"></a>
+      <a class="logo" href="home.html" aria-label="Fatelle"><img src="../assets/images/brand/logo-pink.png" alt="Fatelle" width="1920" height="1080"></a>
       <nav class="nav" id="nav" aria-label="التنقل الرئيسي">${dlinks}</nav>
       <div class="h-actions"><i class="h-sep" aria-hidden="true"></i>
         <button class="icon-btn h-search" data-open="search" aria-label="بحث">${icons.search}</button>
@@ -37,9 +36,17 @@ function layout() {
     </div>
   </header>
   <aside class="mnav" id="mnav" aria-label="القائمة">
-    <div class="mnav-head"><span>القائمة</span><button class="icon-btn" id="closeNav" aria-label="إغلاق القائمة">×</button></div>
-    <div class="mnav-links">${links}</div>
-    <button type="button" class="mnav-lang" aria-label="Language / اللغة"></button>
+    <div class="mnav-head"><span class="mnav-av"><img src="../assets/images/brand/logo-mark.png" alt="" width="384" height="384"></span><span class="mnav-name">Fatelle</span><button class="icon-btn" id="closeNav" aria-label="إغلاق القائمة">×</button></div>
+    <div class="mnav-links">${dlinks}</div>
+    <div class="mnav-more">
+      <button type="button" class="mnav-item" data-open="search">${icons.search}<span>بحث</span></button>
+      <a class="mnav-item" href="shop.html?wish=1">${icons.heart}<span>المفضلة</span></a>
+      <button type="button" class="mnav-item" data-open="cart">${icons.bag}<span>السلة</span></button>
+    </div>
+    <div class="mnav-more mnav-foot">
+      <button type="button" class="mnav-item mnav-theme">${icons.sun}<span class="to-dark">الوضع الداكن</span><span class="to-light">الوضع الفاتح</span></button>
+      <button type="button" class="mnav-item mnav-lang" aria-label="Language / اللغة"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg></button>
+    </div>
   </aside>
   <div class="search-panel" id="searchPanel"><div class="container">
     <input id="searchInput" placeholder="ابحثي عن منتج..." autocomplete="off"><div class="search-results" id="searchResults"></div>
@@ -55,7 +62,7 @@ function layout() {
   document.body.insertAdjacentHTML("beforeend", `
   <footer class="footer"><div class="container">
     <div class="cols">
-      <div><img class="footer-logo" src="../assets/images/brand/logo.png" alt="Fatelle فتيل" width="1920" height="1080"><p>أزياء محجبات بروح هادئة وأنيقة — لكل امرأة أنيقة في يومها.</p>
+      <div><img class="footer-logo" src="../assets/images/brand/logo.png" alt="Fatelle" width="1920" height="1080"><p>أزياء محجبات بروح هادئة وأنيقة — لكل امرأة أنيقة في يومها.</p>
         <form id="newsletter"><input type="email" required placeholder="بريدك الإلكتروني"><button>اشتراك</button></form></div>
       <div><h5>تسوّقي</h5><ul><li><a href="shop.html">كل المنتجات</a></li>${cats.map(c => `<li><a href="shop.html?cat=${c}">${catName(c)}</a></li>`).join("")}</ul></div>
       <div><h5>المساعدة</h5><ul><li><a href="info.html?p=about">من نحن</a></li><li><a href="info.html?p=policy">سياستنا</a></li><li><a href="info.html?p=contact">تواصلي معنا</a></li></ul></div>

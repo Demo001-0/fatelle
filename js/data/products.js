@@ -10,8 +10,28 @@
    - new:    true → "جديد" badge
    - bg:     soft tint behind the placeholder
    - the pieces from the home hero rail (js/data/rail-products.js) are added automatically by js/data/catalog.js
-   - these 8 products are sample entries — replace names, prices and descriptions with your real pieces */
+   - the first 9 products are the Fatelle Show pieces; the last 8 are sample entries — replace names, prices and descriptions with your real pieces */
 const PRODUCTS = [
+  /* ---- Fatelle Show pieces (js/data/show-looks.js): photo of the piece alone + the runway model photo ---- */
+  { id: "embroidered-abaya-emerald", img: "assets/images/show/products/look-1-green.webp", imgs: ["assets/images/show/products/look-1-green.webp", "assets/images/show/look-1-green.webp"], cutout: true, name: "عباية مطرزة مع حجاب – أخضر زمردي", cat: "Abayas", colors: ["emerald"], sizes: ["S","M","L","XL"], price: 1890, compare: null, available: true, new: true,
+    desc: "عباية مفتوحة من كريب ناعم بتطريز ذهبي على الصدر والأكمام وشريط مطرز على الأطراف، تأتي مع حجاب بنفس اللون." },
+  { id: "v-neck-abaya-navy", img: "assets/images/show/products/look-2-navy.webp", imgs: ["assets/images/show/products/look-2-navy.webp", "assets/images/show/look-2-navy.webp"], cutout: true, name: "عباية بياقة V مطرزة – كحلي", cat: "Abayas", colors: ["navy"], sizes: ["S","M","L","XL"], price: 1590, compare: null, available: true, new: true,
+    desc: "عباية بقصة مستقيمة وياقة V بتطريز ذهبي هادئ على الصدر والأكمام، من قماش خفيف مريح للاستخدام اليومي والمناسبات." },
+  { id: "wrap-abaya-sage", img: "assets/images/show/products/look-3-sage.webp", imgs: ["assets/images/show/products/look-3-sage.webp", "assets/images/show/look-3-sage.webp"], cutout: true, name: "عباية ملفوفة بياقة مطرزة – أخضر هادي", cat: "Abayas", colors: ["sage"], sizes: ["S","M","L","XL"], price: 1450, compare: null, available: true, new: true,
+    desc: "عباية كتان بقصة ملفوفة وياقة شال مطرزة بخطوط هندسية وحواف بيج، خفيفة وأنيقة." },
+  { id: "classic-abaya-beige", img: "assets/images/show/products/look-4-beige.webp", imgs: ["assets/images/show/products/look-4-beige.webp", "assets/images/show/look-4-beige.webp"], cutout: true, name: "عباية كلاسيكية مطرزة – بيج", cat: "Abayas", colors: ["beige"], sizes: ["S","M","L","XL"], price: 1550, compare: null, available: true, new: true,
+    desc: "عباية مفتوحة بقماش ساتان كريب بلمعة ناعمة وتطريز نباتي بني على الياقة والأكمام، بلون بيج دافئ." },
+  { id: "belted-wrap-abaya-brown", img: "assets/images/show/products/look-5-brown.webp", imgs: ["assets/images/show/products/look-5-brown.webp", "assets/images/show/look-5-brown.webp"], cutout: true, name: "عباية ملفوفة بحزام – بني", cat: "Abayas", colors: ["cocoa"], sizes: ["S","M","L","XL"], price: 1590, compare: null, available: true, new: true,
+    desc: "عباية بقصة ملفوفة وحزام لتحديد الخصر، بشريط مطرز على الياقة والواجهة والأكمام، بلون بني غني." },
+  { id: "long-coat-set-blue", img: "assets/images/show/products/look-6-blue.webp", imgs: ["assets/images/show/products/look-6-blue.webp", "assets/images/show/look-6-blue.webp"], cutout: true, name: "طقم جاكيت طويل مع فستان داخلي – أزرق هادي", cat: "Abayas", colors: ["powder"], sizes: ["S","M","L","XL"], price: 1650, compare: null, available: true, new: true,
+    desc: "جاكيت طويل مفتوح بياقة مطرزة مع فستان داخلي بنفس اللون، بقماش مريح وقصة أنيقة." },
+  { id: "belted-abaya-set-burgundy", img: "assets/images/show/products/look-7-burgundy.webp", imgs: ["assets/images/show/products/look-7-burgundy.webp", "assets/images/show/look-7-burgundy.webp"], cutout: true, name: "طقم عباية بحزام مطرز – عنابي", cat: "Abayas", colors: ["burgundy"], sizes: ["S","M","L","XL"], price: 1650, compare: null, available: true, new: true,
+    desc: "عباية مفتوحة مع فستان داخلي وحزام مطرز على الخصر وأطراف الأكمام، بلون عنابي غني." },
+  { id: "linen-kimono-abaya-terracotta", img: "assets/images/show/products/look-8-terracotta.webp", imgs: ["assets/images/show/products/look-8-terracotta.webp", "assets/images/show/look-8-terracotta.webp"], cutout: true, name: "عباية كتان بأكمام مزدوجة – تيراكوتا", cat: "Abayas", colors: ["terracotta"], sizes: ["S","M","L","XL"], price: 1750, compare: null, available: true, new: true,
+    desc: "عباية كتان مفتوحة بأكمام بطبقتين وأشرطة مطرزة على الكتف والصدر وفتحات جانبية، بلون تيراكوتا دافئ." },
+  { id: "linen-coat-set-pink", img: "assets/images/show/products/look-9-pink.webp", imgs: ["assets/images/show/products/look-9-pink.webp", "assets/images/show/look-9-pink.webp"], cutout: true, name: "طقم جاكيت كتان مع فستان داخلي – وردي", cat: "Abayas", colors: ["rose"], sizes: ["S","M","L","XL"], price: 1550, compare: null, available: true, new: true,
+    desc: "جاكيت كتان طويل بياقة مطرزة وأكمام قابلة للطي مع فستان داخلي بنفس اللون، بدرجة وردي دافئ." },
+  /* ---- sample entries ---- */
   { id: "chiffon-hijab-sage", img: null, name: "حجاب شيفون – أخضر هادي", cat: "Hijabs", bg: "#e7eedf", colors: ["sage"], price: 380, compare: null, available: true,
     desc: "حجاب شيفون خفيف وناعم بلون أخضر هادي، ثابت على الرأس وسهل اللف، مناسب للاستخدام اليومي." },
   { id: "jersey-hijab-blush", img: null, name: "حجاب جيرسيه – وردي ناعم", cat: "Hijabs", bg: "#f1eee5", colors: ["blush"], price: 320, compare: 400, available: true,

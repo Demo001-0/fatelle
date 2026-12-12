@@ -56,7 +56,7 @@ window.pageInit = () => {
     if (state.wish) { t = "المفضلة"; s = "القطع التي أعجبتكِ، محفوظة هنا على هذا الجهاز."; }
     else if (state.q) { t = "نتائج البحث"; s = ""; }
     else if (state.sale) { t = "التخفيضات"; s = "المنتجات المخفّضة غير قابلة للاسترجاع."; }
-    else if (state.newOnly) { t = "وصل حديثًا"; s = "أحدث قطع فتيل."; }
+    else if (state.newOnly) { t = "وصل حديثًا"; s = "أحدث قطع Fatelle."; }
     else if (state.cats.size === 1) t = catName([...state.cats][0]);
     $("title").textContent = t; $("subtitle").textContent = s; $("subtitle").hidden = !s;
   }

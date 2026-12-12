@@ -59,6 +59,12 @@
 .perks .fi{width:64px;height:64px;margin-bottom:16px}
 .perks .features h4{font-size:22px;line-height:1.4;margin:0}
 .perks .features p{font-size:17px;line-height:1.7;margin:6px 0 0;text-wrap:balance}
+/* desktop only: the heading is shrink-wrapped by ink.css, so it needs auto side margins to stay centred under the icon; icon a touch bigger */
+@media (min-width:761px){
+  .perks .features h4{margin:0 auto}
+  .perks .fi{width:72px;height:72px;margin-bottom:18px}
+  .perks .fi svg{width:32px;height:32px}
+}
 @media (max-width:760px){
   .section.perks{padding:36px 0 0}
   .perks .container.features{grid-template-columns:minmax(0,1fr);gap:12px}

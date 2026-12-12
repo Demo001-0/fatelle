@@ -12,12 +12,12 @@ html.en .qv-info{text-align:left}html.en .qv-sizes{justify-content:flex-start}
 
 /* Nav bar — original design (small, tracked, uppercase) used in English mode.
    Arabic keeps its own sizes: letter-spacing/uppercase would break Arabic letter joining. */
-html.en .nav a{font-size:13.5px;font-weight:var(--fw-regular);letter-spacing:.14em;text-transform:uppercase}
+html.en .nav a{font-size:13.5px;font-weight:var(--fw-nav);letter-spacing:.14em;text-transform:uppercase}
 html.en .cart-count{font-size:11px}
 @media (max-width:1024px){
-  html.en .mnav-links a{font-size:15px}
+  html.en .mnav-links a{font-size:15px;font-weight:var(--fw-nav)}
   /* mobile menu slides in from the left in English */
-  html.en .mnav{left:0;right:auto;transform:translateX(-100%)}
+  html.en .mnav{left:0;right:auto;transform:translateX(-100%);border-radius:0 24px 24px 0}
   html.en .mnav.open{transform:none;box-shadow:20px 0 40px -30px rgba(0,0,0,.5)}
 }
 @media (max-width:760px){

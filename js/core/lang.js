@@ -12,10 +12,10 @@
 
   const D = {
     /* titles & meta */
-    "فتيل – أزياء المحجبات | Fatelle": "Fatelle – Hijabi Fashion", "المتجر – فتيل": "Shop – Fatelle", "منتج – فتيل": "Product – Fatelle",
-    "فتيل — حجابات وعبايات وخمارات وأطقم للمحجبات بأقمشة ناعمة وألوان هادئة.": "Fatelle — hijabs, abayas, khimars and sets for hijabis in soft fabrics and calm colours.",
+    "Fatelle – أزياء المحجبات": "Fatelle – Hijabi Fashion", "المتجر – Fatelle": "Shop – Fatelle", "منتج – Fatelle": "Product – Fatelle",
+    "Fatelle — حجابات وعبايات وخمارات وأطقم للمحجبات بأقمشة ناعمة وألوان هادئة.": "Fatelle — hijabs, abayas, khimars and sets for hijabis in soft fabrics and calm colours.",
     /* header, nav, footer */
-    "إعلانات": "Announcements", "القائمة": "Menu", "بحث": "Search", "فتيل": "Fatelle", "تواصلي معنا": "Contact us", "سلة التسوق": "Shopping cart",
+    "إعلانات": "Announcements", "القائمة": "Menu", "بحث": "Search", "تواصلي معنا": "Contact us", "سلة التسوق": "Shopping cart",
     "إغلاق القائمة": "Close menu", "التنقل الرئيسي": "Main navigation", "التنقل السريع": "Quick navigation", "السلة": "Cart", "المزيد": "More", "ابحثي عن منتج...": "Search for a product...", "إغلاق": "Close",
     "الرئيسية": "Home", "المتجر": "Shop", "وصل حديثًا": "New arrivals", "من نحن": "About us", "سياستنا": "Our policy",
     "شحن مجاني للطلبات فوق": "Free shipping on orders over", "المنتجات المخفّضة غير قابلة للاسترجاع": "Discounted items are non-returnable",
@@ -23,7 +23,7 @@
     "بريدك الإلكتروني": "Your email", "اشتراك": "Subscribe", "تسوّقي": "Shop", "كل المنتجات": "All products", "المساعدة": "Help",
     "جميع الحقوق محفوظة.": "All rights reserved.", "شكرًا لاشتراكك!": "Thanks for subscribing!",
     /* hero (rail) */
-    "مجموعة فتيل الجديدة": "The new Fatelle collection", "مجموعة جديدة": "New collection", "أناقة وتفصيل": "Elegance & tailoring",
+    "مجموعة Fatelle الجديدة": "The new Fatelle collection", "مجموعة جديدة": "New collection", "أناقة وتفصيل": "Elegance & tailoring",
     "أزياء": "Fashion", "عدسة": "Lens", "تليق": "that suit", "بكِ": "you", "أقمشة ناعمة مفصّلة بعناية.": "Soft fabrics, tailored with care.", "تُصنع لتدوم.": "Made to last.",
     "تسوّقي المجموعة ←": "Shop the collection →", "تسوّقي المجموعة": "Shop the collection",
     "مرّري فوق القطعة · اضغطي للتفاصيل": "Hover a piece · click to look closer", "المسي القطعة · المسيها مرة ثانية للتفاصيل": "Tap a piece · tap again to look closer",
@@ -37,13 +37,14 @@
     "عباية كلوش – كريمي": "Flared Abaya – Ivory",
     "عباية مفتوحة بأزرار – تيراكوتا وأسود": "Button-Front Open Abaya – Terracotta & Black",
     "طقم عباية مع بنطلون واسع – عنابي": "Abaya Set with Wide-Leg Trousers – Burgundy", "عباية مفتوحة وبلوزة داخلية بيج وبنطلون واسع بقماش منقوش بنفس اللون.": "An open abaya with a beige inner top and wide-leg trousers in a tonal textured fabric.", "عباية مفتوحة بياقة عالية وأزرار قماش على الصدر، مع فستان داخلي أسود.": "An open abaya with a high collar and fabric knot buttons down the front, worn over a black inner dress.",
+    "الوضع الداكن / الفاتح": "Dark / light mode", "الوضع الداكن": "Dark mode", "الوضع الفاتح": "Light mode",
     /* home sections */
     "قصّات انسيابية وأقمشة ناعمة بألوان هادئة. اسحبي لتشاهدي القطعة التالية.": "Flowing cuts and soft fabrics in calm colours. Drag to see the next piece.",
     "إطلالة رقم": "Look", "تسوّقي الإطلالة": "Shop the look", "قطع الإطلالة": "Pieces in the show",
     "تسوّقي حسب القسم": "Shop by category", "حجابات": "Hijabs", "عبايات": "Abayas", "خمارات": "Khimars", "أطقم": "Sets", "عرض الكل": "View all",
     "صُمّمت للمحجبات الأنيقات.": "Designed for elegant hijabi women.",
     "أناقة بسيطة وخطوط انسيابية بلا تعقيد. أقمشة ناعمة تلبسينها طوال اليوم، بألوان هادئة.": "Simple elegance and flowing lines, without fuss. Soft fabrics you can wear all day, in calm colours.",
-    "عن فتيل": "About Fatelle", "دعاء اللبس": "Dua for getting dressed", "لفترة محدودة": "Limited time", "تشكيلة الموسم – خصم حتى 30%": "Season collection – up to 30% off",
+    "عن Fatelle": "About Fatelle", "دعاء اللبس": "Dua for getting dressed", "لفترة محدودة": "Limited time", "تشكيلة الموسم – خصم حتى 30%": "Season collection – up to 30% off",
     "المنتجات المخفّضة غير قابلة للاسترجاع.": "Sale items are non-refundable.", "تسوّقي التخفيضات": "Shop the sale",
     "شحن مجاني": "Free shipping", "على الطلبات فوق": "On orders over", "أقمشة ناعمة وعالية الجودة": "Soft, high-quality fabrics",
     "مريحة وتتحمل الاستخدام اليومي.": "Comfortable and made for everyday wear.", "الدفع عند الاستلام": "Cash on delivery", "ادفعي عند وصول طلبك.": "Pay when your order arrives.",
@@ -62,7 +63,7 @@
     "قد يعجبكِ أيضًا": "You may also like", "منتج مخفّض – غير قابل للاسترجاع.": "Sale item – non-refundable.", "أقل": "Less", "أكثر": "More",
     "شحن مجاني للطلبات فوق": "Free shipping on orders over", "الدفع عند الاستلام متاح": "Cash on delivery available",
     /* info pages */
-    "فتيل علامة أزياء محجبات للمرأة الأنيقة الواثقة. نصمم الحجابات والعبايات والخمارات والأطقم بأقمشة ناعمة وخطوط انسيابية وألوان هادئة — أناقة بسيطة بلا تعقيد.": "Fatelle is a hijabi fashion brand for the elegant, confident woman. We design hijabs, abayas, khimars and sets in soft fabrics, flowing lines and calm colours — simple elegance without fuss.",
+    "Fatelle علامة أزياء محجبات للمرأة الأنيقة الواثقة. نصمم الحجابات والعبايات والخمارات والأطقم بأقمشة ناعمة وخطوط انسيابية وألوان هادئة — أناقة بسيطة بلا تعقيد.": "Fatelle is a hijabi fashion brand for the elegant, confident woman. We design hijabs, abayas, khimars and sets in soft fabrics, flowing lines and calm colours — simple elegance without fuss.",
     "هوية عربية بلمسة عالمية: كل قطعة مصممة لتنساب بجمال وتلبسينها براحة كل يوم.": "An Arabic identity with a global touch: every piece is designed to drape beautifully and be worn comfortably every day.",
     "الشحن": "Shipping", "يصل الطلب خلال 2–5 أيام عمل.": "Orders arrive within 2–5 business days.", "الاسترجاع": "Returns",
     "يمكن استرجاع القطع غير المستخدمة وعليها بطاقاتها خلال 14 يومًا.": "Unused items with their tags attached can be returned within 14 days.",
@@ -92,7 +93,7 @@
     "عرض مضغوط": "Compact grid",
     "عرض الشبكة": "Grid view",
     "نتائج البحث": "Search results",
-    "أحدث قطع فتيل.": "The newest Fatelle pieces.",
+    "أحدث قطع Fatelle.": "The newest Fatelle pieces.",
     "القطع التي أعجبتكِ، محفوظة هنا على هذا الجهاز.": "Pieces you liked, saved on this device.",
     "لم تضيفي أي منتج إلى المفضلة بعد.": "You haven't added anything to your wishlist yet.",
     "عرض كل النتائج": "View all results",
@@ -106,11 +107,13 @@
     "عنابي": "Burgundy",
     "أزرق": "Blue",
     "كحلي": "Navy",
-    "أسود": "Black"
+    "أسود": "Black",
+    "أخضر زمردي": "Emerald",
+    "أزرق هادي": "Powder blue"
   };
   /* products: by position in js/data/products.js */
-  const SID = ["chiffon-hijab-sage", "jersey-hijab-blush", "satin-scarf-sand", "everyday-abaya-green", "belted-abaya-cream", "layered-khimar-rose", "linen-set-sand", "prayer-set-cream"];
-  const PN = ["Chiffon Hijab – Sage Green", "Jersey Hijab – Soft Blush", "Satin Scarf – Sand", "Open Everyday Abaya – Petrol Green", "Belted Crepe Abaya – Cream", "Two-Layer Khimar – Pink", "Two-Piece Linen Set – Sand", "Prayer Set – Cream"];
+  const SID = ["chiffon-hijab-sage", "jersey-hijab-blush", "satin-scarf-sand", "everyday-abaya-green", "belted-abaya-cream", "layered-khimar-rose", "linen-set-sand", "prayer-set-cream", "embroidered-abaya-emerald","v-neck-abaya-navy","wrap-abaya-sage","classic-abaya-beige","belted-wrap-abaya-brown","long-coat-set-blue","belted-abaya-set-burgundy","linen-kimono-abaya-terracotta","linen-coat-set-pink"];
+  const PN = ["Chiffon Hijab – Sage Green", "Jersey Hijab – Soft Blush", "Satin Scarf – Sand", "Open Everyday Abaya – Petrol Green", "Belted Crepe Abaya – Cream", "Two-Layer Khimar – Pink", "Two-Piece Linen Set – Sand", "Prayer Set – Cream", "Embroidered Abaya with Hijab – Emerald","Embroidered V-Neck Abaya – Navy","Wrap Abaya with Embroidered Collar – Sage Green","Classic Embroidered Abaya – Beige","Belted Wrap Abaya – Brown","Long Coat Set with Inner Dress – Powder Blue","Embroidered Belt Abaya Set – Burgundy","Linen Abaya with Layered Sleeves – Terracotta","Linen Coat Set with Inner Dress – Pink"];
   const PD = [
     "A light, soft chiffon hijab in a calm sage green. Stays in place, easy to wrap, and perfect for everyday wear.",
     "A comfortable jersey hijab with a stretchy cotton feel that needs no ironing, in a soft blush pink.",
@@ -119,10 +122,19 @@
     "A crepe abaya with a belt that defines the waist elegantly. Comfortable, opaque fabric in a calm cream.",
     "A long two-layer khimar covering chest and back, in a light fabric that keeps you comfortable all day.",
     "A two-piece set in light linen: a long tunic with a wide skirt, ideal for summer and outings.",
-    "A two-piece prayer set in soft cotton that doesn't cling, easy to wear and to carry when travelling."];
+    "A two-piece prayer set in soft cotton that doesn't cling, easy to wear and to carry when travelling.",
+    "An open abaya in soft crepe with gold embroidery on the chest and cuffs and an embroidered front trim, worn with a matching hijab.",
+    "A straight-cut abaya with a V neckline and quiet gold embroidery on the chest and sleeves, in a light, comfortable fabric for daily wear and occasions.",
+    "A linen wrap abaya with a shawl collar embroidered in geometric lines and beige piping. Light and elegant.",
+    "An open abaya in crinkled satin with a soft sheen and brown floral embroidery on the neckline and cuffs, in a warm beige.",
+    "A wrap abaya with a belt to define the waist and an embroidered band along the collar, front and cuffs, in a rich brown.",
+    "A long open coat with an embroidered collar, with a matching inner dress. Comfortable fabric and an elegant cut.",
+    "An open abaya with an inner dress and an embroidered belt at the waist and cuffs, in a rich burgundy.",
+    "An open linen abaya with layered sleeves, embroidered bands on the shoulder and chest and side slits, in a warm terracotta.",
+    "A long linen coat with an embroidered collar and roll-up sleeves, with a matching inner dress, in a warm pink."];
   const RULES = [[/(\d[\d,]*)\s*ر\.س/g, "SAR $1"], [/(\d+) قطع(?:ة)?$/, "$1 pieces"], [/(\d+) منتج(?:ات|ًا)$/, "$1 products"]];
   const KEYS = Object.keys(D).filter(k => k.length >= 6).sort((a, b) => b.length - a.length);
-  const AR = /[\u0600-\u06FF]/, BRAND = /(?<![\u0600-\u06FF])فتيل(?![\u0600-\u06FF])/g;
+  const AR = /[\u0600-\u06FF]/;
 
   function tr(s) {
     if (!AR.test(s)) return s;
@@ -131,7 +143,7 @@
     let o = RULES.reduce((a, [r, x]) => a.replace(r, x), t);
     if (D[o]) return m[1] + D[o] + m[3];
     for (const k of KEYS) if (o.includes(k)) o = o.split(k).join(D[k]);
-    return m[1] + o.replace(BRAND, "Fatelle") + m[3];
+    return m[1] + o + m[3];
   }
   /* nav bar labels (same Arabic words as page headings, different English wording) */
   const NAV = { "الرئيسية": "Home", "المتجر": "Shop", "وصل حديثًا": "New in", "من نحن": "About Us", "سياستنا": "Our Policy", "تواصلي معنا": "Contact" };

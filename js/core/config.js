@@ -1,5 +1,5 @@
 /* js/core/config.js — Store config, Arabic labels and formatting */
-const BRAND = "فتيل";
+const BRAND = "Fatelle";
 const FREE_SHIPPING = 2500;
 /* false → the storefront (shop, home, search, related) lists only products that have a photo.
    Set it to true to also show the sample products in js/data/products.js that still use the placeholder. */
@@ -28,7 +28,8 @@ const COLORS = {
   blush:{ ar:"وردي ناعم", hex:"#f6acc4" }, rose:{ ar:"وردي", hex:"#d495aa" },
   cream:{ ar:"كريمي", hex:"#e6dfd0" }, sand:{ ar:"رملي", hex:"#d8bd93" }, beige:{ ar:"بيج", hex:"#d9cdc4" },
   cocoa:{ ar:"كاكاو", hex:"#8c6450" }, terracotta:{ ar:"تيراكوتا", hex:"#b55043" }, burgundy:{ ar:"عنابي", hex:"#6b1a33" },
-  ash:{ ar:"رمادي فحمي", hex:"#55565c" }, denim:{ ar:"أزرق", hex:"#4a5a80" }, navy:{ ar:"كحلي", hex:"#1b2238" }, black:{ ar:"أسود", hex:"#141414" }
+  ash:{ ar:"رمادي فحمي", hex:"#55565c" }, denim:{ ar:"أزرق", hex:"#4a5a80" }, navy:{ ar:"كحلي", hex:"#1b2238" }, black:{ ar:"أسود", hex:"#141414" },
+  emerald:{ ar:"أخضر زمردي", hex:"#14452f" }, powder:{ ar:"أزرق هادي", hex:"#9db4c8" }
 };
 const colorName = k => (COLORS[k] || {}).ar || k;
 const colorHex = k => (COLORS[k] || {}).hex || "#ccc";
