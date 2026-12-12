@@ -48,20 +48,22 @@ html[data-theme="dark"] .rw .rw-stage{background:radial-gradient(ellipse 60% 70%
 .rw-add:hover{transform:rotate(90deg)}
 
 @media (max-width:820px){
-  .rw{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) 196px;height:clamp(700px,calc(100svh - 70px),840px)}
+  /* phone: light, quiet version — one model + two soft ghosts, the title and one "shop the look" pill. No product rail, no look number. */
+  .rw{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr);height:clamp(560px,calc(100svh - 96px),700px);border-block:0}
+  .rw-rail{display:none}
   .rw-stage{cursor:auto}.rw-ring{display:none}
-  .rw-intro p{display:none}
-  /* phone: the title sits centred under the model; the look number + shop link move to the top */
-  .rw-intro{inset-inline:0;top:auto;bottom:clamp(14px,3.2vh,30px);width:auto;display:flex;justify-content:center;text-align:center}
-  .rw-title{margin:0 auto;font-size:clamp(38px,11vw,48px)}
-  .rw-title::after{margin-inline:auto}
-  .rw-tag{bottom:auto;top:clamp(14px,2.6vh,26px)}
-  .rw-look{font-size:21px;line-height:32px}.rw-win,.rw-roll b{height:32px}
-  .rw-rail{border-inline-start:0;border-top:1px solid var(--line)}
-  .rw-card{width:160px;height:100%;padding:10px}
-  .rw-fav{inset-inline-start:14px;top:14px}
-  .rw-meta h3{font-size:12.5px}
-  .rw-add{width:30px;height:30px}
+  html:not([data-theme="dark"]) .rw .rw-stage{
+    background:radial-gradient(ellipse 70% 46% at 30% 46%,rgba(255,255,255,.85),transparent 72%),
+      linear-gradient(180deg,#fdfaf6 0%,#fcf3f2 55%,#f9e8ee 100%)}
+  .rw-intro p,.rw-look{display:none}
+  /* the title sits centred under the model, the shop pill under the title */
+  .rw-intro{inset-inline:0;top:auto;bottom:68px;width:auto;display:flex;justify-content:center;text-align:center}
+  .rw-title{margin:0 auto;font-size:clamp(34px,10vw,42px);color:var(--pink-ink)}
+  .rw .rw-title.ft-h{background-image:none;animation:none;color:var(--pink-ink);-webkit-text-fill-color:var(--pink-ink)}   /* phone: a calm static pink instead of the black ⇄ pink sweep */
+  .rw-title::after{width:34px;height:2px;margin:8px auto 0}
+  .rw-tag{inset-inline:0;top:auto;bottom:clamp(16px,3vh,24px);display:flex;justify-content:center}
+  .rw-shop{margin:0;padding:7px 22px;border:0;border-radius:99px;font-size:14px;line-height:1.7;color:var(--head);
+    background:color-mix(in srgb,var(--pink) 42%,#fff);box-shadow:0 6px 16px -10px rgba(214,120,150,.7)}
 }
 
 /* ───── the 3D room (js/features/runway3d.js adds .rw3d once WebGL is up; without it nothing below applies) ───── */

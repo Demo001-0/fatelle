@@ -44,7 +44,7 @@
     "تسوّقي حسب القسم": "Shop by category", "حجابات": "Hijabs", "عبايات": "Abayas", "خمارات": "Khimars", "أطقم": "Sets", "عرض الكل": "View all",
     "صُمّمت للمحجبات الأنيقات.": "Designed for elegant hijabi women.",
     "أناقة بسيطة وخطوط انسيابية بلا تعقيد. أقمشة ناعمة تلبسينها طوال اليوم، بألوان هادئة.": "Simple elegance and flowing lines, without fuss. Soft fabrics you can wear all day, in calm colours.",
-    "عن Fatelle": "About Fatelle", "دعاء اللبس": "Dua for getting dressed", "لفترة محدودة": "Limited time", "تشكيلة الموسم – خصم حتى 30%": "Season collection – up to 30% off",
+    "عن Fatelle": "About Fatelle", "دعاء اللبس": "Dua for getting dressed", "ألوان Fatelle": "Fatelle colours", "قطعة واحدة": "1 piece", "قطعتان": "2 pieces", "تسوّقي بلونك المفضل": "Shop your favourite colour", "شريط حرير ثلاثي الأبعاد — اسحبي أو استخدمي الأسهم لتدويره": "3D silk ribbon — drag or use the arrow keys to turn it", "لفترة محدودة": "Limited time", "تشكيلة الموسم – خصم حتى 30%": "Season collection – up to 30% off",
     "المنتجات المخفّضة غير قابلة للاسترجاع.": "Sale items are non-refundable.", "تسوّقي التخفيضات": "Shop the sale",
     "شحن مجاني": "Free shipping", "على الطلبات فوق": "On orders over", "أقمشة ناعمة وعالية الجودة": "Soft, high-quality fabrics",
     "مريحة وتتحمل الاستخدام اليومي.": "Comfortable and made for everyday wear.", "الدفع عند الاستلام": "Cash on delivery", "ادفعي عند وصول طلبك.": "Pay when your order arrives.",

@@ -1,7 +1,7 @@
 @media (max-width:1000px){
-  .grid,.grid.big{grid-template-columns:repeat(3,1fr)}
-  .grid.big{grid-template-columns:repeat(2,1fr)}
-  .cats{grid-template-columns:repeat(2,1fr)}
+  .grid,.grid.big{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .grid.big{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cats{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
   .product{grid-template-columns:1fr;gap:28px}
@@ -14,8 +14,8 @@
   .hero p.lead{font-size:18.5px}
   .section{padding:56px 0}
   .story{padding:64px 0}
-  .grid{grid-template-columns:repeat(2,1fr);gap:26px 12px}
-  .grid.big{grid-template-columns:repeat(2,1fr)}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px}
+  .grid.big{grid-template-columns:repeat(2,minmax(0,1fr))}
   .buy .add{flex:1 1 100%;order:10;min-width:0}
   .buy .qty{margin-inline-end:auto}
   .density{display:none}

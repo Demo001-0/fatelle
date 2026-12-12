@@ -14,7 +14,7 @@
   if (flat) root.classList.add("flat-cards");
 
   const MAP = [
-    [".section-title", "title"],
+    /* section titles (.section-title) no longer get a scroll effect: they stay still */
     [flat ? ".ccard" : ".card,.ccard", "side"],
     [".sale", "tilt"],
     [".sale-art b", "spin"],

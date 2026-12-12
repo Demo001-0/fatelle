@@ -17,6 +17,9 @@
   /* depth stops from d = -1 (leaving past the rail) to d = 5 (arriving out of the haze), as fractions of the stage */
   const KX = [1.2, .744, .496, .346, .235, .15, .085], KF = [1.14, .89, .777, .704, .651, .616, .59],
     KH = [1.18, .832, .574, .436, .334, .258, .19], KB = [0, 0, 1.5, 4, 8, 12, 17], KO = [1, 1, 1, 1, .86, .5, 0];
+  /* phone: the light version — only two soft, barely-blurred ghosts behind the front piece (cheaper to draw, calmer colours) */
+  const KBP = [0, 0, 1, 2.5, 4, 5, 6], KOP = [1, 1, .62, .34, .12, 0, 0];
+  const GL_ON_PHONE = false;                       /* true = also build the WebGL room on phones (heavier) */
 
   const models = looks.map((l, i) => {
     const e = document.createElement("div"); e.className = "rw-m"; e.dataset.i = i;
@@ -59,9 +62,10 @@
     else models.forEach((m, i) => {
       let d = wrap(i - p, N); if (d > N - 1) d -= N;
       const k = clamp(d + 1, 0, 6), a = Math.floor(k), b = Math.min(6, a + 1), t = k - a, mix = A => A[a] + (A[b] - A[a]) * t;
-      const h = mix(KH) * H * (phone ? .76 : 1), s = h / base, w = h * m.r, fx = mix(KX), x = (RTL ? 1 - fx : fx) * W - w / 2, y = mix(KF) * H - h;
+      const ky = phone ? (H - 150) / (H * KF[1]) : 1;   /* phone: the front piece's feet stand 150px above the bottom (room for the title + shop pill) */
+      const h = mix(KH) * H * (phone ? .8 : 1), s = h / base, w = h * m.r, fx = mix(KX), x = (RTL ? 1 - fx : fx) * W - w / 2, y = mix(KF) * H * ky - h;
       m.e.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${s.toFixed(4)})`;
-      const bl = mix(KB) / s, f = bl < .2 ? "none" : `blur(${bl.toFixed(1)}px)`, o = mix(KO).toFixed(3);
+      const bl = mix(phone ? KBP : KB) / s, f = bl < .2 ? "none" : `blur(${bl.toFixed(1)}px)`, o = mix(phone ? KOP : KO).toFixed(3);
       if (f !== m.f) m.e.style.filter = m.f = f;
       if (o !== m.o) m.e.style.opacity = m.o = o;
       m.e.style.zIndex = 100 - Math.round(d * 10);
@@ -141,7 +145,7 @@
   size(); if (document.fonts) document.fonts.ready.then(size);
 
   /* the 3D room: built the first time the section comes near the screen; any failure leaves the flat runway as it is */
-  if (window.FtRunway3D && "IntersectionObserver" in window) {
+  if (window.FtRunway3D && "IntersectionObserver" in window && (GL_ON_PHONE || innerWidth > 820)) {
     const near = new IntersectionObserver(es => {
       if (!es.some(e => e.isIntersecting)) return; near.disconnect();
       FtRunway3D.mount({ stage, imgs: models.map(m => m.img), looks, rtl: RTL, onLost: () => { R3 = null; sec.classList.remove("rw3d"); size(); } })

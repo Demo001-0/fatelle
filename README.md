@@ -28,7 +28,7 @@ fatelle/
     ├── core/         config, lang (AR/EN strings), icons, navigation, ui, bootstrap
     ├── components/   layout (header/footer), cart, wishlist, search, product card …
     ├── pages/        home, shop, product, info, rail-hero
-    └── features/     scroll3d.js, mobile-anim.js, depth3d.js, silk3d.js, tilt3d.js, runway3d.js, cloth3d.js (reveal.js is retired)
+    └── features/     scroll3d.js, mobile-anim.js, depth3d.js, silk3d.js, tilt3d.js, runway3d.js, cloth3d.js, ribbon3d.js (reveal.js is retired)
 ```
 
 ## Brand colours (css/base/tokens-and-reset.css)
@@ -84,3 +84,6 @@ The hero title neither shakes nor changes colour. All of it is skipped when the 
 
 ## Desktop header (≥1025px)
 A floating, see-through glass pill (`css/components/header.css`, last block) — the hero / pink title band runs underneath it (header `margin-bottom:-84px`; `rail-hero.js` pushes its stage down by the same overlap), so there is no empty strip above it: logo · links | search · wishlist · bag · theme · language. Every link has two icons built in `js/components/layout.js` (`NI`): outline = inactive, filled = active (CSS swaps them; active also gets bold text and a soft pink capsule). Phones/tablets keep their own compact pill and side menu.
+
+## 3D silk ribbon colour picker (home page, under "وصل حديثًا")
+`section#ribbon` in `pages/home.html` · `js/features/ribbon3d.js` (raw WebGL) · `css/components/ribbon.css`. A ribbon tied in a trefoil knot (drag / flick / arrow keys to turn it, slow self-rotation, light + dark theme). Under it: one dot per colour that really has products (from `COLORS` in `js/core/config.js` + `SHELF`); tapping a dot turns the ribbon that colour and shows a pill that opens `shop.html?color=<key>`; tapping it again returns to the brand pink + sand. No text on the section besides the pill. Knot size = `SC`, number of twists = `TWIST`. No WebGL → the section removes itself; reduced motion → no self-movement.

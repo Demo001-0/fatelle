@@ -1,0 +1,20 @@
+/* css/components/reels.css — Fatelle Reels: curved "inside of a cylinder" video carousel (js/pages/reels.js recomputes every card's clip-path each frame).
+   Items live in js/data/reels.js. Delete this file + reels.js (page + data) + the <section id="reels"> in pages/home.html to remove. */
+.reels{overflow:hidden}
+.rl-head{text-align:center;padding:0 5vw}
+.rl-head .section-title{font-family:"Cormorant Garamond",var(--font-display);margin-bottom:clamp(14px,2.4vw,30px)}
+.rl-vp{position:relative;direction:ltr;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;height:420px}
+.rl-vp.drag{cursor:grabbing}
+.rl-track{position:absolute;inset:0}
+.rl{position:absolute;left:0;top:0;margin:0;height:100%;background:transparent;cursor:inherit;will-change:transform,clip-path;-webkit-tap-highlight-color:transparent}
+.rl video,.rl img{position:absolute;left:0;width:100%;object-fit:cover;display:block;pointer-events:none;background:var(--tile-flat);transform:translateZ(0);backface-visibility:hidden}
+/* placeholder card (no video yet): a soft cream-to-blush tile with the look standing on it */
+.rl.rl-ph img{object-fit:cover;object-position:50% 0;padding:68px 6px 0;background:linear-gradient(180deg,#f8f3ea,color-mix(in srgb,var(--pink) 34%,#f1eee5))}
+.rl i{position:absolute;left:0;top:0;z-index:2;width:var(--pi,30px);height:var(--pi,30px);border-radius:50%;background:rgba(255,255,255,.34);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;border:1px solid rgba(255,255,255,.5);pointer-events:none}
+.rl i::before{content:"";margin-inline-start:2px;border-style:solid;border-width:calc(var(--pi,30px)/6) 0 calc(var(--pi,30px)/6) calc(var(--pi,30px)*.27);border-color:transparent transparent transparent #fff}
+.rl-lb{position:fixed;inset:0;z-index:1200;display:grid;place-items:center;background:rgba(28,18,22,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s}
+.rl-lb.on{opacity:1;pointer-events:auto}
+.rl-lb video{max-width:min(92vw,460px);max-height:86vh;border-radius:22px;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.6);scale:.92;transition:scale .4s cubic-bezier(.2,1.2,.3,1)}
+.rl-lb.on video{scale:1}
+.rl-x{position:absolute;top:max(16px,env(safe-area-inset-top));inset-inline-end:16px;width:44px;height:44px;border:0;border-radius:50%;background:rgba(255,255,255,.92);color:#151515;font-size:1.3rem;line-height:1;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.rl-lb,.rl-lb video{transition:none}}

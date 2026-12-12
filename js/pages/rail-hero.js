@@ -197,7 +197,7 @@ function start(){if(intro)return;intro=true;rh.classList.remove("is-loading");if
   rh.querySelectorAll(".rh-title span").forEach((w,j)=>an(w,[{filter:"blur(12px)",opacity:0,transform:`translateY(${6*u}px)`},{filter:"blur(0)",opacity:1,transform:"none"}],{duration:820,delay:60+j*110,easing:"cubic-bezier(.25,.8,.3,1)",fill:"backwards"}));
   rh.querySelectorAll(".rh-fade").forEach((e,j)=>an(e,[{opacity:0},{opacity:1}],{duration:420,delay:600+j*80,easing:"ease-out",fill:"backwards"}))}
 function boot(){if(booted)return;booted=true;layout();start()}
-$("#rhHint").textContent=TOUCH||innerWidth<=820?"المسي القطعة · المسيها مرة ثانية للتفاصيل":"مرّري فوق القطعة · اضغطي للتفاصيل";
+/* the "hover a piece · click for details" hint text was removed on purpose (#rhHint stays empty and hidden) */
 measure();let rz;addEventListener("resize",()=>{cancelAnimationFrame(rz);rz=requestAnimationFrame(layout)});requestAnimationFrame(frame);
 Promise.all([document.fonts?document.fonts.ready:0,imagesReady]).then(boot);setTimeout(boot,2500);
 })();

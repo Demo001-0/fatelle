@@ -1,6 +1,6 @@
 /* Product grid + product card (js/components/product-card.js) */
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px 22px}
-.grid.big{grid-template-columns:repeat(3,1fr)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px 22px}
+.grid.big{grid-template-columns:repeat(3,minmax(0,1fr))}
 .card{position:relative;display:block}
 /* off-screen cards are not laid out or painted until they get near the viewport (long lists scroll and re-filter faster) */
 .grid>.card{content-visibility:auto;contain-intrinsic-size:auto 440px}

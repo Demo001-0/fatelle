@@ -197,7 +197,7 @@
     function layout() {
       W = Math.max(1, stage.clientWidth); H = Math.max(1, stage.clientHeight); phone = innerWidth <= 820;
       const asp = W / H, Py = 1 / TH, Px = Py / asp;
-      const hFrac = phone ? .7 : .74, feetY = phone ? .775 : .8, hy = .46, fx0 = phone ? .68 : .744, vx = .085;   /* phone: bigger model, room left under its feet for the title */
+      const hFrac = phone ? .7 : .74, feetY = phone ? clamp(1 - 156 / H, .6, .8) : .8, hy = .46, fx0 = phone ? .68 : .744, vx = .085;   /* phone: bigger model, room left under its feet for the title */
       const dist0 = HM / (2 * TH * hFrac), oy = 1 - 2 * hy, camH = (1 - 2 * feetY - oy) * -1 * dist0 / Py;
       const X0 = sg * (2 * fx0 - 1) * dist0 / Px, SX = sg * (2 * vx - 1) * SZ / Px;
       const zw = -(dist0 + SZ * 5 + 4.5), Xw = X0 + SX * (-zw - dist0) / SZ, ld = Math.hypot(SX, SZ);

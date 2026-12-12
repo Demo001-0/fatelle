@@ -1,17 +1,18 @@
-/* Heading "ink sweep": every 2 seconds the heading text changes between black and a shade of the brand pink, wiping in from the right (the reading
-   start in Arabic); the line under section titles changes pink ⇄ black (the opposite) in exactly the same wipe. One 4-second loop drives all headings:
+/* Heading "ink sweep": the heading text slowly changes between black and a shade of the brand pink (each wipe takes ~2.6s), wiping in from the right (the reading
+   start in Arabic); the line under section titles changes pink ⇄ black (the opposite) in exactly the same wipe. One 10-second loop drives all headings (to change the speed: the 10s in `html{animation…}` — bigger = slower):
    a registered custom property (--ft-p) on <html> slides the gradient window over a black | pink | black strip.
    js/features/ink.js adds .ft-h to the headings (and .ft-c to centred ones so they can shrink-wrap their text). */
 @property --ft-p{syntax:"<percentage>";inherits:true;initial-value:0%}
 
 @media (prefers-reduced-motion:no-preference){
-  html{animation:ft-p 4s linear infinite}
-  /* 0–1.5s black · wipe to pink (1.5–2.0s) · pink until 3.5s · wipe back to black (3.5–4.0s) */
+  html{animation:ft-p 10s linear infinite}
+  /* slow fill: 0–1s black · slow wipe to pink (1–3.6s) · pink until 6.4s · slow wipe back to black (6.4–9s) · black until 10s */
   @keyframes ft-p{
     0%{--ft-p:0%}
-    37.5%{--ft-p:0%;animation-timing-function:cubic-bezier(.65,0,.35,1)}
-    50%{--ft-p:50%}
-    87.5%{--ft-p:50%;animation-timing-function:cubic-bezier(.65,0,.35,1)}
+    10%{--ft-p:0%;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+    36%{--ft-p:50%}
+    64%{--ft-p:50%;animation-timing-function:cubic-bezier(.45,.05,.55,.95)}
+    90%{--ft-p:100%}
     100%{--ft-p:100%}
   }
 
