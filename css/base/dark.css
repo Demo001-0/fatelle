@@ -11,6 +11,7 @@ html[data-theme="dark"]{
   --green-lit:color-mix(in srgb,var(--green) 62%,var(--cream));
   --primary-deep:var(--pink); --pink-ink:var(--pink);   /* hover / focus / small accents: pink (the brand green is too dim on black) */
   --shadow:0 14px 34px -18px rgba(0,0,0,.85);
+  --low:var(--pink);
   --tile:linear-gradient(180deg,#ddd5c3,#c8bda5); --tile-flat:#d2c9b4;   /* product tiles: still cream so dark garments keep contrast, a notch softer so they do not glare */
   --tile-glow:radial-gradient(ellipse at 50% 38%,#ddd5c3 0,#c8bda5 82%);
 }

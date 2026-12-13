@@ -42,14 +42,17 @@ function quickAdd(id) {
       <div><h4>${p.name}</h4><div class="price">${p.compare ? `<s>${fmt(p.compare)}</s>` : ""}${fmt(p.price)}</div></div>
     </div>
     <div class="opt-l">المقاس</div>
-    <div class="sizes" role="radiogroup" aria-label="المقاس">${p.sizes.map(s => `<button type="button" role="radio" aria-checked="false" data-size="${s}">${s}</button>`).join("")}</div>
+    <div class="sizes" role="radiogroup" aria-label="المقاس">${sizeBtns(p)}</div>
+    <p class="stock" id="qaStock" aria-live="polite"></p>
     <button type="button" class="btn solid full" id="qaGo">أضيفي إلى السلة</button>
     <a class="qa-more" href="product.html?id=${p.id}">عرض تفاصيل المنتج</a>
   </div>`);
   const d = document.getElementById("dlg");
   d.querySelectorAll("[data-size]").forEach(b => b.onclick = () => {
+    if (b.classList.contains("out")) return toast("نفد هذا المقاس");
     size = b.dataset.size;
     d.querySelectorAll("[data-size]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    const n = stockOf(p, size); d.querySelector("#qaStock").textContent = stockLow(n) ? stockMsg(n) : "";
   });
   d.querySelector("#qaGo").onclick = () => {
     if (!size) { const g = d.querySelector(".sizes"); g.classList.remove("shake"); void g.offsetWidth; g.classList.add("shake"); return toast("اختاري المقاس أولًا"); }

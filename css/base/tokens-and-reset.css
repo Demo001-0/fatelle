@@ -33,6 +33,7 @@
   /* text */
   --ink:#222222;          /* body text (soft black) */
   --muted:#5c5c5c;
+  --low:color-mix(in srgb,var(--pink) 36%,#151515);   /* "only N left" warnings — deep rose, still only the brand palette */
   --line:#d3ccbb;
 
   --radius:14px;

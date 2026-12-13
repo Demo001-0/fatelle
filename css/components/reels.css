@@ -2,7 +2,7 @@
    Items live in js/data/reels.js. Delete this file + reels.js (page + data) + the <section id="reels"> in pages/home.html to remove. */
 .reels{overflow:hidden}
 .rl-head{text-align:center;padding:0 5vw}
-.rl-head .section-title{font-family:"Cormorant Garamond",var(--font-display);margin-bottom:clamp(14px,2.4vw,30px)}
+.rl-head .section-title{margin-bottom:clamp(14px,2.4vw,30px)}
 .rl-vp{position:relative;direction:ltr;overflow:hidden;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none;height:420px}
 .rl-vp.drag{cursor:grabbing}
 .rl-track{position:absolute;inset:0}

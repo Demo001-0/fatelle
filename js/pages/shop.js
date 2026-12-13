@@ -10,6 +10,46 @@ window.pageInit = () => {
   const state = { cats: new Set(), colors: new Set(), sale: false, newOnly: false, wish: false, q: "" };
   const sortEl = $("sort"), SORTS = ["new", "old", "az", "low", "high"];
 
+  /* the sort <select> keeps the value (URL, filtering); what people see is a branded dropdown built from it (the native list is the browser's blue one) */
+  const sortUI = (() => {
+    const wrap = document.createElement("div"); wrap.className = "sel";
+    const lab = sortEl.closest("label"), labTxt = lab ? lab.firstChild.textContent.trim().replace(/:$/, "") : "";
+    wrap.innerHTML = `<button type="button" class="sel-btn" aria-haspopup="listbox" aria-expanded="false"><span class="sel-v"></span></button>
+      <ul class="sel-list" role="listbox" tabindex="-1" hidden>${[...sortEl.options].map(o => `<li role="option" id="sortOpt-${o.value}" data-v="${o.value}">${o.textContent}</li>`).join("")}</ul>`;
+    sortEl.hidden = true; sortEl.setAttribute("aria-hidden", "true"); sortEl.tabIndex = -1; sortEl.after(wrap);
+    const btn = wrap.querySelector(".sel-btn"), list = wrap.querySelector(".sel-list"), val = wrap.querySelector(".sel-v"), opts = [...list.children];
+    btn.setAttribute("aria-label", labTxt + ": " + sortEl.options[sortEl.selectedIndex].textContent);
+    let act = 0;
+    const setActive = i => { act = (i + opts.length) % opts.length; opts.forEach((o, k) => o.classList.toggle("act", k === act)); list.setAttribute("aria-activedescendant", opts[act].id); opts[act].scrollIntoView({ block: "nearest" }); };
+    const isOpen = () => !list.hidden;
+    const open = () => { list.hidden = false; btn.setAttribute("aria-expanded", "true"); wrap.classList.add("open"); setActive(sortEl.selectedIndex); list.focus({ preventScroll: true }); };
+    const close = (refocus) => { list.hidden = true; btn.setAttribute("aria-expanded", "false"); wrap.classList.remove("open"); if (refocus) btn.focus(); };
+    const sync = () => {
+      const o = sortEl.options[sortEl.selectedIndex]; val.textContent = o.textContent;
+      opts.forEach(x => x.setAttribute("aria-selected", String(x.dataset.v === sortEl.value)));
+      btn.setAttribute("aria-label", labTxt + ": " + o.textContent);
+    };
+    const pick = v => { if (sortEl.value !== v) { sortEl.value = v; sync(); sortEl.dispatchEvent(new Event("input", { bubbles: true })); } close(true); };
+    btn.addEventListener("click", () => isOpen() ? close() : open());
+    btn.addEventListener("keydown", e => { if (["ArrowDown", "ArrowUp"].includes(e.key)) { e.preventDefault(); open(); } });
+    list.addEventListener("click", e => { const li = e.target.closest("li"); if (li) pick(li.dataset.v); });
+    list.addEventListener("pointermove", e => { const li = e.target.closest("li"); if (li) { const i = opts.indexOf(li); if (i !== act) setActive(i); } });
+    list.addEventListener("keydown", e => {
+      const k = e.key;
+      if (k === "ArrowDown") { e.preventDefault(); setActive(act + 1); }
+      else if (k === "ArrowUp") { e.preventDefault(); setActive(act - 1); }
+      else if (k === "Home") { e.preventDefault(); setActive(0); }
+      else if (k === "End") { e.preventDefault(); setActive(opts.length - 1); }
+      else if (k === "Enter" || k === " ") { e.preventDefault(); pick(opts[act].dataset.v); }
+      else if (k === "Escape") { e.preventDefault(); close(true); }
+      else if (k === "Tab") close();
+    });
+    document.addEventListener("pointerdown", e => { if (isOpen() && !wrap.contains(e.target)) close(); });
+    list.addEventListener("blur", () => setTimeout(() => { if (isOpen() && !wrap.contains(document.activeElement)) close(); }, 0));
+    sync();
+    return { sync };
+  })();
+
   /* dropdown contents (with counts) */
   const cats = [...new Set(SHELF.map(p => p.cat))];
   const colorKeys = [...new Set(SHELF.flatMap(p => p.colors || []))];
@@ -24,7 +64,7 @@ window.pageInit = () => {
     state.colors.clear(); list("color").forEach(v => state.colors.add(v));
     state.sale = params.get("sale") === "1"; state.newOnly = params.get("new") === "1"; state.wish = params.get("wish") === "1";
     state.q = (params.get("q") || "").trim();
-    sortEl.value = SORTS.includes(params.get("sort")) ? params.get("sort") : "new";
+    sortEl.value = SORTS.includes(params.get("sort")) ? params.get("sort") : "new"; sortUI.sync();
     $("fIn").checked = params.get("av") === "in"; $("fOut").checked = params.get("av") === "out";
     $("pMin").value = params.get("min") || ""; $("pMax").value = params.get("max") || "";
     document.querySelectorAll("#catList input").forEach(i => i.checked = state.cats.has(i.value));
@@ -59,6 +99,9 @@ window.pageInit = () => {
     else if (state.newOnly) { t = "وصل حديثًا"; s = "أحدث قطع Fatelle."; }
     else if (state.cats.size === 1) t = catName([...state.cats][0]);
     $("title").textContent = t; $("subtitle").textContent = s; $("subtitle").hidden = !s;
+    /* breadcrumbs follow the view: الرئيسية › المتجر › (القسم / المفضلة / التخفيضات …) — the last item is the current page */
+    const here = t !== "كل المنتجات" ? [[t]] : [];
+    $("crumbs").firstElementChild.innerHTML = crumbsLis([["الرئيسية", "home.html"], ...(here.length ? [["المتجر", "shop.html"]] : [["المتجر"]]), ...here]);
   }
 
   function filtered() {

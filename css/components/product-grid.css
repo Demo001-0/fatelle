@@ -81,7 +81,20 @@
 .sizes button{min-width:50px;height:46px;padding:0 16px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);font-weight:var(--fw-semibold);transition:border-color .2s,background .2s,color .2s}
 .sizes button:hover{border-color:var(--primary-deep)}
 .sizes button.on{background:var(--head);border-color:var(--head);color:var(--paper)}
+.sizes button{position:relative}
+.sizes button.low::after{content:"";position:absolute;top:6px;inset-inline-end:8px;width:7px;height:7px;border-radius:50%;background:var(--low)}
+.sizes button.low.on::after{background:var(--pink)}
+.sizes button.out{border-style:dashed;background:transparent;color:var(--faint);text-decoration:line-through;cursor:not-allowed;opacity:.65}
+.sizes button.out:hover{border-color:var(--line)}
 .sizes.shake{animation:shake .4s}
+/* "only N left" line (product page, quick add, cart) */
+.stock{display:flex;align-items:center;gap:9px;margin:0 0 16px;color:var(--low);font-size:17px;font-weight:var(--fw-medium)}
+.stock:empty{display:none}
+.stock::before{content:"";flex:none;width:9px;height:9px;border-radius:50%;background:var(--low);animation:stock-pulse 1.8s ease-out infinite}
+.stock.sm{margin:2px 0 4px;font-size:14px}.stock.sm::before{width:7px;height:7px}
+.qa .sizes+.stock{margin:-8px 0 16px}
+@keyframes stock-pulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--low) 55%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+@media (prefers-reduced-motion:reduce){.stock::before{animation:none}}
 @keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 
 /* quick-add bottom sheet (<dialog id="dlg">) */

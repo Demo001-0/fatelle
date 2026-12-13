@@ -30,6 +30,7 @@ const icons = {
   up: svgi(`<path d="M12 19V5M6 11l6-6 6 6"/>`),
   clock: svgi(`<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>`),
   mail: svgi(`<rect x="3" y="5.5" width="18" height="13" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/>`),
+  ruler: svgi(`<rect x="2.5" y="8" width="19" height="8" rx="1.5"/><path d="M6.5 8v3M10 8v4.5M13.5 8v3M17 8v4.5"/>`),
   needle: svgi(`<path d="M4 20L20 4M14.5 5.5l4 4"/><circle cx="17" cy="7" r="1"/>`),
   spark: svgi(`<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/>`)
 };

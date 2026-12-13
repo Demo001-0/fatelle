@@ -20,6 +20,27 @@
   PRODUCTS.unshift(...rail);
 })();
 
+/* ---- stock (the table STOCK lives at the end of js/data/products.js) ---- */
+const LOW_STOCK = 3;   /* this many or fewer left in a size → "باقي … فقط" warning */
+/* pieces left: Infinity when not tracked; a size missing from a tracked piece counts as 0; without a size → total of all sizes */
+const stockOf = (p, size) => {
+  const s = p && p.stock;
+  if (s === undefined || s === null) return Infinity;
+  if (typeof s === "number") return s;
+  return size ? (s[size] || 0) : Object.values(s).reduce((a, b) => a + b, 0);
+};
+const stockLow = n => n > 0 && n <= LOW_STOCK;
+const stockMsg = n => n <= 0 ? "نفد هذا المقاس" : n === 1 ? "باقي قطعة واحدة فقط" : n === 2 ? "باقي قطعتان فقط" : `باقي ${n} قطع فقط`;
+PRODUCTS.forEach(p => {
+  if (typeof STOCK !== "undefined" && STOCK[p.id] !== undefined) p.stock = STOCK[p.id];
+  if (stockOf(p) <= 0) p.available = false;                 /* every size sold out → the whole piece is sold out */
+});
+/* size chips (product page + quick add): sold-out sizes are crossed out, nearly-sold-out sizes get a dot */
+const sizeBtns = p => p.sizes.map(s => {
+  const n = stockOf(p, s), cls = n <= 0 ? "out" : stockLow(n) ? "low" : "", lbl = cls ? `${s} – ${stockMsg(n)}` : s;
+  return `<button type="button" role="radio" aria-checked="false" data-size="${s}"${cls ? ` class="${cls}"` : ""}${n <= 0 ? ' aria-disabled="true"' : ""} aria-label="${lbl}">${s}</button>`;
+}).join("");
+
 /* what the storefront shows: PRODUCTS (the full list, used by the cart so old carts keep working) minus products without a photo */
 const SHELF = PRODUCTS.filter(p => SHOW_PRODUCTS_WITHOUT_PHOTO || p.img);
 

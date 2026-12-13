@@ -57,13 +57,11 @@ html.s3d.wide:not(.flat-cards) .grid>.card{content-visibility:visible}
 
 /* ---------- headings (and the "عرض" link) shake every 2 seconds — js/features/shake.js adds .shake ----------
    Uses the separate `translate` / `rotate` properties so it never fights the 3D `transform`s used by the scroll effects. */
-.shake{animation:ft-shake .5s cubic-bezier(.36,.07,.19,.97);transform-origin:50% 60%}
-/* sharp but calm: short, crisp direction flips, small travel, quick decay */
+.shake{animation:ft-shake .55s ease-in-out;transform-origin:50% 60%}
+/* gentle and even: small travel (same px on every heading), four soft swings that decay evenly */
 @keyframes ft-shake{
   0%,100%{translate:0 0;rotate:0deg}
-  8%{translate:-6px 0;rotate:-1.8deg}   18%{translate:6px 0;rotate:1.8deg}
-  28%{translate:-5px 0;rotate:-1.5deg}  38%{translate:5px 0;rotate:1.5deg}
-  48%{translate:-4px 0;rotate:-1.1deg}  58%{translate:3px 0;rotate:.9deg}
-  68%{translate:-2px 0;rotate:-.5deg}   80%{translate:1px 0;rotate:.2deg}
+  15%{translate:-3px 0;rotate:-.7deg}  35%{translate:3px 0;rotate:.7deg}
+  55%{translate:-2px 0;rotate:-.45deg} 75%{translate:1px 0;rotate:.2deg}
 }
 @media (prefers-reduced-motion:reduce){.shake{animation:none}}

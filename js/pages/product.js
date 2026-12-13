@@ -1,6 +1,7 @@
 /* js/pages/product.js — page logic for product.html (defines window.pageInit)
    Gallery (front / side photos, hover-zoom, swipe), colour swatches (other colours of the same design), size picker,
-   favourites, share, shipping & returns, sticky buy bar on phones, related pieces, product structured data (SEO). */
+   favourites, share, size guide (js/data/product-info.js), fabric & care, stock warnings (STOCK in js/data/products.js),
+   shipping & returns, sticky buy bar on phones, related pieces, product structured data (SEO). */
 window.pageInit = () => {
   const root = document.getElementById("root");
   const id = new URLSearchParams(location.search).get("id");
@@ -18,12 +19,13 @@ window.pageInit = () => {
   const badges = [p.new ? `<span class="badge new">جديد</span>` : "", pct ? `<span class="badge sale"><bdi>−${pct}%</bdi></span>` : "", !p.available ? `<span class="badge sold">نفدت الكمية</span>` : ""].join("");
   const colorRow = (colorLabelOf(p) || fam.length > 1) ? `<div class="opt"><div class="opt-l">اللون: <b>${colorLabelOf(p)}</b></div>
     <div class="swatches">${fam.map(m => `<a class="sw${m.id === p.id ? " on" : ""}" href="product.html?id=${m.id}" style="--c:${dotBg(m)}" aria-label="${esc(colorLabelOf(m))}" title="${esc(colorLabelOf(m))}"${m.id === p.id ? ' aria-current="true"' : ""}></a>`).join("")}</div></div>` : "";
-  const sizeRow = hasSizes ? `<div class="opt" id="sizeBox"><div class="opt-l">المقاس</div>
-    <div class="sizes" role="radiogroup" aria-label="المقاس">${p.sizes.map(s => `<button type="button" role="radio" aria-checked="false" data-size="${s}">${s}</button>`).join("")}</div></div>` : "";
+  const guide = hasSizes && guideOf(p);
+  const sizeRow = hasSizes ? `<div class="opt" id="sizeBox"><div class="opt-h"><div class="opt-l">المقاس</div>${guide ? `<button type="button" class="sg-link" id="sgBtn">${icons.ruler}<span>جدول المقاسات</span></button>` : ""}</div>
+    <div class="sizes" role="radiogroup" aria-label="المقاس">${sizeBtns(p)}</div></div>` : "";
   const w = isWish(p.id);
 
   root.innerHTML = `
-    <div class="crumbs"><a href="home.html">الرئيسية</a> / <a href="shop.html?cat=${p.cat}">${catName(p.cat)}</a> / ${p.name}</div>
+    <nav class="crumbs" aria-label="مسار التنقل"><ol>${crumbsLis([["الرئيسية", "home.html"], ["المتجر", "shop.html"], [catName(p.cat), "shop.html?cat=" + p.cat], [p.name]])}</ol></nav>
     <div class="product">
       <div class="gallery-wrap${nImg > 1 ? "" : " solo"}">
         ${nImg > 1 ? `<div class="thumbs" role="tablist" aria-label="صور المنتج">${imgs.map((_, i) => `<button type="button" role="tab" class="th${i === 0 ? " on" : ""}" data-i="${i}" aria-selected="${i === 0}" aria-label="${viewName(i)}" style="--tint:${tintOf(p)}">${productVisual(p, i, "")}<span>${viewName(i)}</span></button>`).join("")}</div>` : ""}
@@ -35,6 +37,7 @@ window.pageInit = () => {
         ${p.compare ? `<p class="sale-note">منتج مخفّض – غير قابل للاسترجاع.</p>` : ""}
         <p class="desc">${p.desc}</p>
         ${colorRow}${sizeRow}
+        <p class="stock" id="stockMsg" aria-live="polite"></p>
         <div class="buy">
           <div class="qty"><button type="button" id="minus" aria-label="أقل">−</button><span id="q" aria-live="polite">1</span><button type="button" id="plus" aria-label="أكثر">+</button></div>
           <button class="btn solid add" id="add" ${p.available ? "" : "disabled"}>${p.available ? "أضيفي إلى السلة" : "نفدت الكمية"}</button>
@@ -42,6 +45,7 @@ window.pageInit = () => {
           <button type="button" class="share" id="share" aria-label="مشاركة">${icons.share}</button>
         </div>
         <ul class="perks"><li>${icons.truck}<span>شحن مجاني للطلبات فوق ${FREE_SHIPPING_TXT}</span></li><li>${icons.cash}<span>الدفع عند الاستلام متاح</span></li></ul>
+        ${fabricHTML(p)}
         <details class="acc"><summary>الشحن</summary><p>يصل الطلب خلال 2–5 أيام عمل.</p></details>
         <details class="acc"><summary>الاسترجاع</summary><p>يمكن استرجاع القطع غير المستخدمة وعليها بطاقاتها خلال 14 يومًا.${p.compare ? " <b>المنتجات المخفّضة غير قابلة للاسترجاع.</b>" : ""}</p></details>
       </div>
@@ -87,14 +91,28 @@ window.pageInit = () => {
   gal.addEventListener("touchend", e => { if (sx === null || nImg < 2) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
 
   /* ---- size / qty / add ---- */
-  const sizeBox = document.getElementById("sizeBox");
+  const sizeBox = document.getElementById("sizeBox"), stockEl = document.getElementById("stockMsg"), q = document.getElementById("q");
+  /* most the visitor can take: what is left in the chosen size (no limit until a size is chosen, or when stock is not tracked) */
+  const cap = () => hasSizes ? (size ? stockOf(p, size) : Infinity) : stockOf(p);
+  const showStock = () => {
+    let t = "";
+    if (p.available) {
+      if (hasSizes && !size) { if (p.sizes.some(s => stockLow(stockOf(p, s)))) t = "بعض المقاسات على وشك النفاد"; }
+      else if (stockLow(cap())) t = stockMsg(cap());
+    }
+    stockEl.textContent = t;
+  };
   if (sizeBox) sizeBox.querySelectorAll("[data-size]").forEach(b => b.onclick = () => {
+    if (b.classList.contains("out")) return toast("نفد هذا المقاس");
     size = b.dataset.size;
     sizeBox.querySelectorAll("[data-size]").forEach(x => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-checked", on); });
+    if (qty > cap()) q.textContent = qty = cap();
+    showStock();
   });
-  const q = document.getElementById("q");
+  if (guide) document.getElementById("sgBtn").onclick = () => openSizeGuide(p, size);
+  showStock();
   document.getElementById("minus").onclick = () => q.textContent = qty = Math.max(1, qty - 1);
-  document.getElementById("plus").onclick = () => q.textContent = ++qty;
+  document.getElementById("plus").onclick = () => { if (qty >= cap()) return toast("وصلتِ لأقصى كمية متاحة"); q.textContent = ++qty; };
   const add = () => {
     if (!p.available) return;
     if (hasSizes && !size) {
@@ -127,6 +145,12 @@ window.pageInit = () => {
   const ld = document.createElement("script"); ld.type = "application/ld+json";
   ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Product", name: p.name, description: p.desc,
     image: imgs.map(s => new URL(s, location.href).href), sku: p.id, brand: { "@type": "Brand", name: "Fatelle" },
-    offers: { "@type": "Offer", price: p.price, priceCurrency: "SAR", availability: "https://schema.org/" + (p.available ? "InStock" : "OutOfStock"), url: location.href } });
+    ...(FABRICS[FABRIC_OF[p.id] || p.fabric] ? { material: FABRICS[FABRIC_OF[p.id] || p.fabric].name } : {}),
+    offers: { "@type": "Offer", price: p.price, priceCurrency: "SAR", availability: "https://schema.org/" + (!p.available ? "OutOfStock" : stockLow(stockOf(p)) ? "LimitedAvailability" : "InStock"), url: location.href } });
   document.head.appendChild(ld);
+  const bc = document.createElement("script"); bc.type = "application/ld+json";
+  bc.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+    ["الرئيسية", "home.html"], ["المتجر", "shop.html"], [catName(p.cat), "shop.html?cat=" + p.cat], [p.name, location.href]
+  ].map(([name, href], i) => ({ "@type": "ListItem", position: i + 1, name, item: new URL(href, location.href).href })) });
+  document.head.appendChild(bc);
 };

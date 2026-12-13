@@ -4,8 +4,9 @@ window.pageInit = () => {
 
   /* category cards: photo of the first piece + name + count. Categories with nothing to show are hidden. */
   const cc = document.querySelector(".cats");
+  const catOf = a => new URL(a.href, location.href).searchParams.get("cat");
   cc.querySelectorAll(".ccard").forEach(a => {
-    const cat = new URL(a.href, location.href).searchParams.get("cat");
+    const cat = catOf(a);
     const items = SHELF.filter(p => p.cat === cat);
     if (!items.length) { a.remove(); return; }
     a.innerHTML = `<div class="cc-img${items[0].cutout ? " has-cut" : ""}" style="--tint:${tintOf(items[0])}">${productVisual(items[0], 0, "")}</div>

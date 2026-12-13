@@ -9,5 +9,5 @@
 
 /* inner-page heading (shop) */
 .page-head{background:var(--pink-soft);text-align:center;padding:56px 0 50px}
-.page-head h1{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(34px,4.5vw,52px);color:var(--head);line-height:1.15}
+.page-head h1{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:clamp(30px,3.8vw,44px);color:var(--head);line-height:1.15}
 .page-head p{margin-top:10px;color:var(--muted)}

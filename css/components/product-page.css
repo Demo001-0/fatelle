@@ -1,6 +1,4 @@
 /* Product page (js/pages/product.js) */
-.crumbs{padding:26px 0 18px;font-size:16px;color:var(--muted)}
-.crumbs a:hover{color:var(--primary-deep)}
 .product{display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:start;padding-bottom:40px}
 
 /* gallery: thumbnails + main photo */
@@ -30,6 +28,11 @@
 .product .desc{margin:16px 0 22px;color:var(--ink);font-size:19px;line-height:1.9}
 .opt{margin:0 0 22px}
 .opt-l b{font-weight:var(--fw-regular);color:var(--ink)}
+.opt-h{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}
+.opt-h .opt-l{margin:0}
+.sg-link{display:inline-flex;align-items:center;gap:7px;color:var(--head);font-size:16px;font-weight:var(--fw-medium);text-decoration:underline;text-underline-offset:5px;text-decoration-color:var(--line);transition:text-decoration-color .2s}
+.sg-link:hover,.sg-link:focus-visible{text-decoration-color:var(--primary-deep)}
+.sg-link svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .swatches{display:flex;flex-wrap:wrap;gap:14px}
 .sw{width:36px;height:36px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .2s}
 .sw:hover{transform:scale(1.08)}
@@ -88,3 +91,28 @@ details.acc p{padding:0 2px 16px;color:var(--muted);font-size:17.5px}
 .zoom.wv-on img.cut{opacity:0}
 .lens-in .wv-canvas{display:none}
 .lens-in.wv-on img.cut{opacity:1}
+
+/* size guide sheet (opened from "جدول المقاسات") */
+dialog.sheet:has(.sg){width:min(560px,calc(100% - 24px))}
+@media (max-width:760px){dialog.sheet:has(.sg){width:100%}}
+.sg{position:relative;padding:22px;max-height:min(88vh,720px);overflow:auto}
+.sg h4{font-family:var(--font-display);font-weight:var(--fw-heading);font-size:22px;line-height:1.35;color:var(--head);margin:0 0 14px;padding-inline-end:26px}
+.sg-scroll{overflow-x:auto;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.sg-t{width:100%;border-collapse:collapse;text-align:center;font-size:16.5px;white-space:nowrap}
+.sg-t th,.sg-t td{padding:11px 12px;border-bottom:1px solid var(--line)}
+.sg-t thead th{background:var(--pink-wash);color:var(--head);font-weight:var(--fw-medium);font-size:15.5px}
+.sg-t tbody th{font-weight:var(--fw-semibold);color:var(--head)}
+.sg-t tbody tr:last-child>*{border-bottom:0}
+.sg-t tbody tr.on>*{background:var(--pink-soft);color:var(--head);font-weight:var(--fw-semibold)}
+.sg-note{margin:12px 2px 0;color:var(--muted);font-size:15.5px;line-height:1.7}
+.sg h5{margin:18px 0 8px;font-size:17.5px;font-weight:var(--fw-medium);color:var(--head)}
+.sg-tips{display:grid;gap:8px;margin:0;padding:0;list-style:none;color:var(--muted);font-size:16.5px;line-height:1.7}
+.sg-tips b{font-weight:var(--fw-medium);color:var(--ink)}
+
+/* fabric & care list */
+.care{display:grid;gap:12px;margin:0;padding:0 2px 16px}
+.care>div{display:grid;grid-template-columns:78px 1fr;gap:12px;align-items:baseline}
+.care dt{font-weight:var(--fw-medium);font-size:16.5px;color:var(--head)}
+.care dd{margin:0;color:var(--muted);font-size:17px;line-height:1.7}
+.care dd b{display:block;font-weight:var(--fw-medium);color:var(--ink)}
+.care dd span{display:block}

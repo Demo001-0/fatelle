@@ -1,0 +1,25 @@
+/* Breadcrumbs — product page and the shop's pink title band (items built by crumbsLis() in js/core/ui.js) */
+.crumbs{padding:26px 0 18px;font-size:16px;line-height:1.5;color:var(--muted)}
+.crumbs ol{display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;margin:0;padding:0;list-style:none}
+.crumbs li{display:inline-flex;align-items:center;gap:10px;min-width:0}
+/* chevron between items: points to the next item in both directions */
+.crumbs li+li::before{content:"";flex:none;width:6px;height:6px;border:solid currentColor;border-width:1.5px 1.5px 0 0;opacity:.55;transform:rotate(45deg)}
+html[dir="rtl"] .crumbs li+li::before{transform:rotate(-135deg)}
+.crumbs a{padding:4px 0;transition:color .2s}
+.crumbs a:hover{color:var(--primary-deep);text-decoration:underline;text-underline-offset:4px}
+.crumbs [aria-current="page"]{color:var(--head);font-weight:var(--fw-medium)}
+
+/* shop: sits in the pink band above the title */
+.page-head .crumbs{padding:0 0 16px}
+.page-head .crumbs ol{justify-content:center}
+
+/* phones: one line; a long product name is cut with an ellipsis instead of wrapping */
+@media (max-width:760px){
+  .crumbs{padding:16px 0 12px;font-size:15px}
+  .crumbs ol{flex-wrap:nowrap;gap:0 8px}
+  .crumbs li{flex:none;gap:8px}
+  .crumbs li:last-child{flex:0 1 auto}
+  .crumbs li:last-child span{display:block;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .crumbs a{padding:9px 0}
+  .page-head .crumbs{padding:0 0 8px}
+}

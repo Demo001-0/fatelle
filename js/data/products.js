@@ -50,3 +50,35 @@ const PRODUCTS = [
   { id: "prayer-set-cream", img: null, name: "طقم صلاة – كريمي", cat: "Sets", bg: "#f4efe3", colors: ["cream"], price: 890, compare: null, available: false,
     desc: "طقم صلاة من قطعتين بقماش قطني ناعم لا يلتصق بالجسم، سهل الارتداء والحمل في السفر." }
 ];
+
+/* ---- المخزون / Stock — ONE table, edit it whenever inventory changes -------------------------------------------------------
+   id → { size: quantity }           (pieces with sizes)      e.g.  "v-neck-abaya-navy": { S: 5, M: 7, L: 0, XL: 3 }
+   id → quantity                     (one-size pieces)        e.g.  "chiffon-hijab-sage": 2
+   · a size at 0            → crossed out on the product page and the quick-add sheet, cannot be added to the cart
+   · a size left ≤ LOW_STOCK → (js/data/catalog.js, default 3) a dot on the size + "باقي قطعتان فقط" under the sizes and in the cart
+   · every size at 0         → the whole piece shows "نفدت الكمية" (no need to also set available:false)
+   · quantity in the cart is capped at what is left in that size
+   · a piece that is NOT listed here is not tracked: always available, no warnings. A size missing from a listed piece counts as 0.
+   ⚠ THE NUMBERS BELOW ARE SAMPLE VALUES so the indicators can be seen working — replace them with your real inventory before launch. */
+const STOCK = {
+  /* Fatelle Show pieces */
+  "embroidered-abaya-emerald":      { S: 2, M: 6, L: 4, XL: 1 },
+  "v-neck-abaya-navy":              { S: 5, M: 7, L: 0, XL: 3 },
+  "wrap-abaya-sage":                { S: 4, M: 2, L: 5, XL: 6 },
+  "classic-abaya-beige":            { S: 8, M: 9, L: 6, XL: 5 },
+  "belted-wrap-abaya-brown":        { S: 1, M: 4, L: 3, XL: 0 },
+  "long-coat-set-blue":             { S: 6, M: 5, L: 4, XL: 2 },
+  "belted-abaya-set-burgundy":      { S: 3, M: 8, L: 7, XL: 5 },
+  "linen-kimono-abaya-terracotta":  { S: 5, M: 8, L: 6, XL: 4 },
+  "linen-coat-set-pink":            { S: 2, M: 5, L: 5, XL: 5 },
+  /* hero rail pieces (js/data/rail-products.js) */
+  "shirt-set-cream":                { S: 6, M: 8, L: 5, XL: 4 },
+  "open-abaya-ash":                 { S: 4, M: 6, L: 2, XL: 5 },
+  "open-abaya-cocoa":               { S: 7, M: 9, L: 6, XL: 4 },
+  "open-abaya-sage":                { S: 5, M: 5, L: 5, XL: 3 },
+  "shirt-set-olive":                { S: 6, M: 7, L: 4, XL: 5 },
+  "flared-abaya-ivory":             { S: 3, M: 6, L: 8, XL: 7 },
+  "button-abaya-terracotta":        { S: 5, M: 4, L: 6, XL: 2 },
+  "wide-leg-set-burgundy":          { S: 4, M: 7, L: 5, XL: 6 },
+  "shirt-set-denim":                { S: 8, M: 9, L: 7, XL: 6 }
+};

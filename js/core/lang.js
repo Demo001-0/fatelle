@@ -17,7 +17,7 @@
     /* header, nav, footer */
     "إعلانات": "Announcements", "القائمة": "Menu", "بحث": "Search", "تواصلي معنا": "Contact us", "سلة التسوق": "Shopping cart",
     "إغلاق القائمة": "Close menu", "التنقل الرئيسي": "Main navigation", "التنقل السريع": "Quick navigation", "السلة": "Cart", "المزيد": "More", "ابحثي عن منتج...": "Search for a product...", "إغلاق": "Close",
-    "الرئيسية": "Home", "المتجر": "Shop", "وصل حديثًا": "New arrivals", "من نحن": "About us", "سياستنا": "Our policy",
+    "الرئيسية": "Home", "المتجر": "Shop", "مسار التنقل": "Breadcrumb", "الرجوع للأعلى": "Back to top", "وصل حديثًا": "New arrivals", "من نحن": "About us", "سياستنا": "Our policy",
     "شحن مجاني للطلبات فوق": "Free shipping on orders over", "المنتجات المخفّضة غير قابلة للاسترجاع": "Discounted items are non-returnable",
     "أزياء محجبات بروح هادئة وأنيقة — لكل امرأة أنيقة في يومها.": "Hijabi fashion with a calm, elegant spirit — for every elegant woman, every day.",
     "بريدك الإلكتروني": "Your email", "اشتراك": "Subscribe", "تسوّقي": "Shop", "كل المنتجات": "All products", "المساعدة": "Help",
@@ -41,10 +41,10 @@
     /* home sections */
     "قصّات انسيابية وأقمشة ناعمة بألوان هادئة. اسحبي لتشاهدي القطعة التالية.": "Flowing cuts and soft fabrics in calm colours. Drag to see the next piece.",
     "إطلالة رقم": "Look", "تسوّقي الإطلالة": "Shop the look", "قطع الإطلالة": "Pieces in the show",
-    "تسوّقي حسب القسم": "Shop by category", "حجابات": "Hijabs", "عبايات": "Abayas", "خمارات": "Khimars", "أطقم": "Sets", "عرض الكل": "View all",
+    "تسوّقي حسب القسم": "Shop by category", "حجابات": "Hijabs", "عبايات": "Abayas", "خمارات": "Khimars", "أطقم": "Sets", "عرض الكل": "View all", "تسوّقي القسم": "Shop this category",
     "صُمّمت للمحجبات الأنيقات.": "Designed for elegant hijabi women.",
     "أناقة بسيطة وخطوط انسيابية بلا تعقيد. أقمشة ناعمة تلبسينها طوال اليوم، بألوان هادئة.": "Simple elegance and flowing lines, without fuss. Soft fabrics you can wear all day, in calm colours.",
-    "عن Fatelle": "About Fatelle", "دعاء اللبس": "Dua for getting dressed", "ألوان Fatelle": "Fatelle colours", "قطعة واحدة": "1 piece", "قطعتان": "2 pieces", "تسوّقي بلونك المفضل": "Shop your favourite colour", "شريط حرير ثلاثي الأبعاد — اسحبي أو استخدمي الأسهم لتدويره": "3D silk ribbon — drag or use the arrow keys to turn it", "لفترة محدودة": "Limited time", "تشكيلة الموسم – خصم حتى 30%": "Season collection – up to 30% off",
+    "عن Fatelle": "About Fatelle", "عالم Fatelle": "The World of Fatelle", "دعاء اللبس": "Dua for getting dressed", "ألوان Fatelle": "Fatelle colours", "قطعة واحدة": "1 piece", "قطعتان": "2 pieces", "تسوّقي بلونك المفضل": "Shop your favourite colour", "فراشة حرير ثلاثية الأبعاد — اسحبي أو استخدمي الأسهم لتدويرها": "3D silk butterfly — drag or use the arrow keys to turn it", "لفترة محدودة": "Limited time", "تشكيلة الموسم – خصم حتى 30%": "Season collection – up to 30% off",
     "المنتجات المخفّضة غير قابلة للاسترجاع.": "Sale items are non-refundable.", "تسوّقي التخفيضات": "Shop the sale",
     "شحن مجاني": "Free shipping", "على الطلبات فوق": "On orders over", "أقمشة ناعمة وعالية الجودة": "Soft, high-quality fabrics",
     "مريحة وتتحمل الاستخدام اليومي.": "Comfortable and made for everyday wear.", "الدفع عند الاستلام": "Cash on delivery", "ادفعي عند وصول طلبك.": "Pay when your order arrives.",
@@ -109,7 +109,57 @@
     "كحلي": "Navy",
     "أسود": "Black",
     "أخضر زمردي": "Emerald",
-    "أزرق هادي": "Powder blue"
+    "أزرق هادي": "Powder blue",
+    /* stock warnings */
+    "نفد هذا المقاس": "Sold out in this size", "باقي قطعة واحدة فقط": "Only 1 left", "باقي قطعتان فقط": "Only 2 left",
+    "بعض المقاسات على وشك النفاد": "Some sizes are almost sold out", "وصلتِ لأقصى كمية متاحة": "You've reached the maximum available quantity",
+    "الكمية المتاحة محدودة — أضفنا المتاح فقط": "Limited stock — we added what's available",
+    "أضفتِ كل الكمية المتاحة من هذه القطعة": "You already have all the available stock of this piece in your cart",
+    /* size guide */
+    "جدول المقاسات": "Size guide", "جدول مقاسات العبايات": "Abaya size guide", "جدول مقاسات الأطقم": "Sets size guide",
+    "محيط الصدر (سم)": "Bust (cm)", "محيط الخصر (سم)": "Waist (cm)", "محيط الأرداف (سم)": "Hips (cm)", "طول العباية (سم)": "Abaya length (cm)",
+    "القياسات بالسنتيمتر وهي تقريبية (± 1–2 سم). بين مقاسين؟ اختاري الأكبر لقصّة أكثر راحة.": "Measurements are in centimetres and approximate (± 1–2 cm). Between two sizes? Choose the larger one for a more relaxed fit.",
+    "كيف تقيسين؟": "How to measure",
+    "الصدر": "Bust", "الخصر": "Waist", "الأرداف": "Hips", "الطول": "Length",
+    "قيسي حول أعرض نقطة في الصدر وذراعاكِ مسترخيتان.": "Measure around the fullest part of your bust, arms relaxed.",
+    "قيسي حول أنحف نقطة في الجذع.": "Measure around the narrowest part of your torso.",
+    "قيسي حول أعرض نقطة في الأرداف.": "Measure around the fullest part of your hips.",
+    "من أعلى الكتف حتى الكاحل.": "From the top of the shoulder to the ankle.",
+    "لسؤال عن مقاسك تواصلي معنا": "Not sure of your size? Contact us",
+    /* fabric & care */
+    "القماش والعناية": "Fabric & care", "القماش": "Fabric", "الغسيل": "Washing", "التجفيف": "Drying", "الكي": "Ironing", "ملاحظات": "Notes", "مقاس واحد": "One size",
+    "كريب": "Crepe", "كتان": "Linen", "ساتان": "Satin", "شيفون": "Chiffon", "جيرسيه": "Jersey", "قطن": "Cotton",
+    "ملمس ناعم وسقوط انسيابي.": "Soft hand-feel with a fluid drape.",
+    "قماش طبيعي خفيف يسمح للجسم بالتنفّس.": "A light natural fabric that lets your skin breathe.",
+    "لمعة هادئة وملمس ناعم.": "A quiet sheen and a smooth feel.",
+    "قماش خفيف وناعم.": "A light, soft fabric.",
+    "ملمس قطني مرن ومريح.": "A stretchy, comfortable cotton feel.",
+    "قماش ناعم ومريح على البشرة.": "A soft fabric that is gentle on the skin.",
+    "غسيل يدوي أو بدورة لطيفة بماء بارد (حتى 30°م) مع منظّف خفيف.": "Hand wash or gentle cycle in cold water (up to 30°C) with a mild detergent.",
+    "جفّفيها مفرودة في الظل دون عصر قوي.": "Dry flat in the shade without wringing.",
+    "كي بحرارة منخفضة من الوجه الداخلي.": "Iron on low heat from the inside.",
+    "تجنّبي المبيّض.": "Do not use bleach.",
+    "غسيل بماء بارد أو فاتر (حتى 30°م) بدورة لطيفة.": "Wash in cold or lukewarm water (up to 30°C) on a gentle cycle.",
+    "جفاف في الهواء بعيدًا عن الشمس المباشرة.": "Air dry away from direct sunlight.",
+    "كي بحرارة متوسطة والقماش رطب قليلًا.": "Iron on medium heat while the fabric is slightly damp.",
+    "التجعّد الخفيف طبيعي في الكتان.": "Slight creasing is natural in linen.",
+    "غسيل يدوي لطيف بماء بارد أو تنظيف جاف.": "Gentle hand wash in cold water, or dry clean.",
+    "جفّفيها مفرودة في الظل ولا تعصريها.": "Dry flat in the shade; do not wring.",
+    "كي بحرارة منخفضة جدًا من الداخل.": "Iron on very low heat from the inside.",
+    "تجنّبي الاحتكاك بالأسطح الخشنة حتى تبقى اللمعة.": "Avoid rubbing against rough surfaces to keep the sheen.",
+    "غسيل يدوي لطيف بماء بارد.": "Gentle hand wash in cold water.",
+    "اتركيه ينشف مفرودًا دون عصر.": "Leave it to dry flat, without wringing.",
+    "كي بحرارة منخفضة أو بخار خفيف.": "Iron on low heat or use a light steam.",
+    "اغسليه بمعزل عن الملابس ذات السحّابات والأزرار.": "Wash it apart from clothes with zips and buttons.",
+    "غسيل بالغسالة بدورة لطيفة (حتى 30°م).": "Machine wash on a gentle cycle (up to 30°C).",
+    "جفاف مفرود، وتجنّبي تعليقه وهو مبلول حتى لا يتمدّد.": "Dry flat; do not hang it wet, so it doesn't stretch.",
+    "لا يحتاج إلى كي عادةً، وإن لزم فبحرارة منخفضة.": "Usually needs no ironing; if needed, use low heat.",
+    "جفاف في الظل بعيدًا عن الشمس المباشرة.": "Dry in the shade, away from direct sunlight.",
+    "كي بحرارة متوسطة.": "Iron on medium heat.",
+    "غسيل يدوي أو بدورة لطيفة بماء بارد.": "Hand wash or gentle cycle in cold water.",
+    "جفاف مفرود بعيدًا عن الشمس المباشرة.": "Dry flat, away from direct sunlight.",
+    "اتّبعي بطاقة العناية داخل القطعة.": "Follow the care label inside the garment.",
+    "القطع المطرّزة: اقلبيها على الوجه الداخلي قبل الغسيل والكي، ولا تكوي التطريز مباشرة.": "Embroidered pieces: turn them inside out before washing and ironing, and never iron directly on the embroidery."
   };
   /* products: by position in js/data/products.js */
   const SID = ["chiffon-hijab-sage", "jersey-hijab-blush", "satin-scarf-sand", "everyday-abaya-green", "belted-abaya-cream", "layered-khimar-rose", "linen-set-sand", "prayer-set-cream", "embroidered-abaya-emerald","v-neck-abaya-navy","wrap-abaya-sage","classic-abaya-beige","belted-wrap-abaya-brown","long-coat-set-blue","belted-abaya-set-burgundy","linen-kimono-abaya-terracotta","linen-coat-set-pink"];
@@ -132,7 +182,7 @@
     "An open abaya with an inner dress and an embroidered belt at the waist and cuffs, in a rich burgundy.",
     "An open linen abaya with layered sleeves, embroidered bands on the shoulder and chest and side slits, in a warm terracotta.",
     "A long linen coat with an embroidered collar and roll-up sleeves, with a matching inner dress, in a warm pink."];
-  const RULES = [[/(\d[\d,]*)\s*ر\.س/g, "SAR $1"], [/(\d+) قطع(?:ة)?$/, "$1 pieces"], [/(\d+) منتج(?:ات|ًا)$/, "$1 products"]];
+  const RULES = [[/(\d[\d,]*)\s*ر\.س/g, "SAR $1"], [/باقي (\d+) قطع فقط/g, "Only $1 left"], [/(\d+) قطع(?:ة)?$/, "$1 pieces"], [/(\d+) منتج(?:ات|ًا)$/, "$1 products"]];
   const KEYS = Object.keys(D).filter(k => k.length >= 6).sort((a, b) => b.length - a.length);
   const AR = /[\u0600-\u06FF]/;
 

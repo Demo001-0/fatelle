@@ -1,6 +1,6 @@
 /* js/core/ui.js — Toast, drawers, overlay and scroll-lock helpers */
 let _focusBack = null;
-const _shell = () => document.querySelectorAll("main,.footer,.header,.bnav,.announce");
+const _shell = () => document.querySelectorAll("main,.footer,.header,.bnav,.announce,.totop");
 function setOverlay(on){
   document.getElementById("overlay").classList.toggle("open", on);
   document.documentElement.classList.toggle("lock", on);
@@ -38,4 +38,12 @@ function openDialog(html){
   d.innerHTML = html;
   d.querySelectorAll("[data-close]").forEach(b => b.onclick = () => d.close());
   if (!d.open) d.showModal();
+}
+
+/* breadcrumbs: crumbsLis([["الرئيسية", "home.html"], ["المتجر", "shop.html"], ["اسم الصفحة الحالية"]]) → the <li>s for a <nav class="crumbs"><ol>.
+   Every item but the last is a link; the last is the current page. Styles: css/components/crumbs.css */
+function crumbsLis(items){
+  return items.map(([t, h], i) => i === items.length - 1
+    ? `<li><span aria-current="page">${esc(t)}</span></li>`
+    : `<li><a href="${h}">${esc(t)}</a></li>`).join("");
 }

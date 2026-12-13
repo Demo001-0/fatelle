@@ -1,5 +1,5 @@
 /* Heading "ink sweep": the heading text slowly changes between black and a shade of the brand pink (each wipe takes ~2.6s), wiping in from the right (the reading
-   start in Arabic); the line under section titles changes pink ⇄ black (the opposite) in exactly the same wipe. One 10-second loop drives all headings (to change the speed: the 10s in `html{animation…}` — bigger = slower):
+   start in Arabic); the line under section titles changes with it — same colour as the word, same wipe. One 10-second loop drives all headings (to change the speed: the 10s in `html{animation…}` — bigger = slower):
    a registered custom property (--ft-p) on <html> slides the gradient window over a black | pink | black strip.
    js/features/ink.js adds .ft-h to the headings (and .ft-c to centred ones so they can shrink-wrap their text). */
 @property --ft-p{syntax:"<percentage>";inherits:true;initial-value:0%}
@@ -17,6 +17,11 @@
   }
 
   .ft-h{width:fit-content;max-width:100%}
+  /* background-clip:text only paints inside the heading's own box, and Arabic marks (tanween, fatha …) stick out above the line box —
+     so they were cut off ("حديثًا" lost half of its tanween). Extra room on top, taken back from the top margin so the layout does not move. */
+  html .ft-h.ft-h{padding-top:.34em;margin-top:-.34em}   /* extra selector weight: beats rules like `.story h2{margin:0 auto}` */
+  .sale h2.ft-h{margin-top:calc(16px - .34em)}
+  .info-page h2.ft-h{margin-top:calc(30px - .34em)}
   .ft-c{margin-inline:auto}
   .ft-h{
     --ft-ink:var(--head);--ft-pink:var(--pink-ink);
@@ -25,9 +30,9 @@
     -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
   /* the hero title is not part of the sweep: it keeps its own static colours (css/components/rail-hero.css) */
 
-  /* the underline under section titles: short, thin and soft (rounded, faded ends) — not full width; pink ⇄ black (opposite of the text) with the same wipe */
+  /* the underline under section titles: short, thin and soft (rounded, faded ends) — not full width; always the same colour as the heading text, same wipe */
   .section-title.ft-h::after{width:56px;height:2px;margin:14px auto 0;border-radius:99px;opacity:.8;
     -webkit-mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);mask-image:linear-gradient(90deg,transparent,#000 28%,#000 72%,transparent);
-    background-image:linear-gradient(90deg,var(--primary) 0 31%,var(--ft-ink) 35.5% 64.5%,var(--primary) 69% 100%);
+    background-image:linear-gradient(90deg,var(--ft-ink) 0 31%,var(--ft-pink) 35.5% 64.5%,var(--ft-ink) 69% 100%);
     background-size:360% 100%;background-position:var(--ft-p) 0}
 }

@@ -7,6 +7,7 @@
     const r = el.getBoundingClientRect();
     if (r.width === 0 || r.bottom < 0 || r.top > innerHeight) return false;
     if (el.closest(".rh,.hero")) return false;                           /* no shake in the hero */
+    if (el.closest(".pinfo")) return false;                              /* no shake on product names (product page title) */
     if (el.closest(".qv:not(.on)")) return false;                       /* hidden quick view */
     return el.checkVisibility ? el.checkVisibility({ checkVisibilityCSS: true }) : true;
   };
