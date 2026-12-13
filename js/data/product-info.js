@@ -69,11 +69,14 @@ function openSizeGuide(p, size) {
   d.setAttribute("aria-label", "جدول المقاسات");
   d.addEventListener("close", () => d.setAttribute("aria-label", label), { once: true });   /* the quick-add sheet shares this <dialog> */
   const sizes = p.sizes || Object.keys(g.rows);
+  /* one row per size with short column titles, so the table fits a phone without side scrolling */
+  const shown = sizes.filter(s => g.rows[s]);
+  const short = c => c.replace(/^محيط /, "").replace(/ \(سم\)$/, "").replace("طول العباية", "الطول");
   openDialog(`<div class="sg">
     <button type="button" class="qa-x" data-close aria-label="إغلاق">×</button>
     <h4>${g.title}</h4>
-    <div class="sg-scroll"><table class="sg-t"><thead><tr><th scope="col">المقاس</th>${g.cols.map(c => `<th scope="col">${c}</th>`).join("")}</tr></thead>
-      <tbody>${sizes.filter(s => g.rows[s]).map(s => `<tr${s === size ? ' class="on"' : ""}><th scope="row">${s}</th>${g.rows[s].map(v => `<td><bdi>${v}</bdi></td>`).join("")}</tr>`).join("")}</tbody></table></div>
+    <div class="sg-scroll"><table class="sg-t"><thead><tr><th scope="col">المقاس</th>${g.cols.map(c => `<th scope="col">${short(c)}</th>`).join("")}</tr></thead>
+      <tbody>${shown.map(s => `<tr${s === size ? ' class="on"' : ""}><th scope="row">${s}</th>${g.rows[s].map(v => `<td><bdi>${v}</bdi></td>`).join("")}</tr>`).join("")}</tbody></table></div>
     <p class="sg-note">${SIZE_NOTE}</p>
     <h5>كيف تقيسين؟</h5>
     <ul class="sg-tips">${g.tips.map(([a, b]) => `<li><b>${a}</b> <span>${b}</span></li>`).join("")}</ul>

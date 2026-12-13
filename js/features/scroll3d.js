@@ -13,13 +13,19 @@
   const flat = !!document.getElementById("grid");
   if (flat) root.classList.add("flat-cards");
 
+  /* phones: product cards don't follow the finger in 3D — they fade up once when they first appear */
+  const cardSel = flat ? ".ccard" : ".card,.ccard";
+  const io = !wide && "IntersectionObserver" in window ? new IntersectionObserver(es => es.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add("card-in"); io.unobserve(e.target); }
+  })) : null;
+
   const MAP = [
     /* section titles (.section-title) no longer get a scroll effect: they stay still */
-    [flat ? ".ccard" : ".card,.ccard", "side"],
+    ...(wide ? [[cardSel, "side"]] : []),
     [".sale", "tilt"],
     [".sale-art b", "spin"],
     [".features > div", "flip"],
-    [".story .container > *,.section .center,.hero .container > *,.page-head .container > *,.info-page > *,.product > *,.crumbs", "rise"]
+    [".story .container > *,.section .center,.hero .container > *,.page-head .container > *,.info-page > *,.crumbs" + (wide ? ",.product > *" : ""), "rise"]
   ];
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v)), ease = t => t * t * (3 - 2 * t);
   let items = [], docH = 0, rhH = 0, ticking = false, lastY = scrollY, lastHs = "";
@@ -33,6 +39,7 @@
   function collect() {
     const seen = new Set(); items = [];
     MAP.forEach(([sel, v]) => document.querySelectorAll(sel).forEach(el => { if (seen.has(el) || (wide && el.matches(".gallery-wrap"))) return;   /* the product gallery is position:sticky on desktop */ seen.add(el); el.dataset.s3d = v; items.push({ el, e: "", l: "", p: "", n: false, usesP: v === "spin" || v === "flip" }); }));
+    if (io) document.querySelectorAll(cardSel).forEach(el => { if (!el.classList.contains("card-in")) io.observe(el); });
     measure(); frame();
   }
 
@@ -72,17 +79,6 @@
 
   /* products added/removed by filters or search → pick up the new cards */
   let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(collect, 80); }).observe(document.querySelector("main"), { childList: true, subtree: true });
-
-  /* touch-and-hold tilt on cards (finger position leans the photo towards you) */
-  let held = null;
-  const rest = () => { if (held) { ["--tx", "--ty", "--ts"].forEach(v => held.style.removeProperty(v)); held = null; } };
-  document.addEventListener("pointerdown", ev => {
-    if (ev.pointerType !== "touch") return;
-    const c = ev.target.closest(flat ? ".ccard" : ".card,.ccard"), img = c && c.querySelector(".img,.cc-img"); if (!img) return;
-    const r = img.getBoundingClientRect(), fx = (ev.clientX - r.left) / r.width - 0.5, fy = (ev.clientY - r.top) / r.height - 0.5;
-    held = img; img.style.setProperty("--tx", (fx * 16).toFixed(1) + "deg"); img.style.setProperty("--ty", (-fy * 14).toFixed(1) + "deg"); img.style.setProperty("--ts", ".96");
-  }, { passive: true });
-  ["pointerup", "pointercancel", "pointerleave"].forEach(n => document.addEventListener(n, rest, { passive: true }));
 
   collect();
 })();

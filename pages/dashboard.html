@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>لوحة تحكم Fatelle</title>
+<script>try{document.documentElement.dataset.theme=localStorage.getItem("ft-theme-v2")||"light"}catch(e){}</script>
+<link rel="icon" href="../assets/images/brand/logo-mark.png">
+<link rel="stylesheet" href="../css/base/fonts.css">
+<link rel="stylesheet" href="../css/base/tokens-and-reset.css">
+<link rel="stylesheet" href="../css/base/dark.css">
+<link rel="stylesheet" href="../css/components/currency.css">
+<link rel="stylesheet" href="../css/dashboard.css">
+</head>
+<body>
+<aside class="side">
+  <a href="home.html" class="brand"><img src="../assets/images/brand/logo-pink.png" alt="Fatelle"></a>
+  <nav id="nav">
+    <a href="#home">الرئيسية</a>
+    <a href="#products">المنتجات</a>
+    <a href="#orders">الطلبات</a>
+    <a href="#customers">العملاء</a>
+  </nav>
+  <div class="side-end">
+    <button id="theme">تغيير المظهر</button>
+    <a href="home.html">عرض المتجر</a>
+  </div>
+</aside>
+<main>
+  <header><h1 id="title"></h1><p class="demo">الطلبات والعملاء والمبيعات بيانات تجريبية</p></header>
+  <div id="view"></div>
+</main>
+<dialog id="dlg"></dialog>
+<script src="../js/data/products.js"></script>
+<script src="../js/data/rail-products.js"></script>
+<script src="../js/core/config.js"></script>
+<script src="../js/data/catalog.js"></script>
+<script src="../js/pages/dashboard.js"></script>
+</body>
+</html>

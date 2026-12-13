@@ -43,3 +43,7 @@ html.s3d .rh-title{will-change:transform,opacity;transform-origin:50% 0;
   opacity:calc(1 - var(--hs)*1.25)}
 
 /* bottom bar tips away while scrolling down */
+
+/* phones / tablets: a plain one-time fade-up for product and category cards */
+html.s3d:not(.wide) .card-in{animation:card-in .45s ease-out backwards}
+@keyframes card-in{from{opacity:0;translate:0 18px}}

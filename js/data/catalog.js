@@ -20,6 +20,23 @@
   PRODUCTS.unshift(...rail);
 })();
 
+/* ---- dashboard changes: this browser's saved edits, otherwise the published js/data/admin-data.js ---- */
+(() => {
+  let d; try { d = JSON.parse(localStorage.getItem("ft-admin")); } catch (e) {}
+  d = d || window.FT_ADMIN; if (!d) return;
+  const rail = typeof RAIL_PRODUCTS !== "undefined" ? RAIL_PRODUCTS : [];
+  Object.entries(d.products || {}).forEach(([id, o]) => {
+    let p = PRODUCTS.find(x => x.id === id);
+    if (!p) { p = { id, colors: [], sizes: ["S","M","L","XL"], compare: null, new: true }; PRODUCTS.unshift(p); }
+    Object.assign(p, o);
+    if (o.stock && typeof STOCK !== "undefined") STOCK[id] = o.stock;
+    const i = rail.findIndex(x => x.id === id);
+    if (i < 0) return;
+    if (o.hidden && !document.getElementById("view")) rail.splice(i, 1);
+    else Object.assign(rail[i], { name: p.name, price: p.price });
+  });
+})();
+
 /* ---- stock (the table STOCK lives at the end of js/data/products.js) ---- */
 const LOW_STOCK = 3;   /* this many or fewer left in a size → "باقي … فقط" warning */
 /* pieces left: Infinity when not tracked; a size missing from a tracked piece counts as 0; without a size → total of all sizes */
@@ -42,7 +59,7 @@ const sizeBtns = p => p.sizes.map(s => {
 }).join("");
 
 /* what the storefront shows: PRODUCTS (the full list, used by the cart so old carts keep working) minus products without a photo */
-const SHELF = PRODUCTS.filter(p => SHOW_PRODUCTS_WITHOUT_PHOTO || p.img);
+const SHELF = PRODUCTS.filter(p => !p.hidden && (SHOW_PRODUCTS_WITHOUT_PHOTO || p.img));
 
 /* ---- colour helpers ---- */
 const hexesOf = p => (p.swatch && p.swatch.length ? p.swatch : (p.colors || []).slice(0, 2).map(colorHex));
