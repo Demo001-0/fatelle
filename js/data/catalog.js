@@ -20,10 +20,10 @@
   PRODUCTS.unshift(...rail);
 })();
 
-/* ---- dashboard changes: this browser's saved edits, otherwise the published js/data/admin-data.js ---- */
+/* ---- dashboard changes: saved in this browser until there is a backend ---- */
 (() => {
   let d; try { d = JSON.parse(localStorage.getItem("ft-admin")); } catch (e) {}
-  d = d || window.FT_ADMIN; if (!d) return;
+  if (!d) return;
   const rail = typeof RAIL_PRODUCTS !== "undefined" ? RAIL_PRODUCTS : [];
   Object.entries(d.products || {}).forEach(([id, o]) => {
     let p = PRODUCTS.find(x => x.id === id);

@@ -4,7 +4,7 @@
   const SIZES = ["S", "M", "L", "XL"];
   const ST = { new: "جديد", prep: "قيد التجهيز", ship: "تم الشحن", ok: "تم التسليم", off: "ملغي" };
   const TITLES = { home: "الرئيسية", products: "المنتجات", orders: "الطلبات", customers: "العملاء" };
-  const data = store.get("ft-admin", null) || window.FT_ADMIN || { products: {} };
+  const data = store.get("ft-admin", null) || { products: {} };
   let orders = store.get("ft-orders", []);
   let q = "", filter = "";
 
@@ -100,19 +100,6 @@
         orders.unshift(o); move(o, -qty);
       });
   }
-
-  const download = (name, text) => { const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([text])); a.download = name; a.click(); };
-  $("#publish").onclick = () => download("admin-data.js", "window.FT_ADMIN = " + JSON.stringify(data) + ";");
-  $("#backup").onclick = () => download(`fatelle-backup-${day(new Date())}.json`, JSON.stringify({ data, orders }));
-  $("#restore").onclick = () => $("#file").click();
-  $("#file").onchange = async e => {
-    try {
-      const b = JSON.parse(await e.target.files[0].text());
-      if (!b.data?.products || !Array.isArray(b.orders)) throw 0;
-      if (!confirm("سيتم استبدال البيانات الحالية. متابعة؟")) return;
-      Object.assign(data, b.data); orders = b.orders; save(); location.reload();
-    } catch (x) { alert("الملف ليس نسخة احتياطية صحيحة."); }
-  };
 
   function render() {
     const v = views[location.hash.slice(1)] ? location.hash.slice(1) : "home";
