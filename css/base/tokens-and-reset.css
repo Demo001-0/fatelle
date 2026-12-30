@@ -12,17 +12,17 @@
   /* neutral text ramp */
   --faint:#6f695f;
   --pink-ink:color-mix(in srgb,var(--pink) 74%,var(--head)); /* the pink the headings sweep to — readable on cream */
-  /* product photo backing: ALWAYS neutral cream / sand (never pink, never tinted by the product colour) */
-  --tile:linear-gradient(180deg,#f4f0e7,#e6dcc8); --tile-flat:#ece5d6;
-  --tile-glow:radial-gradient(ellipse at 50% 38%,#f6f2e9 0,#e6dcc8 82%);
+  /* product photo backing: the brand pink, the same for every product */
+  --tile:var(--pink); --tile-flat:var(--pink);
+  --tile-glow:var(--pink);
 
   /* soft derived tones (tints of the palette) */
-  --paper:#ede8dd;        /* page background */
-  --pink-soft:color-mix(in srgb,var(--pink) 58%,var(--cream));
-  --pink-wash:color-mix(in srgb,var(--pink) 30%,var(--cream));
-  --surface:#f7f3eb;      /* cards, inputs, panels (was pure white) */
-  --sand-soft:color-mix(in srgb,var(--sand) 60%,var(--cream));
-  --green-wash:color-mix(in srgb,var(--green) 18%,var(--cream));
+  --paper:#ffffff;        /* page background */
+  --pink-soft:color-mix(in srgb,var(--pink) 16%,#fff);
+  --pink-wash:color-mix(in srgb,var(--pink) 7%,#fff);
+  --surface:#f8f8f8;      /* cards, inputs, panels */
+  --sand-soft:color-mix(in srgb,var(--sand) 30%,#fff);
+  --green-wash:color-mix(in srgb,var(--green) 12%,#fff);
 
   /* primary (pink) roles */
   --primary:var(--pink);
@@ -34,7 +34,7 @@
   --ink:#222222;          /* body text (soft black) */
   --muted:#5c5c5c;
   --low:color-mix(in srgb,var(--pink) 36%,#151515);   /* "only N left" warnings — deep rose, still only the brand palette */
-  --line:#d3ccbb;
+  --line:#e6e6e6;
 
   --radius:14px;
   --radius-sm:10px;

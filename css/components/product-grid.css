@@ -27,7 +27,7 @@
 }
 
 /* badges */
-.badge{position:absolute;z-index:2;top:10px;inset-inline-start:10px;background:var(--pink);color:var(--head);font-size:14px;line-height:1.5;font-weight:var(--fw-semibold);padding:2px 11px;border-radius:999px;box-shadow:0 4px 10px -6px rgba(0,0,0,.45)}
+.badge{position:absolute;z-index:2;top:10px;inset-inline-start:10px;background:#fff;color:var(--head);font-size:14px;line-height:1.5;font-weight:var(--fw-semibold);padding:2px 11px;border-radius:999px;box-shadow:0 4px 10px -6px rgba(0,0,0,.45)}
 .badge.new{background:var(--surface)}
 .badge.sold{background:var(--surface);color:var(--muted)}
 

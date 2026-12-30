@@ -4,7 +4,7 @@
   const root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
   const apply = t => {
     root.dataset.theme = t;
-    if (meta) meta.setAttribute("content", t === "dark" ? "#151413" : "#ede8dd");
+    if (meta) meta.setAttribute("content", t === "dark" ? "#151413" : "#ffffff");
     const b = document.getElementById("themeBtn"); if (b) b.setAttribute("aria-pressed", t === "dark");
   };
   apply(root.dataset.theme || "light");

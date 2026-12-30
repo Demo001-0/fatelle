@@ -111,7 +111,7 @@
     box-shadow:0 8px 24px -14px rgba(0,0,0,.28);
     transition:background .3s,box-shadow .3s;
   }
-  .header.scrolled .header-row{background:rgba(237,232,221,.42)}
+  .header.scrolled .header-row{background:rgba(255,255,255,.72)}
   .header .logo{height:44px}
   .header-row .icon-btn{width:40px;height:40px;color:var(--head)}
   .header-row .icon-btn:active{background:rgba(0,0,0,.08);transform:scale(.94)}
