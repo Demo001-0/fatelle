@@ -20,23 +20,6 @@
   PRODUCTS.unshift(...rail);
 })();
 
-/* ---- dashboard changes: saved in this browser until there is a backend ---- */
-(() => {
-  let d; try { d = JSON.parse(localStorage.getItem("ft-admin")); } catch (e) {}
-  if (!d) return;
-  const rail = typeof RAIL_PRODUCTS !== "undefined" ? RAIL_PRODUCTS : [];
-  Object.entries(d.products || {}).forEach(([id, o]) => {
-    let p = PRODUCTS.find(x => x.id === id);
-    if (!p) { p = { id, colors: [], sizes: ["S","M","L","XL"], compare: null, new: true }; PRODUCTS.unshift(p); }
-    Object.assign(p, o);
-    if (o.stock && typeof STOCK !== "undefined") STOCK[id] = o.stock;
-    const i = rail.findIndex(x => x.id === id);
-    if (i < 0) return;
-    if (o.hidden && !document.getElementById("view")) rail.splice(i, 1);
-    else Object.assign(rail[i], { name: p.name, price: p.price });
-  });
-})();
-
 /* ---- stock (the table STOCK lives at the end of js/data/products.js) ---- */
 const LOW_STOCK = 3;   /* this many or fewer left in a size → "باقي … فقط" warning */
 /* pieces left: Infinity when not tracked; a size missing from a tracked piece counts as 0; without a size → total of all sizes */

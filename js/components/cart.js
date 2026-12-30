@@ -35,7 +35,7 @@ function renderCart() {
       <button type="button" class="rm" data-rm="${k}">حذف</button></div>`;
     }).join("");
   foot.innerHTML = `<div class="subtotal"><span>المجموع الفرعي</span><span>${fmt(total)}</span></div><small>يُحسب الشحن عند إتمام الطلب.</small><button class="btn solid full" id="checkout">إتمام الطلب</button>`;
-  document.getElementById("checkout").onclick = () => alert("سيتم ربط إتمام الطلب (الدفع والطلبات) في المرحلة القادمة.");
+  document.getElementById("checkout").onclick = () => { location.href = "checkout.html"; };
 }
 document.addEventListener("click", e => {
   const q = e.target.closest("[data-qty]"); if (q) return changeQty(q.dataset.key, +q.dataset.qty);
