@@ -98,3 +98,7 @@ drop policy if exists orders_admin on public.orders;
 create policy orders_admin on public.orders for all to authenticated using (public.is_admin()) with check (public.is_admin());
 drop policy if exists coupons_admin on public.coupons;
 create policy coupons_admin on public.coupons for all to authenticated using (public.is_admin()) with check (public.is_admin());
+
+-- حساب الأدمن بيتعمل من Supabase بس
+drop function if exists public.claim_admin();
+drop function if exists public.has_admin();

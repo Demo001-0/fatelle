@@ -15,7 +15,7 @@ h1{font-size:24px;margin:0}h2{font-size:16px;margin:0 0 14px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;background:none;border:0;padding:0}
 .stats div{background:var(--surface);border:1px solid var(--line);border-inline-start:4px solid var(--pink);border-radius:14px;padding:16px 18px}
 .stats b{display:block;font-size:26px;line-height:1.3}
-.stats span{color:var(--muted);font-size:13px}
+.stats div>span{color:var(--muted);font-size:13px}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:18px}
 .bars{display:flex;align-items:flex-end;gap:12px;height:210px}
 .bars div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%;font-size:12px;color:var(--muted)}
@@ -41,13 +41,14 @@ tbody tr:last-child td{border-bottom:0}
 .sizes .out{background:var(--low);border-color:var(--low);color:var(--surface)}
 .tag{display:inline-block;padding:3px 12px;border-radius:99px;font-size:12px;font-weight:600;background:var(--sand-soft);color:#151515}
 .tag.ok{background:var(--green-wash)}.tag.new{background:var(--pink-soft)}.tag.off{background:var(--line);color:var(--ink)}
+html[data-theme="dark"] :is(.tag,.sizes .low){color:var(--ink)}
 .link{text-decoration:underline;text-underline-offset:4px}
 .empty{color:var(--muted);text-align:center;padding:30px 0;margin:0}
 .err{color:var(--low);margin:0}
 dialog{border:0;border-radius:16px;background:var(--surface);color:var(--ink);padding:24px;width:min(600px,100% - 24px);max-height:92vh;overflow:auto;box-shadow:0 20px 60px rgba(0,0,0,.2)}
 dialog::backdrop{background:rgba(0,0,0,.45)}
 dialog form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-dialog form>:is(h2,.row,.err,.grid4,span,img),dialog label:has([name=name],[name=desc],[type=file],[type=email],[type=password]){grid-column:1/-1}
+dialog form>:is(h2,.foot,.grid4,span,img),dialog label:has([name=name],[name=desc],[type=file],[type=email],[type=password]){grid-column:1/-1}
 dialog label{display:grid;gap:4px;font-weight:500;align-content:start}
 dialog input,dialog select{width:100%}
 .grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
@@ -59,12 +60,99 @@ body.guest dialog{width:min(380px,100% - 24px);border:1px solid var(--line)}
 body.guest dialog::backdrop{background:var(--bg)}
 body.guest dialog img{width:90px;margin:0 auto}
 body.guest dialog .row .btn{flex:1}
+.side-end svg{display:none}
+/* ---------- الموبايل ---------- */
 @media (max-width:800px){
-  body{display:block}
-  .side{height:auto;z-index:5;padding:8px;gap:6px;border-inline-end:0;border-bottom:1px solid var(--line)}
-  .brand{display:none}
-  .side nav,.side-end{flex-direction:row;overflow-x:auto;margin:0;padding:0;border:0;white-space:nowrap}
+  body{display:block;-webkit-text-size-adjust:100%}
+
+  /* شريط علوي: اللوجو + أزرار الحساب */
+  .side{position:static;height:auto;overflow:visible;flex-direction:row;align-items:center;justify-content:space-between;gap:8px;padding:calc(6px + env(safe-area-inset-top)) 12px 6px;border-inline-end:0;border-bottom:1px solid var(--line)}
+  .brand img{width:58px;margin:0}
+  .side-end{flex-direction:row;gap:0;margin:0;padding:0;border:0}
+  .side .side-end :is(a,button){flex-direction:column;justify-content:center;gap:2px;min-width:68px;min-height:46px;padding:4px 6px;font-size:10.5px;color:var(--muted);white-space:nowrap}
+  .side-end svg{display:block}
+
+  /* التنقل: شريط ثابت تحت، في متناول الإبهام */
+  .side nav{position:fixed;inset-inline:0;bottom:0;z-index:10;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;background:var(--surface);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  .side #nav a{flex-direction:column;justify-content:center;gap:2px;min-height:50px;padding:4px 0;font-size:11px;white-space:nowrap}
+
+  main{padding:14px 12px calc(92px + env(safe-area-inset-bottom));gap:12px}
+  h1{font-size:21px}
+  #view{gap:14px}
+  .panel{padding:14px}
+  .stats{grid-template-columns:1fr 1fr;gap:10px;padding:0}
+  .stats div{padding:12px 14px;min-width:0}
+  .stats b{font-size:22px}
+  .bars{gap:4px}
+  .bars div{min-width:0;font-size:10.5px;white-space:nowrap}
+  .tools{flex-wrap:nowrap;gap:8px}
+  .tools input{flex:1 1 0}
+  .tools .btn{flex:none;white-space:nowrap}
+  .tools .btn:only-child{flex:1}
+  input,select,textarea{font-size:16px}   /* أقل من 16 بيخلي الآيفون يعمل zoom */
+
+  /* الجداول تتحول لكروت */
+  .panel.list{background:none;border:0;padding:0}
+  .scroll{overflow:visible}
+  table,tbody{display:block}
+  thead{display:none}
+  tbody{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+  tbody tr,tbody tr:hover{display:grid;align-items:center;align-content:start;gap:8px 12px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px}
+  td{display:block;padding:0;border:0;white-space:normal;min-width:0;overflow-wrap:anywhere}
+  .prod{min-width:0}
+
+  .t-orders tr{grid-template-columns:auto 1fr auto;grid-template-areas:"id date total" "who who who" "items items items" "status status status"}
+  .t-orders td:nth-child(1){grid-area:id;font-weight:700}
+  .t-orders td:nth-child(2){grid-area:who;border-top:1px solid var(--line);padding-top:8px}
+  .t-orders td:nth-child(3){grid-area:items;background:var(--bg);border-radius:10px;padding:8px 10px}
+  .t-orders td:nth-child(4){grid-area:date;color:var(--muted);font-size:12.5px}
+  .t-orders td:nth-child(5){grid-area:total;font-weight:700;font-size:16px}
+  .t-orders td:nth-child(6){grid-area:status}
+  .t-orders select{width:100%}
+
+  .t-products tr{grid-template-columns:auto 1fr auto;grid-template-areas:"prod prod tag" "cat price price" "stock stock edit"}
+  .t-products td:nth-child(1){grid-area:prod}
+  .t-products td:nth-child(2){grid-area:cat;color:var(--muted)}
+  .t-products td:nth-child(3){grid-area:price;font-weight:700}
+  .t-products td:nth-child(4){grid-area:stock;align-self:end}
+  .t-products td:nth-child(4)::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px}
+  .t-products td:nth-child(5){grid-area:tag;justify-self:end;align-self:start}
+  .t-products td:nth-child(6){grid-area:edit;justify-self:end;align-self:end}
+  .t-products .link{border:1px solid var(--line);border-radius:10px;min-height:40px;padding:6px 18px;text-decoration:none}
+
+  .t-low tbody{gap:0}
+  .t-low{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:4px 14px}
+  .t-low tbody tr,.t-low tbody tr:hover{grid-template-columns:minmax(0,1fr) auto;border:0;border-radius:0;padding:10px 0;background:none}
+  .t-low tbody tr+tr{border-top:1px solid var(--line)}
+  .t-low .sizes span{width:28px}
+
+  .t-customers tr{grid-template-columns:auto 1fr auto;grid-template-areas:"name name sum" "tel city count"}
+  .t-customers td:nth-child(1){grid-area:name;font-weight:600}
+  .t-customers td:nth-child(2){grid-area:tel}
+  .t-customers td:nth-child(3){grid-area:city;color:var(--muted)}
+  .t-customers td:nth-child(4){grid-area:count;justify-self:end;color:var(--muted)}
+  .t-customers td:nth-child(4)::before{content:attr(data-label) ": "}
+  .t-customers td:nth-child(5){grid-area:sum;justify-self:end;font-weight:700}
+
+  .t-coupons tr{grid-template-columns:auto 1fr auto;grid-template-areas:"code code state" "pct use del"}
+  .t-coupons td:nth-child(1){grid-area:code;font-weight:700;font-size:16px}
+  .t-coupons td:nth-child(2){grid-area:pct}
+  .t-coupons td:nth-child(3){grid-area:use}
+  .t-coupons td:is(:nth-child(2),:nth-child(3))::before{content:attr(data-label) ": ";color:var(--muted)}
+  .t-coupons td:nth-child(4){grid-area:state;justify-self:end}
+  .t-coupons td:nth-child(5){grid-area:del;justify-self:end}
+  .t-coupons .tag{min-height:36px;padding:4px 16px}
+  .t-coupons .link{min-height:40px;padding:0 8px;color:var(--low)}
+
+  /* نافذة الإضافة/التعديل: ورقة من تحت، والعنوان والأزرار ثابتين */
   dialog form{grid-template-columns:1fr}
+  body:not(.guest) dialog{width:100%;max-width:100%;max-height:92vh;max-height:92dvh;margin:auto 0 0;padding:0;border-radius:18px 18px 0 0}
+  body:not(.guest) dialog form{display:flex;flex-direction:column;padding:0 16px}
+  body:not(.guest) dialog :is(h2,.foot){position:sticky;z-index:1;background:var(--surface);margin:0 -16px;padding:14px 16px}
+  body:not(.guest) dialog h2{top:0;border-bottom:1px solid var(--line)}
+  body:not(.guest) dialog .foot{bottom:0;border-top:1px solid var(--line);padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+  body:not(.guest) dialog .err:not(:empty){margin-bottom:8px}
+  body:not(.guest) dialog .row .btn{flex:1}
 }
 body.guest dialog img{order:-1}
 body.guest dialog h2{text-align:center;margin:0 0 6px}

@@ -29,17 +29,19 @@
   const run = async fn => { try { await fn(); await load(); } catch (e) { alert("تعذّر: " + e.message); } };
 
   const url = s => /^(https?:|\.\.\/)/.test(s) ? s : `${SB_URL}/storage/v1/object/public/products/${s}`;
-  const table = (heads, rows) => rows.length ? `<div class="scroll"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : `<p class="empty">لا توجد بيانات بعد.</p>`;
+  // data-label: على الموبايل كل صف بيتحول لكارت، وكل خانة بتاخد اسم العمود من هنا
+  const labeled = (heads, row) => { let i = 0; return row.replace(/<td>/g, () => `<td data-label="${heads[i++]}">`); };
+  const table = (kind, heads, rows) => rows.length ? `<div class="scroll"><table class="t-${kind}"><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.map(r => labeled(heads, r)).join("")}</tbody></table></div>` : `<p class="empty">لا توجد بيانات بعد.</p>`;
   const options = (obj, val) => Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(v)}</option>`).join("");
   const field = (label, name, val = "", extra = "required") => `<label>${label}<input name="${name}" value="${esc(val ?? "")}" ${extra}></label>`;
   const select = (label, name, obj, val) => `<label>${label}<select name="${name}">${options(obj, val)}</select></label>`;
   const prod = (img, name) => `<div class="prod">${img ? `<img class="thumb" src="${esc(url(img))}" alt="" loading="lazy">` : `<span class="thumb"></span>`}<span>${esc(name)}</span></div>`;
   const stock = p => p.stock == null ? "غير متتبع" : typeof p.stock === "number" ? p.stock : `<div class="sizes">${(p.sizes || []).map(s => { const n = stockOf(p, s); return `<span class="${n <= 0 ? "out" : stockLow(n) ? "low" : ""}">${s}<b>${n}</b></span>`; }).join("")}</div>`;
   const live = () => orders.filter(o => o.status !== "off");
-  const orderTable = list => table(["الطلب", "العميلة", "المنتجات", "التاريخ", "الإجمالي", "الحالة"], list.map(o => `<tr><td><bdi>#${o.id}</bdi></td><td>${esc(o.name)}<br><bdi>${esc(o.phone)}</bdi><br>${esc(o.city)}، ${esc(o.address)}</td><td>${o.items.map(i => `${esc(i.name)} ${esc(i.size || "")} × ${+i.qty}`).join("<br>")}</td><td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td><td>${fmt(o.total)}</td><td><select data-order="${o.id}" aria-label="حالة الطلب">${options(ST, o.status)}</select></td></tr>`));
+  const orderTable = list => table("orders", ["الطلب", "العميلة", "المنتجات", "التاريخ", "الإجمالي", "الحالة"], list.map(o => `<tr><td><bdi>#${o.id}</bdi></td><td>${esc(o.name)}<br><bdi>${esc(o.phone)}</bdi><br>${esc(o.city)}، ${esc(o.address)}</td><td>${o.items.map(i => `${esc(i.name)} ${esc(i.size || "")} × ${+i.qty}`).join("<br>")}</td><td>${new Date(o.created_at).toLocaleDateString("ar-EG")}</td><td>${fmt(o.total)}</td><td><select data-order="${o.id}" aria-label="حالة الطلب">${options(ST, o.status)}</select></td></tr>`));
   const productRows = () => {
     const demo = !products.length;
-    return table(["المنتج", "القسم", "السعر", "المخزون", "الحالة", ""], (demo ? PRODUCTS : products).filter(p => norm(p.name).includes(norm(q))).map(p => {
+    return table("products", ["المنتج", "القسم", "السعر", "المخزون", "الحالة", ""], (demo ? PRODUCTS : products).filter(p => norm(p.name).includes(norm(q))).map(p => {
       const [c, t] = demo ? ["new", "للعرض"] : p.hidden ? ["off", "مخفي"] : !p.available ? ["off", "غير متاح"] : ["ok", "معروض"];
       return `<tr><td>${prod(demo ? p.img : p.images[0], p.name)}</td><td>${catName(p.cat)}</td><td>${fmt(p.price)}</td><td>${stock(p)}</td><td><span class="tag ${c}">${t}</span></td><td>${demo ? "" : `<button class="link" data-edit="${esc(p.id)}">تعديل</button>`}</td></tr>`;
     }));
@@ -52,17 +54,17 @@
       const stats = [[fmt(live().reduce((a, o) => a + +o.total, 0)), "إجمالي المبيعات"], [orders.length, "الطلبات"], [orders.filter(o => o.status === "new").length, "طلبات جديدة"], [products.length, "المنتجات"]];
       return `<section class="panel stats">${stats.map(s => `<div><b>${s[0]}</b><span>${s[1]}</span></div>`).join("")}</section>
       <div class="cols"><section class="panel"><h2>مبيعات آخر ٧ أيام</h2><div class="bars">${week.map(w => `<div><bdi>${fmtNum(w[1])}</bdi><i style="height:${w[1] / max * 75}%"></i>${w[0]}</div>`).join("")}</div></section>
-      <section class="panel"><h2>مخزون قارب على النفاد</h2>${table(["المنتج", "المخزون"], low.map(p => `<tr><td>${prod(p.images[0], p.name)}</td><td>${stock(p)}</td></tr>`))}</section></div>
-      <section class="panel"><h2>أحدث الطلبات</h2>${orderTable(orders.slice(0, 5))}</section>`;
+      <section class="panel list"><h2>مخزون قارب على النفاد</h2>${table("low", ["المنتج", "المخزون"], low.map(p => `<tr><td>${prod(p.images[0], p.name)}</td><td>${stock(p)}</td></tr>`))}</section></div>
+      <section class="panel list"><h2>أحدث الطلبات</h2>${orderTable(orders.slice(0, 5))}</section>`;
     },
-    products: () => `<section class="panel"><div class="tools"><input id="q" type="search" placeholder="ابحثي باسم المنتج" aria-label="بحث" value="${esc(q)}"><button class="btn" data-edit="">إضافة منتج</button></div>${products.length ? "" : "<p>دي منتجات للعرض، وهتتشال أول ما تضيفي أول منتج.</p>"}<div id="list">${productRows()}</div></section>`,
-    orders: () => `<section class="panel">${orderTable(orders)}</section>`,
+    products: () => `<section class="panel list"><div class="tools"><input id="q" type="search" placeholder="ابحثي باسم المنتج" aria-label="بحث" value="${esc(q)}"><button class="btn" data-edit="">إضافة منتج</button></div>${products.length ? "" : "<p>دي منتجات للعرض، وهتتشال أول ما تضيفي أول منتج.</p>"}<div id="list">${productRows()}</div></section>`,
+    orders: () => `<section class="panel list">${orderTable(orders)}</section>`,
     customers() {
       const map = {};
       orders.forEach(o => { const c = map[o.phone] ||= { name: o.name, city: o.city, n: 0, sum: 0 }; if (o.status !== "off") { c.n++; c.sum += +o.total; } });
-      return `<section class="panel">${table(["العميلة", "الجوال", "المدينة", "الطلبات", "المشتريات"], Object.entries(map).map(([tel, c]) => `<tr><td>${esc(c.name)}</td><td><bdi>${esc(tel)}</bdi></td><td>${esc(c.city)}</td><td>${c.n}</td><td>${fmt(c.sum)}</td></tr>`))}</section>`;
+      return `<section class="panel list">${table("customers", ["العميلة", "الجوال", "المدينة", "الطلبات", "المشتريات"], Object.entries(map).map(([tel, c]) => `<tr><td>${esc(c.name)}</td><td><bdi>${esc(tel)}</bdi></td><td>${esc(c.city)}</td><td>${c.n}</td><td>${fmt(c.sum)}</td></tr>`))}</section>`;
     },
-    coupons: () => `<section class="panel"><div class="tools"><button class="btn" data-coupon>إضافة كوبون</button></div>${table(["الكود", "الخصم", "الاستخدام", "الحالة", ""], coupons.map(c => `<tr><td><bdi>${esc(c.code)}</bdi></td><td>${c.percent}%</td><td>${c.used} / ${c.max_uses ?? "∞"}</td><td><button class="tag ${c.active ? "ok" : "off"}" data-toggle="${esc(c.code)}">${c.active ? "مفعّل" : "متوقف"}</button></td><td><button class="link" data-delc="${esc(c.code)}">حذف</button></td></tr>`))}</section>`
+    coupons: () => `<section class="panel list"><div class="tools"><button class="btn" data-coupon>إضافة كوبون</button></div>${table("coupons", ["الكود", "الخصم", "الاستخدام", "الحالة", ""], coupons.map(c => `<tr><td><bdi>${esc(c.code)}</bdi></td><td>${c.percent}%</td><td>${c.used} / ${c.max_uses ?? "∞"}</td><td><button class="tag ${c.active ? "ok" : "off"}" data-toggle="${esc(c.code)}">${c.active ? "مفعّل" : "متوقف"}</button></td><td><button class="link" data-delc="${esc(c.code)}">حذف</button></td></tr>`))}</section>`
   };
   function render() {
     const v = views[location.hash.slice(1)] ? location.hash.slice(1) : "home";
@@ -72,7 +74,7 @@
 
   function dialog(title, fields, onSave, ok = "حفظ", extra = "", locked = false) {
     const d = $("#dlg");
-    d.innerHTML = `<form><h2>${title}</h2>${fields}<div class="row"><button class="btn">${ok}</button>${locked ? "" : '<button type="button" class="btn ghost" data-close>إلغاء</button>'}${extra}</div><p class="err" role="alert"></p></form>`;
+    d.innerHTML = `<form><h2>${title}</h2>${fields}<div class="foot"><p class="err" role="alert"></p><div class="row"><button class="btn">${ok}</button>${locked ? "" : '<button type="button" class="btn ghost" data-close>إلغاء</button>'}${extra}</div></div></form>`;
     d.oncancel = e => { if (locked) e.preventDefault(); };
     d.querySelector("form").onsubmit = async e => {
       e.preventDefault(); const b = e.target.querySelector(".btn"); b.disabled = true;
@@ -133,6 +135,6 @@
   document.addEventListener("change", e => { const id = e.target.dataset.order; if (id) run(() => write(byKey("orders", "id", id), "PATCH", { status: e.target.value })); });
   $("#theme").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("ft-theme-v2", t); } catch (e) {} };
   $("#logout").onclick = () => { store.set("ft-ses", null); location.reload(); };
-  addEventListener("hashchange", render);
+  addEventListener("hashchange", () => { render(); scrollTo(0, 0); });
   if (ses) start().catch(() => { store.set("ft-ses", null); ses = null; document.body.classList.add("guest"); login(); }); else login();
 })();
