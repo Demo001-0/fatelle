@@ -29,7 +29,7 @@
   const run = async fn => { try { await fn(); await load(); } catch (e) { alert("تعذّر: " + e.message); } };
 
   const url = s => /^(https?:|\.\.\/)/.test(s) ? s : `${SB_URL}/storage/v1/object/public/products/${s}`;
-  const table = (heads, rows) => rows.length ? `<div class="scroll"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : `<p>لا توجد بيانات بعد.</p>`;
+  const table = (heads, rows) => rows.length ? `<div class="scroll"><table><thead><tr>${heads.map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>` : `<p class="empty">لا توجد بيانات بعد.</p>`;
   const options = (obj, val) => Object.entries(obj).map(([k, v]) => `<option value="${esc(k)}"${k === val ? " selected" : ""}>${esc(v)}</option>`).join("");
   const field = (label, name, val = "", extra = "required") => `<label>${label}<input name="${name}" value="${esc(val ?? "")}" ${extra}></label>`;
   const select = (label, name, obj, val) => `<label>${label}<select name="${name}">${options(obj, val)}</select></label>`;
@@ -111,10 +111,11 @@
   }
   const newCoupon = () => dialog("إضافة كوبون", field("الكود", "code") + field("نسبة الخصم %", "percent", "", 'type="number" min="1" max="90" required') + field("أقصى عدد استخدام (اختياري)", "max", "", 'type="number" min="1"'),
     async f => { await write("coupons", "POST", { code: f.get("code").trim().toUpperCase(), percent: +f.get("percent"), max_uses: +f.get("max") || null }); await load(); });
-  const login = () => dialog("تسجيل الدخول", field("البريد الإلكتروني", "email", "", 'type="email" required') + field("كلمة المرور", "password", "", 'type="password" required'),
+  const login = () => dialog("تسجيل الدخول", `<img src="../assets/images/brand/logo-pink.png" alt="Fatelle">` + field("البريد الإلكتروني", "email", "", 'type="email" required') + field("كلمة المرور", "password", "", 'type="password" required'),
     async f => { await signIn("password", { email: f.get("email"), password: f.get("password") }); await start(); }, "دخول", "", true);
   async function start() {
     if (!(await api("/rest/v1/rpc/is_admin", { method: "POST", body: {} }))) throw new Error("الحساب ده ملوش صلاحية");
+    document.body.classList.remove("guest");
     await load();
   }
 
@@ -133,5 +134,5 @@
   $("#theme").onclick = () => { const t = document.documentElement.dataset.theme === "dark" ? "light" : "dark"; document.documentElement.dataset.theme = t; try { localStorage.setItem("ft-theme-v2", t); } catch (e) {} };
   $("#logout").onclick = () => { store.set("ft-ses", null); location.reload(); };
   addEventListener("hashchange", render);
-  if (ses) start().catch(() => { store.set("ft-ses", null); ses = null; login(); }); else login();
+  if (ses) start().catch(() => { store.set("ft-ses", null); ses = null; document.body.classList.add("guest"); login(); }); else login();
 })();
