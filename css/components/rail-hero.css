@@ -101,4 +101,4 @@ body.qv-open .rh-stage,.rh.leaving .rh-stage{opacity:0;filter:blur(8px);pointer-
 .rh.ph .rh-hint{display:none} /* phone: no "tap a piece" hint text */
 .rh.ph .rh-prog{bottom:calc(66*var(--u))}
 
-html:not([data-theme="dark"]) .rh .rh-silk{display:none}   /* light theme: plain white hero, no pink silk */
+html:not([data-theme="dark"]) .rh.silk-on .rh-silk{opacity:.5}   /* light theme: the moving silk, softened over white */
