@@ -1,5 +1,5 @@
 /* css/base/dark.css — dark theme. Toggle button in the header (js/features/theme.js, saved as localStorage "ft-theme-v2");
-   the site always opens in light mode. Every dark tone is a mix of the brand palette; product photos sit on the brand pink tiles. */
+   the site always opens in light mode. Every dark tone is a mix of the brand palette; product photos stay on cream tiles so dark garments keep contrast. */
 html[data-theme="dark"]{
   color-scheme:dark;
   --paper:#131110; --surface:#1c1917; --line:rgba(241,238,229,.12);
@@ -12,6 +12,8 @@ html[data-theme="dark"]{
   --primary-deep:var(--pink); --pink-ink:var(--pink);   /* hover / focus / small accents: pink (the brand green is too dim on black) */
   --shadow:0 14px 34px -18px rgba(0,0,0,.85);
   --low:var(--pink);
+  --tile:linear-gradient(180deg,#ddd5c3,#c8bda5); --tile-flat:#d2c9b4;   /* product tiles: still cream so dark garments keep contrast, a notch softer so they do not glare */
+  --tile-glow:radial-gradient(ellipse at 50% 38%,#ddd5c3 0,#c8bda5 82%);
 }
 html[data-theme="dark"] body{background:var(--paper);color:var(--ink)}
 html[data-theme="dark"] .rh{background:linear-gradient(180deg,transparent 78%,var(--paper) 100%),radial-gradient(ellipse 80% 70% at 50% 44%,color-mix(in srgb,var(--pink) 15%,#131110) 0,color-mix(in srgb,var(--pink) 7%,#131110) 52%,#131110 88%)}
@@ -51,4 +53,3 @@ html[data-theme="dark"] .theme-btn .sn{display:inline}
 html,body,.header,.footer,.card,.btn{transition:background-color .3s,color .3s,border-color .3s}
 @media (prefers-reduced-motion:reduce){html,body,.header,.footer,.card,.btn{transition:none}}
 
-html[data-theme="dark"] .badge:not(.new):not(.sold){color:var(--black)}   /* dark text on the white badge */
