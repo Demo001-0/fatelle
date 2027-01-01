@@ -1,5 +1,8 @@
 .du{min-height:100svh;display:grid;grid-template-columns:1fr minmax(0,1.2fr) 1fr;gap:24px;padding:88px clamp(16px,4vw,56px) 32px;align-items:stretch}
 .du h2{margin:0 0 12px}
+/* section heading: centred across the three columns, styled like the other .section-title headings */
+.du{grid-template-rows:auto 1fr}
+.du h2.du-title{grid-column:1/-1;margin:0 auto 14px}
 .du button{border:1px solid #8884;background:none;color:inherit;border-radius:10px;min-height:44px;min-width:44px;cursor:pointer;font:inherit}
 .du button[aria-pressed="true"]{border:2px solid var(--pink)}
 .du-steps,.du-sizes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -31,5 +34,5 @@
 .du .du-add{width:100%;background:var(--pink);border:0;color:#151515}
 .du .du-add:disabled{opacity:.5;cursor:default}
 .du .du-reset{width:100%;margin-top:8px}
-@media(max-width:900px){.du{grid-template-columns:1fr}.du-mid{order:-1}.du-stage{max-width:min(100%,46svh)}}
+@media(max-width:900px){.du{grid-template-columns:1fr;grid-template-rows:none}.du h2.du-title{order:-2}.du-mid{order:-1}.du-stage{max-width:min(100%,46svh)}}
 @media(prefers-reduced-motion:reduce){.du-in,.du-glint{animation:none}.du-glint{display:none}}

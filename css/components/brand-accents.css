@@ -10,8 +10,9 @@ html[data-theme="dark"]{--green-text:var(--green-lit)}
 /* ── headings: green, sweeping to pink (css/motion/ink.css) ── */
 .section-title,.rw-title,.rb-lab,.du h2,.page-head h1,.info-page h1,.info-page h2,.product h1,.features h4{color:var(--green-text)}
 html .ft-h.ft-h{--ft-ink:var(--green-text)}
-html .section-title.section-title::after{width:76px;height:4px;opacity:1;border-radius:99px;-webkit-mask-image:none;mask-image:none;
-  background:linear-gradient(90deg,var(--pink) 0 50%,var(--green) 50% 100%);background-size:100% 100%}
+/* the line under a section title keeps the gradient and wipe from ink.css, so it changes colour together with the word */
+.section-title::after{background-color:var(--green-text)}
+html .section-title.section-title::after{width:76px;height:4px;opacity:1;border-radius:99px;-webkit-mask-image:none;mask-image:none}
 
 /* on pink backgrounds the sweep stays green: pink letters on pink are hard to read */
 html:not([data-theme="dark"]) :is(.page-head,.sale) .ft-h.ft-h{--ft-pink:var(--green)}
