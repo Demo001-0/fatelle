@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="../css/main.css">
 <script>document.documentElement.classList.add("has-rh")</script>
 <script src="../js/core/lang.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <title>Fatelle – أزياء المحجبات</title>
 <meta name="description" content="Fatelle — حجابات وعبايات وخمارات وأطقم للمحجبات بأقمشة ناعمة وألوان هادئة.">
 <script>try{var t=localStorage.getItem("ft-theme-v2")||"light";document.documentElement.dataset.theme=t}catch(e){}</script>
@@ -92,6 +93,13 @@
       </div></div>
     </div>
   </div></section>
+  <section class="du" id="dressup" aria-label="لبّسي الموديل قطعة قطعة">
+    <div><h2>لبّسيها قطعة قطعة</h2><div class="du-steps"></div><div class="du-pieces"></div><p class="du-name" aria-live="polite"></p></div>
+    <div class="du-mid"><div class="du-stage"><p class="du-wait">صور الموديل لسه ما اتضافتش</p></div></div>
+    <div><h2>اللوك بتاعك</h2><ul class="du-list"></ul><div class="du-total"></div>
+      <div class="du-sizes" aria-label="المقاس"></div>
+      <button type="button" class="du-add">أضيفي اللوك للسلة</button><button type="button" class="du-reset">ابدئي من جديد</button></div>
+  </section>
 
   <section class="section" id="saleSec"><div class="container">
     <div class="sale">
@@ -106,12 +114,13 @@
   </div></section>
 
   <section class="section perks"><div class="container features">
-    <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="9" rx="1.5"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><h4>شحن مجاني</h4><p>على الطلبات فوق <span class="money"><bdi>2,500</bdi><i class="sar" role="img" aria-label="ريال سعودي"></i></span>.</p></div>
+    <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="12" height="9" rx="1.5"/><path d="M14 10h4l3 3v3h-7z"/><circle cx="7" cy="18" r="1.8"/><circle cx="17" cy="18" r="1.8"/></svg></span><h4>استلام من المحل</h4><p>بدون تكاليف شحن.</p></div>
     <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21c-4-3-7-6-7-10a4 4 0 017-2.6A4 4 0 0119 11c0 4-3 7-7 10z"/></svg></span><h4>أقمشة ناعمة وعالية الجودة</h4><p>مريحة وتتحمل الاستخدام اليومي.</p></div>
-    <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><h4>الدفع عند الاستلام</h4><p>ادفعي عند وصول طلبك.</p></div>
+    <div><span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.8"/><path d="M6 9.5v.01M18 14.5v.01"/></svg></span><h4>الدفع عند الاستلام</h4><p>ادفعي عند استلام طلبك.</p></div>
   </div></section>
 </main>
 <script src="../js/data/products.js"></script>
+<script src="../js/data/dressing.js"></script>
 <script src="../js/data/rail-products.js"></script>
 <script src="../js/core/supabase.js"></script>
 <script src="../js/data/remote.js"></script>
@@ -129,6 +138,7 @@
 <script src="../js/components/search.js"></script>
 <script src="../js/core/bootstrap.js"></script>
 <script src="../js/pages/home.js"></script>
+<script src="../js/pages/dressing.js"></script>
 <script src="../js/pages/rail-hero.js"></script>
 <script src="../js/data/show-looks.js"></script>
 <script src="../js/data/reels.js"></script>

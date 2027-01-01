@@ -1,0 +1,66 @@
+/* css/components/brand-accents.css — more of the two brand colours: --pink #f6acc4 and --green #058059 (tokens-and-reset.css).
+   To go back to the calmer look, delete this file and its @import in css/main.css. */
+:root{
+  --green-text:var(--green);                                   /* green used as TEXT (lightened in dark mode) */
+  --green-deep:color-mix(in srgb,var(--green) 82%,#000);       /* hover on green fills */
+  --on-green:#fff;
+}
+html[data-theme="dark"]{--green-text:var(--green-lit)}
+
+/* ── headings: green, sweeping to pink (css/motion/ink.css) ── */
+.section-title,.rw-title,.rb-lab,.du h2,.page-head h1,.info-page h1,.info-page h2,.product h1,.features h4{color:var(--green-text)}
+html .ft-h.ft-h{--ft-ink:var(--green-text)}
+html .section-title.section-title::after{width:76px;height:4px;opacity:1;border-radius:99px;-webkit-mask-image:none;mask-image:none;
+  background:linear-gradient(90deg,var(--pink) 0 50%,var(--green) 50% 100%);background-size:100% 100%}
+
+/* on pink backgrounds the sweep stays green: pink letters on pink are hard to read */
+html:not([data-theme="dark"]) :is(.page-head,.sale) .ft-h.ft-h{--ft-pink:var(--green)}
+
+/* ── header ── */
+.header .header-row{border-color:color-mix(in srgb,var(--pink) 85%,transparent)}
+.cart-count{background:var(--green);color:var(--on-green)}
+.wish-count{background:var(--pink);color:var(--black)}
+@media (min-width:1025px){
+  .header-row .icon-btn{color:var(--green-text)}
+  .nav a .ni{color:var(--green-text)}
+  .nav a:hover{background:var(--pink-soft)}
+  .nav a.active{background:var(--pink);color:var(--black)}
+  .nav a.active .ni{color:var(--green)}
+}
+
+/* ── buttons: pink, turning green on hover ── */
+.btn{border-color:var(--green);color:var(--green-text)}
+.btn:hover{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.btn.solid{background:var(--pink);border-color:var(--pink);color:var(--black)}
+.btn.solid:hover{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.btn.link{border-color:transparent}
+.btn:disabled,.btn:disabled:hover{background:var(--cream);border-color:var(--line);color:var(--muted)}
+.rb-go,.du .du-add{background:var(--green);color:var(--on-green)}
+.rb-go:hover,.du .du-add:hover:not(:disabled){background:var(--green-deep)}
+.rw-add:hover{background:var(--green)}
+.rw-add:hover::before,.rw-add:hover::after{background:var(--on-green)}
+.rw-shop{color:var(--green-text);border-color:var(--pink)}
+.qadd{color:var(--green)}
+.qadd:hover{background:var(--green);color:var(--on-green)}
+
+/* ── selected states and small marks ── */
+.pill{border-color:color-mix(in srgb,var(--green) 45%,var(--line))}
+.pill.on,.sizes button.on{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.sizes button.low.on::after{background:var(--pink)}
+details.filter summary,.sel-btn{border-color:color-mix(in srgb,var(--pink) 80%,var(--line))}
+.du button{border-color:color-mix(in srgb,var(--green) 45%,transparent)}
+.du-steps button[aria-pressed="true"],.du-sizes button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:var(--on-green)}
+.badge.new{background:var(--green);color:var(--on-green)}
+.price,.rw-price{color:var(--green-text)}
+.price s{color:var(--muted)}
+.opt-l{color:var(--green-text)}
+.totop{background:var(--green);color:var(--on-green)}
+.totop:hover{background:var(--green-deep)}
+.toast{background:var(--green);color:var(--on-green)}
+
+/* small touches on cards and the dua tag */
+.ccard:hover{border-color:var(--green)}
+.cc-info h3{color:var(--green-text)}
+.dua-body::before{border-color:var(--green)}
+.story .dua-body h2{color:var(--green-text)}
+.sale h2{color:var(--green-text)}

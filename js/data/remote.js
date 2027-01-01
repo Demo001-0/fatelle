@@ -13,6 +13,7 @@
   if (!rows.length) return;
 
   const url = s => /^https?:/.test(s) ? s : `${SB_URL}/storage/v1/object/public/products/${encodeURIComponent(s)}`;
+  const local = PRODUCTS.filter(p => p.spin || p.dress);
   PRODUCTS.length = 0;
   RAIL_PRODUCTS.length = 0;
   PRODUCTS.push(...rows.map(r => {
@@ -21,5 +22,6 @@
       desc: r.description, img: imgs[0], imgs, colors: r.color ? [r.color] : [],
       sizes: r.sizes && r.sizes.length ? r.sizes : undefined, stock: r.stock, new: true, bg: "#f1eee5" };
   }));
+  PRODUCTS.unshift(...local);
   window.FT_REMOTE = true;
 })();

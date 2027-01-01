@@ -41,6 +41,8 @@ const sizeBtns = p => p.sizes.map(s => {
   return `<button type="button" role="radio" aria-checked="false" data-size="${s}"${cls ? ` class="${cls}"` : ""}${n <= 0 ? ' aria-disabled="true"' : ""} aria-label="${lbl}">${s}</button>`;
 }).join("");
 
+PRODUCTS.sort((a, b) => !!b.spin - !!a.spin);   /* mannequin-photo pieces come first */
+
 /* what the storefront shows: PRODUCTS (the full list, used by the cart so old carts keep working) minus products without a photo */
 const SHELF = PRODUCTS.filter(p => !p.hidden && (SHOW_PRODUCTS_WITHOUT_PHOTO || p.img));
 

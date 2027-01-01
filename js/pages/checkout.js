@@ -13,7 +13,7 @@
     <label>المدينة<input name="city" required minlength="2" maxlength="60" autocomplete="address-level2"></label>
     <label>العنوان<input name="address" required minlength="5" maxlength="300" autocomplete="street-address"></label>
     <label>كود الخصم<span class="co-row"><input id="coCode" maxlength="30"><button type="button" class="btn" id="coApply">تطبيق</button></span></label>
-    <p id="coSum"></p><p>الدفع عند الاستلام</p><p id="coErr" role="alert"></p>
+    <p id="coSum"></p><p>الاستلام من المحل بدون تكاليف شحن · الدفع عند الاستلام</p><p id="coErr" role="alert"></p>
     <button class="btn solid full">تأكيد الطلب</button></form>`;
   const $ = id => document.getElementById(id);
   const sum = () => { const d = Math.round(sub * pct / 100); $("coSum").innerHTML = `المجموع: ${fmtText(sub)}${d ? ` · الخصم: ${fmtText(d)}` : ""} · <b>الإجمالي: ${fmtText(sub - d)}</b>`; };
@@ -43,7 +43,7 @@
       <table><tr><th>المنتج</th><th>المقاس</th><th>الكمية</th><th>السعر</th></tr>
       ${o.items.map(i => `<tr><td>${esc(i.name)}</td><td>${esc(i.size || "-")}</td><td>${i.qty}</td><td>${fmtText(i.price * i.qty)}</td></tr>`).join("")}</table>
       <p>المجموع: ${fmtText(o.subtotal)}<br>${o.discount ? `الخصم (${esc(o.coupon)}): ${fmtText(o.discount)}<br>` : ""}<b>الإجمالي: ${fmtText(o.total)}</b><br>
-      الشحن: ${o.subtotal >= FREE_SHIPPING ? "مجاني" : "غير مشمول، يتحدد عند التأكيد"}<br>الدفع عند الاستلام</p></div>
+      الاستلام من المحل، بدون تكاليف شحن<br>الدفع عند الاستلام</p></div>
       <button type="button" class="btn solid full" onclick="print()">طباعة أو حفظ PDF</button>`;
     scrollTo(0, 0);
   }

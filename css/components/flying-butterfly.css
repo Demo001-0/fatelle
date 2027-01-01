@@ -1,0 +1,13 @@
+/* css/components/flying-butterfly.css — the butterfly that rests on product cards (js/features/flying-butterfly.js) */
+.fly-bf{position:fixed;left:0;top:0;width:76px;height:61px;z-index:30;pointer-events:none;transform-style:preserve-3d;will-change:transform}
+.fly-bf svg{position:absolute;top:0;overflow:visible}
+.fly-bf .wing{left:50%;width:50%;height:100%;transform-origin:0 50%}
+.fly-bf .veins{fill:none;stroke:#4a1f33;stroke-width:.55;opacity:.6;stroke-linecap:round}
+.fly-bf .edge{fill:none;stroke:#2e1420;stroke-width:7;stroke-linejoin:round}
+.fly-bf .spots{fill:#fff6f9}
+.fly-bf .body{left:0;width:100%;height:100%;fill:#2e1c24;transform:translateZ(2px)}
+.fly-bf .ant{fill:none;stroke:#2e1c24;stroke-width:.9;stroke-linecap:round}
+.fly-bf .rings{fill:none;stroke:#a5788a;stroke-width:.7}
+html[data-theme="dark"] .fly-bf .ant{stroke:#c99aac}
+@media (max-width:600px){.fly-bf{width:58px;height:46px}}
+@media print{.fly-bf{display:none}}

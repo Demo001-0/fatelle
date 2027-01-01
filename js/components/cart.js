@@ -24,8 +24,7 @@ function renderCart() {
   document.querySelectorAll(".cart-count").forEach(el => { el.textContent = count; el.dataset.n = count; });
   const body = document.getElementById("cartBody"), foot = document.getElementById("cartFoot");
   if (!cart.length) { body.innerHTML = `<p style="text-align:center;padding:50px 0">سلة التسوق فارغة</p><a class="btn solid full" href="shop.html">تابعي التسوق</a>`; foot.innerHTML = ""; return; }
-  const left = FREE_SHIPPING - total;
-  body.innerHTML = `<div class="progress">${left > 0 ? `أضيفي منتجات بقيمة <b>${fmt(left)}</b> للحصول على شحن مجاني` : `🎉 حصلتِ على شحن مجاني!`}<div class="track"><div class="fill" style="width:${Math.min(100, total / FREE_SHIPPING * 100)}%"></div></div></div>` +
+  body.innerHTML = `<div class="progress">الاستلام من المحل بدون تكاليف شحن</div>` +
     cart.map(i => {
       const p = byId(i.id), k = esc(ck(i)), meta = [colorLabelOf(p), i.size ? `المقاس: ${i.size}` : ""].filter(Boolean).join(" · "), left = stockOf(p, i.size);
       return `<div class="line">
@@ -34,7 +33,7 @@ function renderCart() {
         <div class="mini-qty"><button type="button" data-qty="-1" data-key="${k}" aria-label="أقل">−</button><span>${i.qty}</span><button type="button" data-qty="1" data-key="${k}" aria-label="أكثر">+</button></div></div>
       <button type="button" class="rm" data-rm="${k}">حذف</button></div>`;
     }).join("");
-  foot.innerHTML = `<div class="subtotal"><span>المجموع الفرعي</span><span>${fmt(total)}</span></div><small>يُحسب الشحن عند إتمام الطلب.</small><button class="btn solid full" id="checkout">إتمام الطلب</button>`;
+  foot.innerHTML = `<div class="subtotal"><span>المجموع الفرعي</span><span>${fmt(total)}</span></div><small>لا توجد تكاليف شحن، الاستلام من المحل.</small><button class="btn solid full" id="checkout">إتمام الطلب</button>`;
   document.getElementById("checkout").onclick = () => { location.href = "checkout.html"; };
 }
 document.addEventListener("click", e => {

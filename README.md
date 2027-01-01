@@ -32,7 +32,7 @@ fatelle/
 ```
 
 ## Brand colours (css/base/tokens-and-reset.css)
-`--pink #f6acc4` (**primary** — buttons, accents, soft backgrounds; aliases `--primary`, `--primary-hover`, `--primary-deep`, `--on-primary`) · `--green #058059` (small accents only) · `--head #151515` (headings, nav icons, text on pink — neutral black; green is kept only for a few small icons) · `--sand #e3c395` · `--cream #f1eee5`
+`--pink #f6acc4` (**primary** — buttons, accents, soft backgrounds; aliases `--primary`, `--primary-hover`, `--primary-deep`, `--on-primary`) · `--green #058059` (headings, prices, selected states, green bands — see components/brand-accents.css) · `--head #151515` (headings, nav icons, text on pink — neutral black; green is kept only for a few small icons) · `--sand #e3c395` · `--cream #f1eee5`
 
 ## Adding real products
 1. Put the photo in `assets/images/products/` (portrait 4:5 works best).

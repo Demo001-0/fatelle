@@ -64,7 +64,7 @@ function layout() {
     <div class="cols">
       <div><img class="footer-logo" src="../assets/images/brand/logo.png" alt="Fatelle" width="1920" height="1080"><p>أزياء محجبات بروح هادئة وأنيقة — لكل امرأة أنيقة في يومها.</p>
         <form id="newsletter"><input type="email" required placeholder="بريدك الإلكتروني"><button>اشتراك</button></form></div>
-      <div><h5>تسوّقي</h5><ul><li><a href="shop.html">كل المنتجات</a></li>${cats.map(c => `<li><a href="shop.html?cat=${c}">${catName(c)}</a></li>`).join("")}</ul></div>
+      <div><h5>تسوّقي</h5><ul><li><a href="shop.html">كل المنتجات</a></li><li><a href="home.html#dressup">لبّسي الموديل</a></li>${cats.map(c => `<li><a href="shop.html?cat=${c}">${catName(c)}</a></li>`).join("")}</ul></div>
       <div><h5>المساعدة</h5><ul><li><a href="info.html?p=about">من نحن</a></li><li><a href="info.html?p=policy">سياستنا</a></li><li><a href="info.html?p=contact">تواصلي معنا</a></li></ul></div>
     </div>
     <p class="copy">© ${new Date().getFullYear()} ${BRAND}. جميع الحقوق محفوظة.</p>

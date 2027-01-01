@@ -44,9 +44,10 @@ window.pageInit = () => {
           <button type="button" class="wish pw${w ? " on" : ""}" data-wish="${p.id}" aria-pressed="${w}" aria-label="${w ? "إزالة من المفضلة" : "أضيفي إلى المفضلة"}">${icons.heart}</button>
           <button type="button" class="share" id="share" aria-label="مشاركة">${icons.share}</button>
         </div>
-        <ul class="perks"><li>${icons.truck}<span>شحن مجاني للطلبات فوق ${FREE_SHIPPING_TXT}</span></li><li>${icons.cash}<span>الدفع عند الاستلام متاح</span></li></ul>
+        ${p.spin ? `<a class="btn to-link" href="tryon.html?id=${p.id}">لفّي القطعة على الموديل</a>` : ""}
+        <ul class="perks"><li>${icons.truck}<span>الاستلام من المحل بدون تكاليف شحن</span></li><li>${icons.cash}<span>الدفع عند الاستلام من المحل</span></li></ul>
         ${fabricHTML(p)}
-        <details class="acc"><summary>الشحن</summary><p>يصل الطلب خلال 2–5 أيام عمل.</p></details>
+        <details class="acc"><summary>التوصيل والاستلام</summary><p>المنتج موجود في المحل، والاستلام منه مباشرة علشان نوفّر عليكِ تكاليف الشحن.</p></details>
         <details class="acc"><summary>الاسترجاع</summary><p>يمكن استرجاع القطع غير المستخدمة وعليها بطاقاتها خلال 14 يومًا.${p.compare ? " <b>المنتجات المخفّضة غير قابلة للاسترجاع.</b>" : ""}</p></details>
       </div>
     </div>

@@ -148,7 +148,7 @@ addEventListener("resize",()=>{lensOff();if(qv.classList.contains("on"))placePad
 const pvOf=f=>+f.dataset.pv;
 const anchor=f=>{const r=f.getBoundingClientRect();return{x:r.left+r.width*pvOf(f),y:r.top,h:r.height}};
 function fillInfo(it,i){
-  $("#qvN").textContent=`${i+1} / ${N}`;$("#qvName").textContent=it.name;$("#qvMn").innerHTML=`شحن مجاني للطلبات فوق ${typeof FREE_SHIPPING_TXT!=="undefined"?FREE_SHIPPING_TXT:"2,500 ر.س"}`;$("#qvPrice").innerHTML=MONEY(it.price);$("#qvDesc").textContent=it.desc||"";
+  $("#qvN").textContent=`${i+1} / ${N}`;$("#qvName").textContent=it.name;$("#qvMn").innerHTML="الاستلام من المحل بدون تكاليف شحن";$("#qvPrice").innerHTML=MONEY(it.price);$("#qvDesc").textContent=it.desc||"";
   const sw2=[].concat(it.swatch||"#ccc");$("#qvSw").style.background=sw2.length>1?`linear-gradient(135deg,${sw2[0]} 50%,${sw2[1]} 50%)`:sw2[0];$("#qvColor").textContent=it.color||"";
   $("#qvLink").href=it.url||"product.html?id="+it.id;
   qv.querySelectorAll(".qv-tabs button").forEach(x=>x.classList.toggle("on",x.dataset.v==="front"));
